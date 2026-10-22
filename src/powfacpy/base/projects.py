@@ -70,11 +70,17 @@ class Projects:
     ) -> IntPrj:
         """Import a project from a `.pfd` file (see `ActiveProject.import_project`)."""
         ap = self._act_prj
+        imported_project = initial_project = initial_study_case = None
         try:
             if keep_current_project_activated:
                 initial_project = ap._obj
                 initial_study_case = ap.get_active_study_case()
-            pfd_import: ComPfdimport = ap.get_from_study_case("ComPfdimport")
+            # No active study case is fine for an import (e.g. no project
+            # activated yet): PowerFactory then creates the command in a
+            # temporary folder.
+            pfd_import: ComPfdimport = ap.get_from_study_case(
+                "ComPfdimport", if_no_study_case=None
+            )
             if not file_path[-4:] == ".pfd":
                 file_path += ".pfd"
             pfd_import.g_file = file_path
@@ -102,10 +108,13 @@ class Projects:
             )
         finally:
             if keep_current_project_activated:
-                imported_project.Deactivate()
-                initial_project.Activate()
-                initial_study_case.Activate()
-            else:
+                if imported_project:
+                    imported_project.Deactivate()
+                if initial_project:
+                    initial_project.Activate()
+                if initial_study_case:
+                    initial_study_case.Activate()
+            elif imported_project:
                 imported_project.Activate()
         return imported_project
 
