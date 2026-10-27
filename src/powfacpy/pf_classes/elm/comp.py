@@ -16,6 +16,15 @@ class CompositeModel(ElmBase):
         super().__init__(obj)
         self._obj: ElmComp
 
+    def __new__(cls, *args, **kwargs) -> ElmComp | CompositeModel:
+        """Implemented only to add type hints for the created instance.
+
+        Returns:
+            ElmComp | CompositeModel: New instance
+        """
+        instance = super().__new__(cls)
+        return instance
+
     def get_slots(self) -> list[BlkSlot]:
         return self._obj.pblk
 

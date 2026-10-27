@@ -20,6 +20,15 @@ class DSLModel(ElmBase):
         super().__init__(obj)
         self._obj: ElmDsl
 
+    def __new__(cls, *args, **kwargs) -> ElmDsl | DSLModel:
+        """Implemented only to add type hints for the created instance.
+
+        Returns:
+            ElmDsl | DSLModel: New instance
+        """
+        instance = super().__new__(cls)
+        return instance
+
     def add_results_signals(self, signal_names: list[str]) -> None:
         """Add signals to monitored variables.
 
