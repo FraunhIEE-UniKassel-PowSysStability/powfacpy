@@ -45,11 +45,14 @@ from powfacpy.applications.modelica._codegen import (  # noqa: F401
 )
 from powfacpy.applications.modelica.spec import (  # noqa: F401
     BASE_TYPES,
+    INITIALISATIONS,
     VARIABILITIES,
     _BASE_TYPE_CODE,
     _VARIABILITY_CODE,
     _BASE_TYPE_NAME,
     _VARIABILITY_NAME,
+    _INITIALISATION_CODE,
+    _INITIALISATION_NAME,
     _METHOD_CODE,
     _METHOD_NAME,
     ModelicaVariable,
@@ -74,6 +77,7 @@ from powfacpy.applications.modelica.testing import (  # noqa: F401
 
 __all__ = [
     "BASE_TYPES",
+    "INITIALISATIONS",
     "ModelicaModel",
     "ModelicaModelFrameTest",
     "ModelicaModelSpec",

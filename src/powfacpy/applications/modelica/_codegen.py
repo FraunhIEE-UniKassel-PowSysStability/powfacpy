@@ -30,6 +30,8 @@ def _declare(v: ModelicaVariable, prefix: str = "") -> str:
         decl += f" = {v.default}"
     if v.description:
         decl += f' "{v.description}"'
+    if v.initialisation:
+        decl += f' annotation(__PowerFactory(initialisation="{v.initialisation}"))'
     return decl + ";"
 
 

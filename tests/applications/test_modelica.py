@@ -63,6 +63,37 @@ def test_to_modelica_roundtrips():
     assert reparsed.equations == spec.equations
 
 
+LOAD_REFERENCE_MO = '''model LoadReference "scales the reference power of a load"
+  input Real k "scaling";
+  input Real p0 "initial load reference power" annotation(__PowerFactory(initialisation="local"));
+  output Real p "load reference power" annotation(__PowerFactory(initialisation="external"));
+equation
+  p = k * p0;
+  annotation(__PowerFactory(localInputDefinition="p0 := p; "));
+end LoadReference;
+'''
+
+
+@pytest.mark.unit
+def test_from_modelica_reads_powerfactory_initialisation_annotations():
+    spec = ModelicaModelSpec.from_modelica(LOAD_REFERENCE_MO)
+    assert [(v.name, v.initialisation) for v in spec.inputs] == [("k", ""), ("p0", "local")]
+    assert spec.inputs[1].description == "initial load reference power"
+    assert spec.outputs[0].initialisation == "external"
+    assert spec.equations == ["p = k * p0;"]  # the model-level annotation is not an equation
+    assert spec.local_input_definition == ["p0 := p;"]
+
+
+@pytest.mark.unit
+def test_powerfactory_initialisation_annotations_roundtrip():
+    spec = ModelicaModelSpec.from_modelica(LOAD_REFERENCE_MO)
+    reparsed = ModelicaModelSpec.from_modelica(spec.to_modelica())
+    assert [v.initialisation for v in reparsed.inputs] == ["", "local"]
+    assert reparsed.outputs[0].initialisation == "external"
+    assert reparsed.local_input_definition == spec.local_input_definition
+    assert spec.flattened().local_input_definition == ["p0 := p;"]
+
+
 def test_flattened_unrolls_loops_and_arrays():
     spec = ModelicaModelSpec(
         name="staged",
@@ -156,6 +187,20 @@ def test_compile_load_shedding_controller(
     assert typ.GetAttribute("cfilePath").endswith(".pfmu")
     # for-loops were unrolled to the 4 default under-frequency stages
     assert "fLevel_4" in typ.GetAttribute("paramName")
+
+
+def test_create_model_type_writes_initialisation(
+    activate_powfacpy_test_project, pfmdl: ModelicaModel, scratch_folder
+):
+    spec = ModelicaModelSpec.from_modelica(LOAD_REFERENCE_MO)
+    typ = pfmdl.create_model_type(spec, folder=scratch_folder, compile=True)
+    assert typ.GetAttribute("modelType") == 1  # compiled
+    assert typ.GetAttribute("localInputDefinition") == ["p0 := p;"]
+
+    read = pfmdl.read_model_type(typ)
+    assert [v.initialisation for v in read.inputs] == ["external", "local"]
+    assert read.outputs[0].initialisation == "external"
+    assert read.local_input_definition == ["p0 := p;"]
 
 
 def test_create_model_type_compilation_error(
