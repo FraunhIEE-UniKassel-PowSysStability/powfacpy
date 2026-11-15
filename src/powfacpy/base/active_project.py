@@ -273,12 +273,17 @@ class ActiveProject(powfacpy.base.folder.Folder):
     def get_events_folder_from_initial_conditions_calc(self) -> IntEvt:
         """Get events folder (IntEvt) from the initial conditions calculation object (ComInc).
 
-        This folder is used for the events in dynamic time domain simulation (RMS/EMT).
+        This folder is used for the events in dynamic time domain simulation (RMS/EMT). A study case that has never been initialised has no events folder in its ComInc yet (`p_event` is None). Then the events folder of the study case is used (created if missing) and assigned to the ComInc, as PowerFactory does at the first initialisation. Callers therefore never get None, which `clear_folder` and `create_in_folder` would take for the project folder.
 
         Returns:
             IntEvt: Events folder.
         """
-        return self.get_from_study_case("ComInc", if_not_unique="error").p_event
+        com_inc = self.get_from_study_case("ComInc", if_not_unique="error")
+        if com_inc.p_event is None:
+            com_inc.p_event = self.app.GetFromStudyCase("IntEvt")
+        if com_inc.p_event is None:
+            raise RuntimeError("the active study case has no events folder (IntEvt) and none could be created")
+        return com_inc.p_event
 
     def get_calc_relevant_obj(
         self,

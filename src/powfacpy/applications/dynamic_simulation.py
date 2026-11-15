@@ -136,10 +136,13 @@ class DynamicSimulation(ApplicationBase):
         return event_obj
 
     def clear_all_dyn_sim_events(self) -> None:
-        """Clear all dynamic simulation events."""
+        """Clear all dynamic simulation events (the contents of the events folder of the initial conditions calculation, see `ActiveProject.get_events_folder_from_initial_conditions_calc`)."""
         event_folder: IntEvt = (
             self.act_prj.get_events_folder_from_initial_conditions_calc()
         )
+        if event_folder is None or event_folder.GetClassName() != "IntEvt":
+            # never clear anything else (clear_folder(None) clears the project folder)
+            raise RuntimeError(f"not an events folder: {event_folder}")
         self.act_prj.clear_folder(event_folder)
 
     def create_event(
