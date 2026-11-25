@@ -5,6 +5,11 @@ number-sections: false
 ---
 
 
+## Unreleased
+- Fixed: `DigsilentLibrary` could not resolve names that contain `"/"`, such as the folder `Templates\Steam/Gas/Diesel Power Plants` or templates like `WECC SVSMO1 100/-100/20/-140Mvar 50Hz`, because it split paths at every `"/"`. `"/"` still works as a separator
+- New `Networks.get_template`: a network template of the active project (by name) or of the global library (by the path the GUI shows)
+- New `Networks.insert_template` (*PowerFactory* 2026 and later, `IntTemplate.InsertTemplate`): inserts a template and connects it to a terminal - also a template without an open connection, through a coupler from its highest-voltage terminal - and optionally rates the template's side of the connection (terminals, transformer winding) for the terminal's voltage
+
 ## v0.5.1
 Bug fixes and internal restructuring, no breaking changes.
 
