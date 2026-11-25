@@ -48,6 +48,11 @@ def test_get_template(lib: DigsilentLibrary):
     template = lib.get_template(_REGFM_A1_STORAGE)
     assert template.GetClassName() == "IntTemplate"
     assert template.loc_name == "WECC REGFM_A1 Droop Inverter - Storage"
+    # "/" in a folder name (TemplPp)
+    plant = lib.get_template(
+        r"Templates\Steam/Gas/Diesel Power Plants\General Power Plant Unit"
+    )
+    assert plant.loc_name == "General Power Plant Unit"
 
 
 def test_get_object_root_and_literal_loc_name(lib: DigsilentLibrary):

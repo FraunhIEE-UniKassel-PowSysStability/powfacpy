@@ -17,7 +17,6 @@ from __future__ import annotations
 import sqlite3
 from functools import cached_property
 from pathlib import Path
-from re import split as _re_split
 from warnings import warn
 
 from powfacpy.applications.application_base import ApplicationBase
@@ -127,7 +126,8 @@ class DigsilentLibrary(ApplicationBase):
 
         Each path segment is matched against the child objects' displayed names
         (translated `loc_name`) and, as a fallback, their literal `loc_name`.
-        `"\\"` and `"/"` are both accepted as separators.
+        `"\\"` and `"/"` are both accepted as separators; a `"/"` that is part
+        of a name (`Steam/Gas/Diesel Power Plants`) is recognised as such.
 
         Args:
             display_path: e.g. `r"Templates\\Grid-forming Converters"`. Empty
@@ -136,16 +136,40 @@ class DigsilentLibrary(ApplicationBase):
                 otherwise return None.
         """
         node: PFGeneral = self.root
-        for segment in [s for s in _re_split(r"[\\/]", display_path) if s]:
-            match = self._child_by_name(node, segment)
-            if match is None:
+        parts = [p for p in display_path.split("\\") if p]
+        for segment in parts:
+            node = self._resolve_segment(node, segment, error_if_non_existent)
+            if node is None:
+                return None
+        return node
+
+    def _resolve_segment(
+        self, node: PFGeneral, segment: str, error_if_non_existent: bool
+    ) -> PFGeneral | None:
+        """Resolve one ``"\\"``-separated segment below `node`.
+
+        ``"/"`` separates too, unless it is part of a name - e.g.
+        ``Steam/Gas/Diesel Power Plants`` or ``WECC SVSMO1 100/-100/20/-140Mvar
+        50Hz``: the longest run of ``"/"``-separated parts that names a child wins.
+        """
+        parts = segment.split("/")
+        i = 0
+        while i < len(parts):
+            if not parts[i]:  # leading, trailing or doubled "/"
+                i += 1
+                continue
+            for j in range(len(parts), i, -1):
+                match = self._child_by_name(node, "/".join(parts[i:j]))
+                if match is not None:
+                    node, i = match, j
+                    break
+            else:
                 if not error_if_non_existent:
                     return None
                 raise PFInterfaceError(
-                    f"'{segment}' not found under '{self.gui_path(node)}'. "
+                    f"'{parts[i]}' not found under '{self.gui_path(node)}'. "
                     f"Available: {sorted(self.list_contents(self.gui_path(node)))}."
                 )
-            node = match
         return node
 
     def __getitem__(self, display_path: str) -> PFGeneral:
