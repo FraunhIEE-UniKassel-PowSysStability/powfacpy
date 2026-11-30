@@ -5,7 +5,13 @@ number-sections: false
 ---
 
 
-## Unreleased
+## v0.5.2
+Bug fixes and new functions, no breaking changes.
+
+- Fixed: `clear_all_dyn_sim_events` emptied the whole project, and `create_dyn_sim_event` without a parent folder put the event into the project root, in a study case whose initial conditions were never calculated (no events folder yet). The study case's events folder is now used (created if missing), and `clear_all_dyn_sim_events` clears only an events folder
+- Fixed: `Projects.import_pfd` failed without an active study case or project, e.g. right after `GetApplication`
+- `modelica`: inputs and outputs can be initialised externally or locally (`ModelicaVariable.initialisation`), and `ModelicaModelSpec.local_input_definition` sets the local definition of input start values; both are read from and written to the `__PowerFactory` annotations
+- Type hints for `BlockDefinition`, `Slot`, `CompositeModel` and `DSLModel`, so editors offer the *PowerFactory* attributes on them
 - Fixed: `DigsilentLibrary` could not resolve names that contain `"/"`, such as the folder `Templates\Steam/Gas/Diesel Power Plants` or templates like `WECC SVSMO1 100/-100/20/-140Mvar 50Hz`, because it split paths at every `"/"`. `"/"` still works as a separator
 - New `Networks.get_template`: a network template of the active project (by name) or of the global library (by the path the GUI shows)
 - New `Networks.insert_template` (*PowerFactory* 2026 and later, `IntTemplate.InsertTemplate`): inserts a template and connects it to a terminal - also a template without an open connection, through a coupler from its highest-voltage terminal - and optionally rates the template's side of the connection (terminals, transformer winding) for the terminal's voltage
