@@ -18,6 +18,16 @@ class BlockDefinition(BaseChildStatic):
 
     def __init__(self, obj: BlkDef) -> None:
         super().__init__(obj)
+        self._obj: BlkDef
+
+    def __new__(cls, *args, **kwargs) -> BlkDef | BlockDefinition:
+        """Implemented only to add type hints for the created instance.
+
+        Returns:
+            BlkDef | BlockDefinition: New instance
+        """
+        instance = super().__new__(cls)
+        return instance
 
     @property
     def name(self) -> str:

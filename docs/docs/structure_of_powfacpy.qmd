@@ -65,19 +65,13 @@ from powfacpy.pf_classes.elm.sym import SynchronousMachine
 from powfacpy.base.active_project import ActiveProject
 
 act_prj = ActiveProject()
-sm_pf_native = act_prj.get_calc_relevant_object("SM 01.ElmSym")
+sm_pf_native = act_prj.get_calc_relevant_obj("SM 01.ElmSym")[0]
 sm = SynchronousMachine(sm_pf_native)
 sm.Disconnect() # Method from native PF object
 x = sm.get_averaged_internal_reactance() # Method from powfacpy.pf_classes.elm.sym
 ```
 
 In addition, *pf_classes/protocols.py* contains protocol classes for (almost) all classes from the *PowerFactory* database (automatically created, see *protocol_generator.py*). They are used for type hints for example, as explained in the [Getting Started Tutorial](../tutorials/getting_started.qmd). 
-
-::: {.callout-warning}
-## Protocols
-
-Note that there is a *protocols.py* file in the root directory for compatibility with versions prior to 0.3.0. It will be deprecated and *pf_classes/protocols.py* should be used.
-:::
 
 ## Applications
 - *applications/*

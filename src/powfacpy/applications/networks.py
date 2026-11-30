@@ -1,11 +1,19 @@
 from __future__ import annotations
 
+from math import isclose
 from typing import Callable, Iterable
 from warnings import warn
 
 from powfacpy.applications.application_base import ApplicationBase
 from powfacpy.exceptions import PFInterfaceError
-from powfacpy.pf_classes.protocols import ElmNet, ElmTerm, PFApp, PFGeneral, StaCubic
+from powfacpy.pf_classes.protocols import (
+    ElmNet,
+    ElmTerm,
+    IntTemplate,
+    PFApp,
+    PFGeneral,
+    StaCubic,
+)
 
 #: every connection attribute a branch element may carry (checked with HasAttribute)
 _BRANCH_BUS_ATTRIBUTES: tuple[str, ...] = ("bus1", "bus2", "bushv", "busmv", "buslv")
@@ -659,6 +667,170 @@ class Networks(ApplicationBase):
         cubicle = self.get_vacant_cubicle_of_terminal(terminal)
         branch.SetAttribute(open_attributes[0], cubicle)
         return cubicle
+
+    # ------------------------------------------------------------------ #
+    # network templates
+    # ------------------------------------------------------------------ #
+    def get_template(self, path: str) -> IntTemplate:
+        """A network template (`IntTemplate`) of the active project or the global library.
+
+        `path` is looked up first in the project's templates folder - by the
+        template's name, or by the end of its path below that folder (searched
+        recursively) - then in the global DIgSILENT library by the path the GUI
+        shows, e.g. ``r"Templates\\Wind Turbines\\WECC WTG Type4B 2.0MVA 50Hz"``
+        (see `DigsilentLibrary`).
+
+        Raises:
+            PFInterfaceError: if the name is ambiguous in the project or found nowhere.
+        """
+        from powfacpy.applications.digsilent_library import DigsilentLibrary
+
+        local = self.app.GetProjectFolder("templ")
+        if local is not None:
+            name = path.split("\\")[-1]
+            found = [
+                template
+                for template in local.GetContents("*.IntTemplate", 1)
+                if template.loc_name == name
+                and self._path_inside_grid(local, template).endswith(path)
+            ]
+            if len(found) > 1:
+                raise PFInterfaceError(
+                    f"{len(found)} templates '{path}' in the project's templates folder."
+                )
+            if found:
+                return found[0]
+        return DigsilentLibrary(self.app).get_template(path)
+
+    def insert_template(
+        self,
+        template: IntTemplate | str,
+        terminal: ElmTerm | str,
+        target_folder: PFGeneral,
+        adapt_voltage: bool = True,
+        diagram: PFGeneral | None = None,
+    ) -> StaCubic:
+        """Insert a network template and connect it to a terminal (PowerFactory 2026 and later).
+
+        Uses `IntTemplate.InsertTemplate`. The template's open connection - a
+        branch element with one free side, e.g. a breaker or the HV side of a
+        unit transformer - is connected to a vacant cubicle of `terminal`
+        (given the terminal itself, `InsertTemplate` leaves it open;
+        PowerFactory 2026 SP3). A template without an open connection - e.g. a
+        generator at its own terminal - is connected through a closed coupler
+        (`ElmCoup` ``connector`` in `target_folder`) from its terminal of the
+        highest nominal voltage.
+
+        With `adapt_voltage`, the template's side of the connection takes
+        `terminal`'s nominal voltage: its terminals up to the first
+        transformers, and those transformers' rated voltage on that side (a
+        copy of their type in the project's equipment library, named
+        ``"<type> <voltage> kV"``).
+
+        Args:
+            template: the `IntTemplate`, or its path for `get_template`.
+            terminal: the `ElmTerm` (or its path) to connect to.
+            target_folder: where the template's elements go, e.g. a grid (`ElmNet`).
+            adapt_voltage: rate the template's side of the connection for `terminal`.
+            diagram: also insert the template graphically into this diagram.
+
+        Returns:
+            StaCubic: the cubicle of `terminal` the template is connected through.
+
+        Raises:
+            PFInterfaceError: if PowerFactory has no `InsertTemplate`, the
+                template has no open connection and no unique highest-voltage
+                terminal, or a three-winding transformer would need adapting.
+        """
+        if isinstance(template, str):
+            template = self.get_template(template)
+        terminal = self.act_prj._handle_single_pf_object_or_path_input(terminal)
+        if not hasattr(template, "InsertTemplate"):
+            raise PFInterfaceError(
+                "IntTemplate.InsertTemplate needs PowerFactory 2026 or later."
+            )
+        before = {obj.GetFullName() for obj in target_folder.GetContents("*", 1)}
+        cubicle = self.get_vacant_cubicle_of_terminal(terminal)
+        if diagram is None:
+            template.InsertTemplate(target_folder, cubicle)
+        else:
+            template.InsertTemplate(target_folder, cubicle, None, diagram)
+        inserted = [
+            obj
+            for obj in target_folder.GetContents("*", 1)
+            if obj.GetFullName() not in before
+        ]
+        if cubicle.obj_id is None:
+            self._connect_highest_voltage_terminal(
+                template, inserted, cubicle, target_folder
+            )
+            inserted.append(cubicle.obj_id)
+        if adapt_voltage:
+            self._adapt_to_terminal_voltage(
+                terminal, {obj.GetFullName() for obj in inserted}
+            )
+        return cubicle
+
+    @staticmethod
+    def _connect_highest_voltage_terminal(
+        template: IntTemplate,
+        inserted: list[PFGeneral],
+        cubicle: StaCubic,
+        target_folder: PFGeneral,
+    ) -> None:
+        terminals = [obj for obj in inserted if obj.GetClassName() == "ElmTerm"]
+        if not terminals:
+            raise PFInterfaceError(
+                f"Template '{template.loc_name}' has neither an open connection nor a terminal."
+            )
+        top = max(t.uknom for t in terminals)
+        candidates = [t for t in terminals if isclose(t.uknom, top)]
+        if len(candidates) > 1:
+            raise PFInterfaceError(
+                f"Template '{template.loc_name}' has no open connection and "
+                f"{len(candidates)} terminals at {top:g} kV "
+                f"({', '.join(t.loc_name for t in candidates)}); connect it by hand."
+            )
+        coupler = target_folder.CreateObject("ElmCoup", "connector")
+        coupler.bus1 = cubicle
+        coupler.bus2 = candidates[0].CreateObject("StaCubic", "connector")
+        coupler.on_off = 1
+
+    def _adapt_to_terminal_voltage(self, terminal: ElmTerm, inserted: set[str]) -> None:
+        """Rate the inserted elements' side of the connection for `terminal`'s voltage."""
+        voltage = terminal.uknom
+        terminals, transformers, todo = [terminal], [], [terminal]
+        while todo:
+            for cubicle in self.get_cubicles_of_terminal(todo.pop()):
+                element = cubicle.obj_id
+                if element is None or element.GetFullName() not in inserted:
+                    continue
+                if element.GetClassName() in ("ElmTr2", "ElmTr3"):
+                    transformers.append((element, cubicle))
+                    continue
+                for other in self._branch_terminals(element):
+                    if other not in terminals:
+                        terminals.append(other)
+                        todo.append(other)
+        for other in terminals[1:]:
+            other.uknom = voltage
+        equipment = self.app.GetProjectFolder("equip")
+        for transformer, cubicle in transformers:
+            if transformer.GetClassName() != "ElmTr2":
+                raise PFInterfaceError(
+                    f"'{transformer.loc_name}': only two-winding transformers are adapted."
+                )
+            rating = "utrn_h" if cubicle == transformer.bushv else "utrn_l"
+            kind = transformer.typ_id
+            if isclose(kind.GetAttribute(rating), voltage):
+                continue
+            name = f"{kind.loc_name} {voltage:g} kV"
+            adapted = (
+                equipment.GetContents(f"{name}.TypTr2")
+                or [equipment.AddCopy(kind, name)]
+            )[0]
+            adapted.SetAttribute(rating, voltage)
+            transformer.typ_id = adapted
 
     @staticmethod
     def _path_inside_grid(grid: PFGeneral, element: PFGeneral) -> str:

@@ -9,6 +9,16 @@ class Slot(BaseChildStatic):
 
     def __init__(self, obj: BlkSlot) -> None:
         super().__init__(obj)
+        self._obj: BlkSlot
+
+    def __new__(cls, *args, **kwargs) -> BlkSlot | Slot:
+        """Implemented only to add type hints for the created instance.
+
+        Returns:
+            BlkSlot | Slot: New instance
+        """
+        instance = super().__new__(cls)
+        return instance
 
     @property
     def name(self) -> str:

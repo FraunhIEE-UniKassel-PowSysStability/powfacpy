@@ -13,6 +13,8 @@ from powfacpy.applications.modelica.spec import (
     ModelicaVariable,
     _BASE_TYPE_CODE,
     _BASE_TYPE_NAME,
+    _INITIALISATION_CODE,
+    _INITIALISATION_NAME,
     _METHOD_CODE,
     _METHOD_NAME,
     _VARIABILITY_CODE,
@@ -57,7 +59,9 @@ class ModelicaModel(ApplicationBase):
     ) -> TypMdl:
         """Create the `TypMdl` for `spec` and (optionally) compile it.
 
-        This is the step that turns a parsed `.mo` file (or a hand-built spec) into a usable PowerFactory Modelica model type: it creates the `TypMdl`, sets `modMethod`, fills the input / output / parameter / state / internal declaration tables and the equation (or algorithm) fields, then runs `Check()` and `Compile()`.
+        This is the step that turns a parsed `.mo` file (or a hand-built spec) into a usable PowerFactory Modelica model type: it creates the `TypMdl`, sets `modMethod`, fills the input / output / parameter / state / internal declaration tables (including the inputs' / outputs' Initialisation column, `ModelicaVariable.initialisation`), the equation (or algorithm) fields and the local definition of input start values (`spec.local_input_definition`), then runs `Check()` and `Compile()`.
+
+        Set everything before the first compilation: `Compile()` of an already compiled type reports "The model is already compiled" and keeps the old compiled model if only e.g. the Initialisation column changed - recreate the type instead (`overwrite=True`).
 
         Args:
             spec: the model description.
@@ -106,6 +110,8 @@ class ModelicaModel(ApplicationBase):
         else:
             typ.SetAttribute("initAlgorithm", list(spec.init_equations))
             typ.SetAttribute("algorithm", list(spec.equations))
+        if spec.local_input_definition:
+            typ.SetAttribute("localInputDefinition", list(spec.local_input_definition))
 
         self._check_or_compile(typ, spec.name, compile)
         return typ
@@ -121,7 +127,7 @@ class ModelicaModel(ApplicationBase):
     ) -> None:
         """Write one declaration table of a TypMdl.
 
-        String columns (name/unit/description/size + default|start) are set as whole lists; the numeric-enum columns (base type, variability) must be set element by element (`SetAttribute("inputType:0", 0)`), whole-list writes to them are silently ignored by PowerFactory.
+        String columns (name/unit/description/size + default|start) are set as whole lists; the numeric-enum columns (base type, variability, initialisation) must be set element by element (`SetAttribute("inputType:0", 0)`), whole-list writes to them are silently ignored by PowerFactory.
         """
         if not variables:
             return
@@ -141,6 +147,10 @@ class ModelicaModel(ApplicationBase):
                 typ.SetAttribute(
                     f"{prefix}Variability:{i}", _VARIABILITY_CODE[v.variability]
                 )
+                if v.initialisation:
+                    typ.SetAttribute(
+                        f"{prefix}Init:{i}", _INITIALISATION_CODE[v.initialisation]
+                    )
 
     def _check_or_compile(self, typ: TypMdl, name: str, compile: bool) -> None:
         self.app.ClearOutputWindow()
@@ -223,6 +233,7 @@ class ModelicaModel(ApplicationBase):
             sizes = typ.GetAttribute(f"{prefix}Size") or []
             types = typ.GetAttribute(f"{prefix}Type") or []
             varis = typ.GetAttribute(f"{prefix}Variability") or [] if has_variability else []
+            inits = typ.GetAttribute(f"{prefix}Init") or [] if has_variability else []
             values = (
                 typ.GetAttribute("paramDefault" if prefix == "param" else f"{prefix}Start")
                 or []
@@ -239,6 +250,9 @@ class ModelicaModel(ApplicationBase):
                         size=sizes[i] if i < len(sizes) else "",
                         unit=units[i] if i < len(units) else "",
                         description=descs[i] if i < len(descs) else "",
+                        initialisation=(
+                            _INITIALISATION_NAME.get(int(inits[i]), "") if i < len(inits) else ""
+                        ),
                         **{
                             value_field: values[i] if i < len(values) else "",
                         },
@@ -261,5 +275,6 @@ class ModelicaModel(ApplicationBase):
             internals=read_table("inter", False, "start"),
             init_equations=list(typ.GetAttribute(init_attr) or []),
             equations=list(typ.GetAttribute(eq_attr) or []),
+            local_input_definition=list(typ.GetAttribute("localInputDefinition") or []),
             description=_first(typ.GetAttribute("desc")),
         )

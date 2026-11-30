@@ -96,6 +96,39 @@ def test_create_event(pfsim: DynamicSimulation, activate_powfacpy_test_project):
     )
 
 
+def test_events_in_a_study_case_that_was_never_initialised(
+    pfsim: DynamicSimulation, activate_powfacpy_test_project
+):
+    # a new study case: its ComInc has no events folder until the first initialisation, and clear_folder(None) / create_in_folder(..., None) mean the project folder
+    act_prj = pfsim.act_prj
+    project = act_prj.app.GetActiveProject()
+    study_case = act_prj.create_study_case("test_events_folder", overwrite=True)
+    try:
+        com_inc = act_prj.app.GetFromStudyCase("ComInc")
+        assert com_inc.p_event is None
+        project_contents = set(project.GetContents())
+        pfsim.clear_all_dyn_sim_events()
+        assert set(project.GetContents()) == project_contents
+        folder = act_prj.get_events_folder_from_initial_conditions_calc()
+        assert folder.GetClassName() == "IntEvt" and folder.GetParent() == study_case
+        assert com_inc.p_event == folder
+        # events without a parent folder go there, and clearing removes them
+        target = act_prj.get_unique_obj(
+            r"Network Model\Network Data\test_dyn_sim_interface\Grid 1\General Load HV"
+        )
+        event = pfsim.create_dyn_sim_event(
+            "loadevent.EvtLod", {"time": 1, "p_target": target, "dP": 100}
+        )
+        assert event.GetParent() == folder
+        pfsim.clear_all_dyn_sim_events()
+        assert not folder.GetContents() and set(project.GetContents()) == project_contents
+    finally:
+        act_prj.get_unique_obj(
+            r"Study Cases\test_dyn_sim_interface\Study Case"
+        ).Activate()
+        study_case.Delete()
+
+
 def test_get_parameters_of_dsl_models_in_composite_model(
     pfsim: DynamicSimulation, activate_powfacpy_test_project
 ):

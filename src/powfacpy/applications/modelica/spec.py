@@ -33,6 +33,16 @@ _BASE_TYPE_NAME = {i: name for name, i in _BASE_TYPE_CODE.items()}
 _VARIABILITY_NAME = {i: name for name, i in _VARIABILITY_CODE.items()}
 
 
+# TypMdl.inputInit / outputInit
+INITIALISATIONS = ("external", "local")
+
+
+_INITIALISATION_CODE = {name: i for i, name in enumerate(INITIALISATIONS)}
+
+
+_INITIALISATION_NAME = {i: name for name, i in _INITIALISATION_CODE.items()}
+
+
 # TypMdl.modMethod
 _METHOD_CODE = {"hybrid": 0, "clocked": 1}
 
@@ -45,6 +55,8 @@ class ModelicaVariable:
     """One declared variable of a Modelica model.
 
     `base_type` is Real | Integer | Boolean. `variability` (inputs/outputs only) is continuous | discrete | inherited. `size` is "" for a scalar or e.g. "n" / "[n]" / "3" for a vector (n may be an Integer parameter name). `default` is used for parameters, `start` for inputs/outputs/states/internals.
+
+    `initialisation` (inputs/outputs only) is the PowerFactory "Initialisation" column: "external" (the value is initialised by the connected model), "local" (initialised by this model; a local input is assigned in `ModelicaModelSpec.local_input_definition`) or "" (keep PowerFactory's default: inputs external, outputs local). An output that drives an element input which the element initialises itself (e.g. `ElmLod.Pext`) must be "external". In a `.mo` file it is written as the vendor annotation `annotation(__PowerFactory(initialisation="external"))` at the end of the declaration.
     """
 
     name: str
@@ -57,6 +69,7 @@ class ModelicaVariable:
     default: str = ""
     minimum: str = ""
     maximum: str = ""
+    initialisation: str = ""
 
     @property
     def is_array(self) -> bool:
@@ -85,6 +98,8 @@ class ModelicaModelSpec:
     Three ways to obtain one: `ModelicaModelSpec.from_modelica(path_or_text)` (best-effort parse of a single-model `.mo` file); construct it directly in Python (see the tutorial - the way to go for anything the parser cannot handle); or `ModelicaModel(app).read_model_type(typ)` (reconstruct it from an existing `TypMdl`).
 
     `to_modelica()` renders it back to a standalone `.mo` string; `flattened()` returns an equivalent spec with arrays and `for` loops expanded (needed before creating a `TypMdl`, done automatically by `create_model_type`).
+
+    `local_input_definition` is PowerFactory's "Local definition of input start values" (page Local Initialisation): algorithm statements (`x := expr;`) that assign every input with `initialisation="local"` from inputs, outputs with `initialisation="external"` and parameters. It is the way to give a Hybrid model a value that only the connected model knows at initialisation (e.g. the initial `ElmLod.Pext`): an initial equation `x0 = y` on an external output `y` with `y = f(x0)` in the equations is rejected as an algebraic loop, whereas an unconnected local input `x0 := y;` keeps its initial value during the simulation. In a `.mo` file it is written as the model-level vendor annotation `annotation(__PowerFactory(localInputDefinition="x0 := y;"));` (one line; several statements separated by `;`).
     """
 
     name: str
@@ -96,6 +111,7 @@ class ModelicaModelSpec:
     internals: list[ModelicaVariable] = field(default_factory=list)
     init_equations: list[str] = field(default_factory=list)
     equations: list[str] = field(default_factory=list)
+    local_input_definition: list[str] = field(default_factory=list)
     description: str = ""
     author: str = ""
 
@@ -168,6 +184,9 @@ class ModelicaModelSpec:
             equations=_flatten_equations(
                 self.equations, sizes, array_names, array_lengths
             ),
+            local_input_definition=_flatten_equations(
+                self.local_input_definition, sizes, array_names, array_lengths
+            ),
             description=self.description,
             author=self.author,
         )
@@ -195,6 +214,9 @@ class ModelicaModelSpec:
         kw = "equation" if self.method == "hybrid" else "algorithm"
         lines.append(kw)
         lines += [f"  {e}" for e in self.equations]
+        if self.local_input_definition:
+            statements = " ".join(s.strip() for s in self.local_input_definition)
+            lines.append(f'  annotation(__PowerFactory(localInputDefinition="{statements}"));')
         lines.append(f"end {self.name};")
         return "\n".join(lines) + "\n"
 
@@ -203,7 +225,7 @@ class ModelicaModelSpec:
     def from_modelica(cls, source: str | Path) -> "ModelicaModelSpec":
         """Best-effort parse of a single-model `.mo` file (path or text).
 
-        Understands `model NAME "desc"` ... `end NAME;`, one declaration per line (`[parameter|input|output] Type name[size] [= default] ["desc"]` with optional `(unit=..., start=..., min=..., max=...)` modifiers), a `protected` section (a variable is a state if `der(<name>)` appears in the equations, otherwise an internal variable), and `initial equation` / `equation` / `initial algorithm` / `algorithm` sections. It does not evaluate expressions or handle multi-line declarations - for anything exotic, build the spec directly.
+        Understands `model NAME "desc"` ... `end NAME;`, one declaration per line (`[parameter|input|output] Type name[size] [= default] ["desc"]` with optional `(unit=..., start=..., min=..., max=...)` modifiers), a `protected` section (a variable is a state if `der(<name>)` appears in the equations, otherwise an internal variable), and `initial equation` / `equation` / `initial algorithm` / `algorithm` sections. Two single-line PowerFactory vendor annotations are read: `annotation(__PowerFactory(initialisation="external"|"local"))` at the end of an input/output declaration (`ModelicaVariable.initialisation`) and a model-level `annotation(__PowerFactory(localInputDefinition="..."));` (`local_input_definition`); other annotations are ignored. It does not evaluate expressions or handle multi-line declarations - for anything exotic, build the spec directly.
         """
         text = Path(source).read_text() if _looks_like_path(source) else str(source)
         return _parse_modelica(text)
@@ -271,6 +293,12 @@ def _parse_modelica(text: str) -> ModelicaModelSpec:
         if end_m and end_m.group(1) not in ("when", "for", "if", "while"):
             break  # end of the model (`end <ModelName>;`)
 
+        line, annotation = _split_annotation(line)
+        stripped = line.strip()
+        if not stripped:  # model-level annotation (a line of its own)
+            spec.local_input_definition += _local_input_statements(annotation)
+            continue
+
         low = stripped.lower()
         if low in _SECTION_KEYWORDS:
             tag = _SECTION_KEYWORDS[low]
@@ -305,6 +333,7 @@ def _parse_modelica(text: str) -> ModelicaModelSpec:
             default=(d.group("default") or "").strip(),
             minimum=mods.get("min", ""),
             maximum=mods.get("max", ""),
+            initialisation=_vendor_annotation_value(annotation, "initialisation").lower(),
         )
         if "parameter" in prefixes:
             spec.parameters.append(var)
@@ -326,6 +355,36 @@ def _parse_modelica(text: str) -> ModelicaModelSpec:
             spec.internals.append(var)
     spec.method = method
     return spec
+
+
+_ANNOTATION_START_RE = re.compile(r"(?<!\w)annotation\s*\(")
+
+
+def _split_annotation(line: str) -> tuple[str, str]:
+    """Split a trailing `annotation(...)` (outside string literals) off a source line: `(line without it, terminated by ';' if it was, annotation arguments)`. Returns `(line, "")` if there is none."""
+    for match in _ANNOTATION_START_RE.finditer(line):
+        is_inside_string = line.count('"', 0, match.start()) % 2 == 1
+        if is_inside_string:
+            continue
+        head = line[: match.start()].rstrip()
+        body = line[match.end() :].rstrip().rstrip(";").rstrip().removesuffix(")")
+        return (f"{head};" if head else ""), body
+    return line, ""
+
+
+def _local_input_statements(annotation: str) -> list[str]:
+    """The statements of a model-level `__PowerFactory(localInputDefinition="...")` annotation, each terminated by ';'."""
+    statements = _vendor_annotation_value(annotation, "localInputDefinition")
+    return [f"{s.strip()};" for s in statements.split(";") if s.strip()]
+
+
+def _vendor_annotation_value(annotation: str, key: str) -> str:
+    """The string value of `key` in a `__PowerFactory(...)` vendor annotation (`""` if absent)."""
+    vendor = re.search(r"__PowerFactory\s*\((.*)\)", annotation)
+    if not vendor:
+        return ""
+    value = re.search(rf'\b{re.escape(key)}\s*=\s*"([^"]*)"', vendor.group(1))
+    return value.group(1) if value else ""
 
 
 def _parse_modifiers(text: str) -> dict[str, str]:
