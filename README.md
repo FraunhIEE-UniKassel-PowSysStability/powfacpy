@@ -28,4 +28,4 @@ There are a number of reasons why you should consider using *powfacpy*:
 
 
 ## Contact
-This package is under active development and mainly maintained by *Fraunhofer IEE*. You are welcome to contribute, open issues or get in touch (simon.eberlein@iee.fraunhofer.de). 
+This package is under active development and mainly maintained by *Fraunhofer IEE*. You are welcome to contribute, open issues or get in touch. 
