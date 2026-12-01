@@ -849,6 +849,8 @@ class Networks(ApplicationBase):
                 )
             rating = "utrn_h" if cubicle == transformer.bushv else "utrn_l"
             kind = transformer.typ_id
+            if kind is None:  # no type yet (e.g. set by a script of the template): nothing to rate
+                continue
             if isclose(kind.GetAttribute(rating), voltage):
                 continue
             name = f"{kind.loc_name} {voltage:g} kV"

@@ -77,5 +77,17 @@ def test_insert_template_connects_and_adapts_the_voltage(
     grid.Delete()
 
 
+def test_insert_template_leaves_a_transformer_without_type(networks: Networks):
+    # DIgSILENT's BESS VSM FNN template leaves its park transformer's type to the user
+    grid = _new_grid(networks, "inserted")
+    bus = networks.act_prj.get_unique_obj(_BUS)
+    cubicle = networks.insert_template(r"Templates\Storage Systems\DIgSILENT BESS VSM FNN", bus, grid)
+    assert cubicle.cterm == bus and cubicle.obj_id is not None
+    (park,) = grid.GetContents("Transformer BESS Park.ElmTr2", 1)
+    assert park.typ_id is None
+    grid.Deactivate()
+    grid.Delete()
+
+
 if __name__ == "__main__":
     pytest.main([__file__])
