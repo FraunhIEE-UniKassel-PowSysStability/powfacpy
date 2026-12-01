@@ -18,6 +18,7 @@ _POWER_PLANT = r"Templates\Steam/Gas/Diesel Power Plants\General Power Plant Uni
 _GRID_FORMING = (
     r"Templates\Grid-forming Converters\WECC REGFM_A1 Droop Inverter - Storage"
 )
+_PV_PLANT = r"Templates\Photovoltaic\WECC Large-scale PV Plant 110MVA 50Hz"
 _BUS = r"Network Model\Network Data\Grid\Bus DUT"
 
 
@@ -52,6 +53,9 @@ def test_get_template_from_the_global_library(networks: Networks):
         (_POWER_PLANT, "ElmSym"),
         # a unit at its own 230 kV terminal: coupler, adapted
         (_GRID_FORMING, "ElmGenstat"),
+        # in a substation folder: InsertTemplate leaves the cubicle open,
+        # the transformer's free HV side is wired to it
+        (_PV_PLANT, "ElmPvsys"),
     ],
 )
 def test_insert_template_connects_and_adapts_the_voltage(

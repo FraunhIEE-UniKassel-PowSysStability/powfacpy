@@ -716,7 +716,9 @@ class Networks(ApplicationBase):
         branch element with one free side, e.g. a breaker or the HV side of a
         unit transformer - is connected to a vacant cubicle of `terminal`
         (given the terminal itself, `InsertTemplate` leaves it open;
-        PowerFactory 2026 SP3). A template without an open connection - e.g. a
+        PowerFactory 2026 SP3; where `InsertTemplate` leaves the cubicle open,
+        the one inserted branch with a free side is wired to it). A template
+        without an open connection - e.g. a
         generator at its own terminal - is connected through a closed coupler
         (`ElmCoup` ``connector`` in `target_folder`) from its terminal of the
         highest nominal voltage.
@@ -761,8 +763,10 @@ class Networks(ApplicationBase):
             if obj.GetFullName() not in before
         ]
         if cubicle.obj_id is None:
-            self._connect_highest_voltage_terminal(
-                template, inserted, cubicle, target_folder
+            self._connect_open_branch(inserted, cubicle) or (
+                self._connect_highest_voltage_terminal(
+                    template, inserted, cubicle, target_folder
+                )
             )
             inserted.append(cubicle.obj_id)
         if adapt_voltage:
@@ -770,6 +774,29 @@ class Networks(ApplicationBase):
                 terminal, {obj.GetFullName() for obj in inserted}
             )
         return cubicle
+
+    @staticmethod
+    def _connect_open_branch(inserted: list[PFGeneral], cubicle: StaCubic) -> bool:
+        """Wire the one inserted branch element with a free side to `cubicle`.
+
+        `InsertTemplate` leaves `cubicle` open for some templates although
+        they have an open connection, e.g. the unit transformer's HV side of
+        a plant inside a substation folder (``WECC Large-scale PV Plant``;
+        PowerFactory 2026 SP3). Returns False if there is no such element or
+        more than one.
+        """
+        open_sides = [
+            (obj, attribute)
+            for obj in inserted
+            if obj.GetClassName().startswith("Elm")
+            for attribute in _BRANCH_BUS_ATTRIBUTES
+            if obj.HasAttribute(attribute) and obj.GetAttribute(attribute) is None
+        ]
+        if len(open_sides) != 1:
+            return False
+        branch, attribute = open_sides[0]
+        branch.SetAttribute(attribute, cubicle)
+        return True
 
     @staticmethod
     def _connect_highest_voltage_terminal(
