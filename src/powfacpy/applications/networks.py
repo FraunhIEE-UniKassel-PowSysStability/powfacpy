@@ -861,6 +861,40 @@ class Networks(ApplicationBase):
             adapted.SetAttribute(rating, voltage)
             transformer.typ_id = adapted
 
+    def delete_grid(self, grid: ElmNet | str, delete_diagram: bool = True) -> None:
+        """Delete a grid (`ElmNet`) with everything in it.
+
+        The grid is deactivated first (PowerFactory does not delete an active
+        grid). The cubicles its elements occupy at terminals of other grids -
+        e.g. where a device was connected to a test bench - would stay behind
+        empty; they are deleted too, so the terminals are as before the
+        device was connected.
+
+        Args:
+            grid: the `ElmNet` (or its path).
+            delete_diagram: also delete the grid's single-line diagram (`pDiagram`).
+
+        Raises:
+            PFInterfaceError: if PowerFactory does not delete the grid.
+        """
+        grid = self.act_prj._handle_single_pf_object_or_path_input(grid)
+        inside = grid.GetFullName() + "\\"
+        outside_cubicles = []
+        for element in grid.GetContents("*", 1):
+            for attribute in _BRANCH_BUS_ATTRIBUTES:
+                cubicle = element.GetAttribute(attribute) if element.HasAttribute(attribute) else None
+                if cubicle is not None and not cubicle.GetFullName().startswith(inside):
+                    outside_cubicles.append(cubicle)
+        diagram = grid.GetAttribute("pDiagram") if delete_diagram else None
+        grid.Deactivate()
+        if grid.Delete():
+            raise PFInterfaceError(f"Could not delete the grid '{grid.loc_name}'.")
+        if diagram is not None:
+            diagram.Delete()
+        for cubicle in outside_cubicles:
+            if not cubicle.IsDeleted():
+                cubicle.Delete()
+
     @staticmethod
     def _path_inside_grid(grid: PFGeneral, element: PFGeneral) -> str:
         """Relative ``"\\"``-joined `loc_name` path of `element` below `grid`.

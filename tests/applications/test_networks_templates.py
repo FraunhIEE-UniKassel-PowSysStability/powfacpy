@@ -89,5 +89,36 @@ def test_insert_template_leaves_a_transformer_without_type(networks: Networks):
     grid.Delete()
 
 
+def test_delete_grid_removes_the_cubicles_it_leaves(networks: Networks):
+    bus = networks.act_prj.get_unique_obj(_BUS)
+    cubicles_before = len(bus.GetContents("*.StaCubic"))
+    grid = _new_grid(networks, "inserted")
+    networks.insert_template(_WIND_TURBINE, bus, grid)
+    assert len(bus.GetContents("*.StaCubic")) == cubicles_before + 1
+    networks.delete_grid(grid)
+    assert len(bus.GetContents("*.StaCubic")) == cubicles_before
+    assert not networks.act_prj.network_data_folder.GetContents("inserted.ElmNet")
+
+
+def test_fill_free_slot_of_a_composite_model(networks: Networks):
+    from powfacpy.pf_classes.elm.comp import CompositeModel
+
+    grid = _new_grid(networks, "inserted")
+    bus = networks.act_prj.get_unique_obj(_BUS)
+    networks.insert_template(r"Templates\Plant Controllers\WECC Plant Controller 50Hz", bus, grid)
+    (plant_controller,) = [c for c in grid.GetContents("*.ElmComp", 1) if c.GetParent() == grid]
+    networks.insert_template(_WIND_TURBINE, bus, grid)
+    (frame,) = grid.GetContents("WECC WT Control System Type 4B.ElmComp", 1)
+    slots_before = list(frame.pelm)
+    terminal = grid.GetContents("*.ElmTerm", 1)[0]
+    assert not CompositeModel(frame).fill_free_slot(terminal)  # no slot takes a terminal
+    assert list(frame.pelm) == slots_before
+    assert len(CompositeModel(frame).get_free_slots_accepting(plant_controller)) == 1  # unambiguous
+    assert list(frame.pelm) == slots_before
+    assert CompositeModel(frame).fill_free_slot(plant_controller)
+    assert plant_controller in list(frame.pelm)
+    networks.delete_grid(grid)
+
+
 if __name__ == "__main__":
     pytest.main([__file__])
