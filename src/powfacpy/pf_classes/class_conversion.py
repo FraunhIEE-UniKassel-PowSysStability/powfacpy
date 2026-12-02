@@ -16,6 +16,7 @@ from powfacpy.pf_classes.elm.sym import SynchronousMachine
 from powfacpy.pf_classes.elm.genstat import StaticGenerator
 from powfacpy.pf_classes.elm.pvsys import PVSystem
 from powfacpy.pf_classes.elm.tr2 import TransformerTwoWinding
+from powfacpy.pf_classes.int.template import Template
 from powfacpy.pf_classes.protocols import PFGeneral
 
 
@@ -31,5 +32,8 @@ pf_to_powfacpy_class_mapping = {
     "Blk": {
         "Def": BlockDefinition,
         "Slot": Slot,
+    },
+    "Int": {
+        "Template": Template,
     },
 }

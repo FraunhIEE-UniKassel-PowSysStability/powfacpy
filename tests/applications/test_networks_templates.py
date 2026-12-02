@@ -1,4 +1,5 @@
-"""Tests for `Networks.get_template` and `Networks.insert_template`.
+"""Tests for `Networks.get_template`, `Networks.insert_template` (`Template.insert`),
+`Networks.delete_grid` (`Network.delete`) and `CompositeModel.fill_free_slot`.
 
 Needs PowerFactory 2026 or later (`IntTemplate.InsertTemplate`); uses the
 component_tests project (SMIB test bench, ``Bus DUT`` at 20 kV).
@@ -87,6 +88,29 @@ def test_insert_template_leaves_a_transformer_without_type(networks: Networks):
     assert park.typ_id is None
     grid.Deactivate()
     grid.Delete()
+
+
+def test_template_inserts_itself(networks: Networks):
+    from powfacpy.pf_classes.int.template import Template
+
+    grid = _new_grid(networks, "inserted")
+    bus = networks.act_prj.get_unique_obj(_BUS)
+    cubicle = Template(networks.get_template(_WIND_TURBINE)).insert(bus, grid)
+    assert cubicle.cterm == bus and cubicle.obj_id.GetFullName().startswith(grid.GetFullName())
+    assert networks.app.GetFromStudyCase("ComLdf").Execute() == 0
+    networks.delete_grid(grid)
+
+
+def test_network_deletes_itself(networks: Networks):
+    from powfacpy.pf_classes.elm.net import Network
+
+    bus = networks.act_prj.get_unique_obj(_BUS)
+    cubicles_before = len(bus.GetContents("*.StaCubic"))
+    grid = _new_grid(networks, "inserted")
+    networks.insert_template(_GRID_FORMING, bus, grid)  # connected through a coupler
+    Network(grid).delete()
+    assert len(bus.GetContents("*.StaCubic")) == cubicles_before
+    assert not networks.act_prj.network_data_folder.GetContents("inserted.ElmNet")
 
 
 def test_delete_grid_removes_the_cubicles_it_leaves(networks: Networks):

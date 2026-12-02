@@ -18,6 +18,7 @@ from powfacpy.pf_classes.blk.slot import Slot
 from powfacpy.pf_classes.elm.comp import CompositeModel
 from powfacpy.pf_classes.elm.dsl import DSLModel
 from powfacpy.pf_classes.elm.sym import SynchronousMachine
+from powfacpy.pf_classes.int.template import Template
 
 
 class _FakePFObject:
@@ -36,6 +37,7 @@ class _FakePFObject:
         ("ElmComp", CompositeModel),
         ("BlkDef", BlockDefinition),
         ("BlkSlot", Slot),
+        ("IntTemplate", Template),
     ],
 )
 def test_convert_pf_obj_to_powfacpy_maps_known_classes(class_name, expected_type):

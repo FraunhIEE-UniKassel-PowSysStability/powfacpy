@@ -5,6 +5,16 @@ number-sections: false
 ---
 
 
+## Unreleased
+New functions, no breaking changes.
+
+- New class `Template` (`powfacpy.pf_classes.int.template`, for `IntTemplate`): `Template.insert` inserts a network template and connects it to a terminal. `Networks.insert_template` is now a thin wrapper of it
+- New `Networks.adapt_to_terminal_voltage`: rates the side of given elements connected to a terminal (terminals up to the first transformers, those transformers' winding) for the terminal's voltage; used by `Template.insert`
+- New `Network.delete` (`powfacpy.pf_classes.elm.net`) and its wrapper `Networks.delete_grid`: delete a grid with its diagram and the cubicles its elements leave behind at terminals of other grids
+- New `CompositeModel.get_free_slots_accepting` and `CompositeModel.fill_free_slot`: the free slots whose filter accepts an element, and assigning the element to the one that does (an error if several do)
+- `insert_template` wires the one inserted branch with a free side when `InsertTemplate` leaves the cubicle open, and leaves transformers without a type alone
+- `BRANCH_BUS_ATTRIBUTES` (`powfacpy.applications.networks`) is public
+
 ## v0.5.2
 Bug fixes and new functions, no breaking changes.
 
