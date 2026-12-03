@@ -73,8 +73,10 @@ class Projects:
         imported_project = initial_project = initial_study_case = None
         try:
             if keep_current_project_activated:
-                initial_project = ap._obj
-                initial_study_case = ap.get_active_study_case()
+                # None when no project is active (ap._obj would raise)
+                initial_project = ap.app.GetActiveProject()
+                if initial_project is not None:
+                    initial_study_case = ap.app.GetActiveStudyCase()
             # No active study case is fine for an import (e.g. no project
             # activated yet): PowerFactory then creates the command in a
             # temporary folder.

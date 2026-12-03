@@ -14,6 +14,7 @@ New functions, no breaking changes.
 - New `CompositeModel.get_free_slots_accepting` and `CompositeModel.fill_free_slot`: the free slots whose filter accepts an element, and assigning the element to the one that does (an error if several do)
 - `insert_template` wires the one inserted branch with a free side when `InsertTemplate` leaves the cubicle open, and leaves transformers without a type alone
 - `BRANCH_BUS_ATTRIBUTES` (`powfacpy.applications.networks`) is public
+- Fix: `import_project` / `Projects.import_pfd` with `keep_current_project_activated=True` no longer fail when no project is active
 
 ## v0.5.2
 Bug fixes and new functions, no breaking changes.
