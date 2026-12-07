@@ -16,7 +16,8 @@ from powfacpy.pf_classes.protocols import (
 )
 
 #: every connection attribute a branch element may carry (checked with HasAttribute)
-_BRANCH_BUS_ATTRIBUTES: tuple[str, ...] = ("bus1", "bus2", "bushv", "busmv", "buslv")
+BRANCH_BUS_ATTRIBUTES: tuple[str, ...] = ("bus1", "bus2", "bushv", "busmv", "buslv")
+_BRANCH_BUS_ATTRIBUTES = BRANCH_BUS_ATTRIBUTES  # the earlier, private name
 
 
 class Networks(ApplicationBase):
@@ -622,7 +623,7 @@ class Networks(ApplicationBase):
     def _branch_terminals(self, branch: PFGeneral) -> list[ElmTerm]:
         """The terminals at the connected ends of a branch element (`bus*` cubicles -> `cterm`)."""
         terminals: list[ElmTerm] = []
-        for attribute in _BRANCH_BUS_ATTRIBUTES:
+        for attribute in BRANCH_BUS_ATTRIBUTES:
             if branch.HasAttribute(attribute):
                 cubicle = branch.GetAttribute(attribute)
                 if cubicle is not None:
@@ -654,7 +655,7 @@ class Networks(ApplicationBase):
         terminal = self.act_prj._handle_single_pf_object_or_path_input(terminal)
         open_attributes = [
             attribute
-            for attribute in _BRANCH_BUS_ATTRIBUTES
+            for attribute in BRANCH_BUS_ATTRIBUTES
             if branch.HasAttribute(attribute)
             and branch.GetAttribute(attribute) is None
         ]
@@ -712,11 +713,14 @@ class Networks(ApplicationBase):
     ) -> StaCubic:
         """Insert a network template and connect it to a terminal (PowerFactory 2026 and later).
 
+        A thin wrapper of `Template.insert` (`powfacpy.pf_classes.int.template`).
         Uses `IntTemplate.InsertTemplate`. The template's open connection - a
         branch element with one free side, e.g. a breaker or the HV side of a
         unit transformer - is connected to a vacant cubicle of `terminal`
         (given the terminal itself, `InsertTemplate` leaves it open;
-        PowerFactory 2026 SP3). A template without an open connection - e.g. a
+        PowerFactory 2026 SP3; where `InsertTemplate` leaves the cubicle open,
+        the one inserted branch with a free side is wired to it). A template
+        without an open connection - e.g. a
         generator at its own terminal - is connected through a closed coupler
         (`ElmCoup` ``connector`` in `target_folder`) from its terminal of the
         highest nominal voltage.
@@ -742,62 +746,33 @@ class Networks(ApplicationBase):
                 template has no open connection and no unique highest-voltage
                 terminal, or a three-winding transformer would need adapting.
         """
+        from powfacpy.pf_classes.int.template import Template
+
         if isinstance(template, str):
             template = self.get_template(template)
+        return Template(template).insert(terminal, target_folder, adapt_voltage=adapt_voltage, diagram=diagram)
+
+    def adapt_to_terminal_voltage(self, terminal: ElmTerm | str, elements: Iterable[PFGeneral]) -> None:
+        """Rate the side of `elements` connected to `terminal` for its nominal voltage.
+
+        Starting at `terminal`, the given elements are followed through their
+        terminals up to the first transformers: those terminals take
+        `terminal`'s nominal voltage, and the transformers' rated voltage on
+        that side too (a copy of their type in the project's equipment
+        library, named ``"<type> <voltage> kV"``; a transformer without a type
+        is left alone). Elements not in `elements` are not followed, so the
+        rest of the network keeps its ratings. E.g. a device inserted from a
+        template rated for another voltage (`Template.insert`).
+
+        Args:
+            terminal: the `ElmTerm` (or its path) whose voltage is taken over.
+            elements: the elements that may be re-rated (and followed).
+
+        Raises:
+            PFInterfaceError: if a three-winding transformer would need adapting.
+        """
         terminal = self.act_prj._handle_single_pf_object_or_path_input(terminal)
-        if not hasattr(template, "InsertTemplate"):
-            raise PFInterfaceError(
-                "IntTemplate.InsertTemplate needs PowerFactory 2026 or later."
-            )
-        before = {obj.GetFullName() for obj in target_folder.GetContents("*", 1)}
-        cubicle = self.get_vacant_cubicle_of_terminal(terminal)
-        if diagram is None:
-            template.InsertTemplate(target_folder, cubicle)
-        else:
-            template.InsertTemplate(target_folder, cubicle, None, diagram)
-        inserted = [
-            obj
-            for obj in target_folder.GetContents("*", 1)
-            if obj.GetFullName() not in before
-        ]
-        if cubicle.obj_id is None:
-            self._connect_highest_voltage_terminal(
-                template, inserted, cubicle, target_folder
-            )
-            inserted.append(cubicle.obj_id)
-        if adapt_voltage:
-            self._adapt_to_terminal_voltage(
-                terminal, {obj.GetFullName() for obj in inserted}
-            )
-        return cubicle
-
-    @staticmethod
-    def _connect_highest_voltage_terminal(
-        template: IntTemplate,
-        inserted: list[PFGeneral],
-        cubicle: StaCubic,
-        target_folder: PFGeneral,
-    ) -> None:
-        terminals = [obj for obj in inserted if obj.GetClassName() == "ElmTerm"]
-        if not terminals:
-            raise PFInterfaceError(
-                f"Template '{template.loc_name}' has neither an open connection nor a terminal."
-            )
-        top = max(t.uknom for t in terminals)
-        candidates = [t for t in terminals if isclose(t.uknom, top)]
-        if len(candidates) > 1:
-            raise PFInterfaceError(
-                f"Template '{template.loc_name}' has no open connection and "
-                f"{len(candidates)} terminals at {top:g} kV "
-                f"({', '.join(t.loc_name for t in candidates)}); connect it by hand."
-            )
-        coupler = target_folder.CreateObject("ElmCoup", "connector")
-        coupler.bus1 = cubicle
-        coupler.bus2 = candidates[0].CreateObject("StaCubic", "connector")
-        coupler.on_off = 1
-
-    def _adapt_to_terminal_voltage(self, terminal: ElmTerm, inserted: set[str]) -> None:
-        """Rate the inserted elements' side of the connection for `terminal`'s voltage."""
+        inserted = {obj.GetFullName() for obj in elements}
         voltage = terminal.uknom
         terminals, transformers, todo = [terminal], [], [terminal]
         while todo:
@@ -822,6 +797,8 @@ class Networks(ApplicationBase):
                 )
             rating = "utrn_h" if cubicle == transformer.bushv else "utrn_l"
             kind = transformer.typ_id
+            if kind is None:  # no type yet (e.g. set by a script of the template): nothing to rate
+                continue
             if isclose(kind.GetAttribute(rating), voltage):
                 continue
             name = f"{kind.loc_name} {voltage:g} kV"
@@ -831,6 +808,26 @@ class Networks(ApplicationBase):
             )[0]
             adapted.SetAttribute(rating, voltage)
             transformer.typ_id = adapted
+
+    def delete_grid(self, grid: ElmNet | str, delete_diagram: bool = True) -> None:
+        """Delete a grid (`ElmNet`) with everything in it.
+
+        A thin wrapper of `Network.delete` (`powfacpy.pf_classes.elm.net`). The grid is deactivated first (PowerFactory does not delete an active
+        grid). The cubicles its elements occupy at terminals of other grids -
+        e.g. where a device was connected to a test bench - would stay behind
+        empty; they are deleted too, so the terminals are as before the
+        device was connected.
+
+        Args:
+            grid: the `ElmNet` (or its path).
+            delete_diagram: also delete the grid's single-line diagram (`pDiagram`).
+
+        Raises:
+            PFInterfaceError: if PowerFactory does not delete the grid.
+        """
+        from powfacpy.pf_classes.elm.net import Network
+
+        Network(self.act_prj._handle_single_pf_object_or_path_input(grid)).delete(delete_diagram)
 
     @staticmethod
     def _path_inside_grid(grid: PFGeneral, element: PFGeneral) -> str:

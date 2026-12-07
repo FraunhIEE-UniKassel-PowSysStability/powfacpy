@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from powfacpy.base.active_project import ActiveProjectCached
+from powfacpy.exceptions import PFInterfaceError
 from powfacpy.pf_classes.protocols import PFGeneral, BlkSlot, ElmComp, ElmDsl
 from powfacpy.pf_classes.elm.elm_base import ElmBase
 from powfacpy.pf_classes.blk.slot import Slot
@@ -76,6 +77,66 @@ class CompositeModel(ElmBase):
         pfplt.set_shown_page_as_active_page()
         path = target_dir + "\\" + file_name
         return pfplt.export_active_page(format=format, path=path)
+
+    def get_free_slots_accepting(self, element: PFGeneral) -> list[int]:
+        """Positions in `pelm` of the free slots whose filter accepts `element`.
+
+        The slots' filters (class and name) are not readable through the
+        API, so `element` is tried in each free position: `SlotUpdate` empties
+        a slot whose filter rejects it (checked in PowerFactory 2026 SP3).
+        The slots are restored afterwards.
+
+        Args:
+            element: the network element (or composite model) to try.
+
+        Returns:
+            list[int]: the accepting positions; empty if none accepts.
+        """
+        original = list(self.get_network_elms())
+        accepting = []
+        try:
+            for i, current in enumerate(original):
+                if current is not None:
+                    continue
+                self._obj.pelm = original[:i] + [element] + original[i + 1 :]
+                self._obj.SlotUpdate()
+                if element in list(self.get_network_elms()):
+                    accepting.append(i)
+        finally:
+            self._obj.pelm = original
+        return accepting
+
+    def fill_free_slot(self, element: PFGeneral) -> bool:
+        """Put `element` into the one free slot that accepts it.
+
+        All free slots are tried (`get_free_slots_accepting`), so the slot is
+        unambiguous: if more than one accepts `element`, nothing is assigned
+        and an error is raised. E.g. a plant controller's composite model
+        into the ``Plant Control`` slot of a WECC turbine frame.
+
+        Args:
+            element: the network element (or composite model) to assign.
+
+        Returns:
+            bool: True if `element` was assigned; False (and the slots
+            unchanged) if no free slot accepts it.
+
+        Raises:
+            PFInterfaceError: if more than one free slot accepts `element`.
+        """
+        accepting = self.get_free_slots_accepting(element)
+        if not accepting:
+            return False
+        if len(accepting) > 1:
+            raise PFInterfaceError(
+                f"{len(accepting)} free slots of '{self._obj.loc_name}' accept "
+                f"'{element.loc_name}' (positions {accepting} in pelm); assign it explicitly."
+            )
+        slots = list(self.get_network_elms())
+        slots[accepting[0]] = element
+        self._obj.pelm = slots
+        self._obj.SlotUpdate()
+        return True
 
     def get_dsl_models_in_slots(self) -> list[ElmDsl]:
         """Get all network elements in the slots that are of class 'ElmDsl'"""
