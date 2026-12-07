@@ -5,7 +5,7 @@ number-sections: false
 ---
 
 
-## Unreleased
+## v0.6.0
 New functions, no breaking changes.
 
 - New class `Template` (`powfacpy.pf_classes.int.template`, for `IntTemplate`): `Template.insert` inserts a network template and connects it to a terminal. `Networks.insert_template` is now a thin wrapper of it
@@ -13,6 +13,7 @@ New functions, no breaking changes.
 - New `Network.delete` (`powfacpy.pf_classes.elm.net`) and its wrapper `Networks.delete_grid`: delete a grid with its diagram and the cubicles its elements leave behind at terminals of other grids
 - New `CompositeModel.get_free_slots_accepting` and `CompositeModel.fill_free_slot`: the free slots whose filter accepts an element, and assigning the element to the one that does (an error if several do)
 - `insert_template` wires the one inserted branch with a free side when `InsertTemplate` leaves the cubicle open, and leaves transformers without a type alone
+- New `set_qv_characteristic` on `StaticGenerator` and `PVSystem` (mixin `QVCharacteristicBase`): switches the local controller to the Q(V)-characteristic and sets droop (or gain), reference voltage / deadband and reactive power limits
 - `BRANCH_BUS_ATTRIBUTES` (`powfacpy.applications.networks`) is public
 - Fix: `import_project` / `Projects.import_pfd` with `keep_current_project_activated=True` no longer fail when no project is active
 
