@@ -4,14 +4,15 @@ from powfacpy.pf_classes.protocols import ElmPvsys
 from powfacpy.pf_classes.elm.elm_base import (
     ElmBase,
     SinglePortBase,
+    QVCharacteristicBase,
     ElmPlantControlledBase,
 )
 
 
-class PVSystem(ElmBase, SinglePortBase, ElmPlantControlledBase):
+class PVSystem(ElmBase, SinglePortBase, QVCharacteristicBase, ElmPlantControlledBase):
     """Wrapper for `ElmPvsys` (PV system).
 
-    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled "Operating Point Reactive Power/Voltage: Input Mode".
+    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled "Operating Point Reactive Power/Voltage: Input Mode".
     """
 
     __slots__ = ()

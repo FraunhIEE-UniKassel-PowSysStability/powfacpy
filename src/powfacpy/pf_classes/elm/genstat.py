@@ -4,14 +4,17 @@ from powfacpy.pf_classes.protocols import ElmGenstat
 from powfacpy.pf_classes.elm.elm_base import (
     ElmBase,
     SinglePortBase,
+    QVCharacteristicBase,
     ElmPlantControlledBase,
 )
 
 
-class StaticGenerator(ElmBase, SinglePortBase, ElmPlantControlledBase):
+class StaticGenerator(
+    ElmBase, SinglePortBase, QVCharacteristicBase, ElmPlantControlledBase
+):
     """Wrapper for `ElmGenstat` (static generator).
 
-    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`.
+    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`.
     """
 
     __slots__ = ()

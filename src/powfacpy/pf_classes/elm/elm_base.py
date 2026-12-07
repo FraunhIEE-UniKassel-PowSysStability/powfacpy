@@ -276,6 +276,76 @@ class SinglePortBase(ABC):
         )
         return wrapped
 
+
+class QVCharacteristicBase(ABC):
+    """Mixin for elements with PowerFactory's "Q(V)-Characteristic" local controller (`ElmGenstat`, `ElmPvsys`): reactive power droop on the terminal voltage in the load flow, without a station controller.
+
+    Always mixed together with `ElmBase`, so `self._obj` is the wrapped PowerFactory object.
+    """
+
+    __slots__ = ()
+
+    def set_qv_characteristic(
+        self,
+        droop: float | None = None,
+        *,
+        gain: float | None = None,
+        reference_voltage: float = 1.0,
+        deadband: tuple[float, float] | None = None,
+        reactive_power_limits: tuple[float, float] | None = None,
+    ) -> None:
+        """Switch the local controller to the Q(V)-characteristic (`av_mode` = "qvchar") and define the droop on the element.
+
+        Load flow behaviour (generator orientation, `S_r` = `sgn * ngnum`, `u` = terminal voltage):
+
+            Q = qgini - S_r * (100 / droop) * (u - u_ref)
+
+        where `u_ref` is `reference_voltage`, or with a `deadband` the nearer deadband limit while `u` is outside the band (`Q = qgini` inside it). So Q is absorbed at overvoltage and injected at undervoltage; the dispatched reactive power `qgini` shifts the characteristic (set it e.g. with `set_power_dispatch`). The result is limited by `reactive_power_limits` and by the element's reactive power operational limits.
+
+        Any Q(V)-curve object (`pQVcurve`) and separate over-/underexcited droops (`iopt_tdr`) are cleared, so the characteristic defined here is the one used.
+
+        Powers are in the element's own units: MVA/Mvar for `ElmGenstat`, kVA/kvar for `ElmPvsys`.
+
+        Args:
+            droop: Droop `ddroop` [%]: the voltage deviation [% of nominal] that changes Q by `S_r`. Mutually exclusive with `gain`.
+
+            gain: Droop gain k [p.u./p.u.] in Q = k * (u_ref - u), with Q in p.u. of `S_r`; equivalent to `droop = 100 / gain`. Mutually exclusive with `droop`.
+
+            reference_voltage: Voltage [p.u.] at which Q equals `qgini` if no `deadband` is given. Defaults to 1.0.
+
+            deadband: Voltage deadband (lower, upper) [p.u.] (`udeadblow`, `udeadbup`). Overrides `reference_voltage`.
+
+            reactive_power_limits: (minimum, maximum) reactive power of the characteristic (`Qfu_min`, `Qfu_max`). If None, the limits are left unchanged.
+        """
+        if (droop is None) == (gain is None):
+            raise PFInterfaceError("Pass exactly one of 'droop' and 'gain'.")
+        if droop is None:
+            if gain <= 0:
+                raise PFInterfaceError(f"'gain' must be positive, got {gain}.")
+            droop = 100.0 / gain
+        elif droop <= 0:
+            raise PFInterfaceError(f"'droop' must be positive, got {droop}.")
+        lower, upper = deadband if deadband is not None else (reference_voltage,) * 2
+        if lower > upper:
+            raise PFInterfaceError(
+                f"The lower deadband limit ({lower}) must not exceed the upper one ({upper})."
+            )
+        if reactive_power_limits is not None and not (
+            reactive_power_limits[0] < reactive_power_limits[1]
+        ):
+            raise PFInterfaceError(
+                f"Reactive power limits {reactive_power_limits} must be (minimum, maximum) with minimum < maximum."
+            )
+        obj = self._obj
+        obj.av_mode = "qvchar"
+        obj.pQVcurve = None
+        obj.iopt_tdr = 0
+        obj.ddroop = droop
+        obj.udeadblow, obj.udeadbup = lower, upper
+        if reactive_power_limits is not None:
+            obj.Qfu_min, obj.Qfu_max = reactive_power_limits
+
+
 class ElmPlantControlledBase(ABC):
     """Elm that can be part of DSL frame (has attribute 'c_pmod' that points to a composite frame, i.e. a plant model)."""
 
