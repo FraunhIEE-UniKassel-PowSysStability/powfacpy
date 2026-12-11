@@ -335,7 +335,8 @@ class Database(ApplicationBase):
                 attr = enum_class[var].value
                 if obj.HasAttribute(attr):
                     val = obj.GetAttribute(attr)
-                    if not val:
+                    # empty strings/lists/objects -> None, but keep numeric zeros (0, 0.0, False)
+                    if not val and not isinstance(val, (int, float)):
                         val = None
                 else:
                     val = None

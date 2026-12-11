@@ -243,6 +243,19 @@ def test_get_result_variables_index_formats(
     assert list(by_name.index) == [terminal.loc_name]
 
 
+def test_get_result_variables_keeps_zero_values(database: Database, machine):
+    df = database.get_result_variables("ElmSym", "t:*", objs=[machine])
+    zero_attrs = [
+        attr
+        for attr, _ in df.columns
+        if machine.HasAttribute(attr) and machine.GetAttribute(attr) == 0
+    ]
+    assert zero_attrs, "test needs at least one zero-valued type parameter"
+    for attr in zero_attrs:
+        value = df.xs(attr, axis=1, level=0).iloc[0, 0]
+        assert value is not None and value == 0, attr
+
+
 # --------------------------------------------------------------------------- #
 # composite models
 # --------------------------------------------------------------------------- #
