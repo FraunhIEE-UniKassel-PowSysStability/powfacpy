@@ -5,6 +5,11 @@ number-sections: false
 ---
 
 
+## v0.6.1
+Bug fix, no breaking changes.
+
+- Fixed: `Database.get_result_variables` returned `None` for result variables and parameters whose value is zero (e.g. `"t:*"` type parameters of `ElmSym`). Zeros are kept now; only empty values (empty strings, lists, missing objects) become `None`
+
 ## v0.6.0
 New functions, no breaking changes.
 
