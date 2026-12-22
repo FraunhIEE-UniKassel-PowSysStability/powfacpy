@@ -51,19 +51,24 @@ act_prj = ActiveProject(app)
 
 Note that `pfp` has an attribute `app` that can be used similar to the `app` variable we loaded from the `powerfactory` module. 
 
-The *PowerFactory* project used in this tutorial can be found in the powfacpy repository under *tests\tests_input\powfacpy_tests.pfd*. 
+The *PowerFactory* project used in this tutorial can be found in the powfacpy repository under *tests\tests_input\powfacpy_tests.pfd*. The tutorial changes the project, so we work on a fresh copy of it (overwriting the copy of a previous run):
+
+```{python}
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+project_copy = act_prj.copy_project(rf"{POWFACPY_FOLDER}\powfacpy_tests", POWFACPY_FOLDER, new_name="tutorial_getting_started")
+```
 
 Here are two ways to 1. show the PowerFactory application and 2. activate a project:
 
 ```{python}
 app.Show()
 app.ActivateProject(
-    r"powfacpy\powfacpy_tests_copy_to_run_tests"
+    r"powfacpy\tutorial_getting_started"
 )  # You may change the project path.
 
 act_prj.app.Show()
 act_prj.app.ActivateProject(
-    r"powfacpy\powfacpy_tests_copy_to_run_tests"
+    r"powfacpy\tutorial_getting_started"
 )  # You may change the project path.
 ```
 

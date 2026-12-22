@@ -67,9 +67,11 @@ app = powerfactory.GetApplication()
 pf_app: PFApp = powerfactory.GetApplication()
 act_prj = ActiveProject(pf_app)
 act_prj.app.Show()
-act_prj.app.ActivateProject(
-    "powfacpy\\39_bus_new_england_copy_to_run_tests"
-)  # You may change the project path.
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+act_prj.copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_network_matrices_pandapower"
+).Activate()
 act_prj.activate_study_case("Study Cases\\2.1 Simulation Fault Bus 16 Stable")
 ```
 

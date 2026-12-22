@@ -51,9 +51,11 @@ from powfacpy.pf_classes.protocols import PFApp
 pf_app: PFApp = powerfactory.GetApplication()
 act_prj = ActiveProject(pf_app)
 act_prj.app.Show()
-act_prj.app.ActivateProject(
-    "powfacpy\\39_bus_new_england_copy_to_run_tests"
-)  # You may change the project path.
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+act_prj.copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_topology_and_groupings"
+).Activate()
 study_case = act_prj.copy_single_obj("Study Cases\\2.3 Simulation Fault Bus 31 Stable", "Study Cases", new_name="Topology tutorial")
 study_case.Activate()
 act_prj.create_variation("Topology tutorial")
@@ -412,7 +414,10 @@ dispatch_variation.Deactivate()  # roll the experiments back out
 The `39_bus_with_der` project from the [template models tutorial](./template_models.qmd) has wind (`ElmGenstat`) and PV (`ElmPvsys`) units. We switch to it and look at its pre-defined `Zone 2` (this is the last step of the tutorial, so we do not switch back).
 
 ```{python}
-act_prj.app.ActivateProject("powfacpy\\39_bus_with_der_copy_to_run_tests")
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+act_prj.copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_with_der", POWFACPY_FOLDER, new_name="tutorial_topology_and_groupings_der"
+).Activate()
 act_prj.activate_study_case("Study Cases\\QDS")
 
 der_zone = Zone(act_prj.get_calc_relevant_obj("Zone 2.ElmZone")[0])

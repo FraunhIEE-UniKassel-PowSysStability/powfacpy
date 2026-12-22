@@ -42,7 +42,11 @@ sys.path.append(
 import powerfactory
 app = powerfactory.GetApplication()
 app.Show()
-app.ActivateProject(rf"{SETTINGS["path to powfacpy folder in PowerFactory database"]}\powfacpy_tests_copy_to_run_tests")
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\powfacpy_tests", POWFACPY_FOLDER, new_name="tutorial_dynamic_model_documentation"
+).Activate()
 act_prj = ActiveProject(app)
 ```
 

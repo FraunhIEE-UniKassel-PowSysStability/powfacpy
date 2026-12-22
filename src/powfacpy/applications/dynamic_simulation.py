@@ -1,5 +1,8 @@
 """Module with interface for dynamic simulations (RMS/EMT)"""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 from warnings import warn
 from os import getcwd, remove
 
@@ -19,8 +22,12 @@ from powfacpy.pf_classes.protocols import (
 )
 from powfacpy.exceptions import (
     PFInconsistentParamValueOfDSLModelInCompositeModel,
+    PFInterfaceError,
     PFObjectAttributeTypeError,
 )
+
+if TYPE_CHECKING:
+    from powfacpy.pf_classes.evt.shc import FaultKind, PhaseCode, ShortCircuitEvent
 
 
 class DynamicSimulation(ApplicationBase):
@@ -134,6 +141,77 @@ class DynamicSimulation(ApplicationBase):
         )
         self.act_prj.set_attr(event_obj, params)
         return event_obj
+
+    def create_short_circuit_event(
+        self,
+        name: str,
+        target: PFGeneral | str,
+        time: float,
+        kind: FaultKind = "lineToLine",
+        phases: PhaseCode | str = "ABC",
+        *,
+        clear_time: float | None = None,
+        r_ground: float = 0.0,
+        x_ground: float = 0.0,
+        r_line_to_line: float = 0.0,
+        x_line_to_line: float = 0.0,
+        parent_folder: PFGeneral | str = None,
+        overwrite: bool = True,
+    ) -> list[ShortCircuitEvent]:
+        """Create a short-circuit event (`EvtShc`) for a fault given with the CIM fault vocabulary, and optionally the event that clears it.
+
+        See `powfacpy.pf_classes.evt.shc.fault_attributes` for `kind`, `phases`, the impedance and what PowerFactory supports.
+
+        Args:
+            name: Name of the fault event (without class); the clearing event is named "<name> clear".
+
+            target: The faulted object (a terminal or a line), or its path.
+
+            time: When the fault occurs, s.
+
+            kind: The kind of fault (CIM `PhaseConnectedFaultKind`). Defaults to "lineToLine", which with the default phases is a three-phase fault.
+
+            phases: The faulted phases (CIM `PhaseCode`). Defaults to "ABC".
+
+            clear_time: When the fault is cleared, s; None for no clearing event.
+
+            r_ground: Resistance between each faulted phase and ground, ohm.
+
+            x_ground: Reactance between each faulted phase and ground, ohm.
+
+            r_line_to_line: Resistance between the faulted phases, ohm.
+
+            x_line_to_line: Reactance between the faulted phases, ohm.
+
+            parent_folder: Folder of the events. If None, the events folder of the initial conditions calculation (ComInc).
+
+            overwrite: Overwrite existing events with the same names.
+
+        Returns:
+            list[ShortCircuitEvent]: The fault event, followed by the clearing event if `clear_time` is given.
+
+        Raises:
+            PFInterfaceError: If PowerFactory has no fault type for `kind` on `phases`, the impedance cannot be mapped (see `fault_attributes`), or `clear_time` is not after `time`.
+        """
+        from powfacpy.pf_classes.evt.shc import ShortCircuitEvent, clear_attributes, fault_attributes
+
+        attributes = fault_attributes(
+            kind, phases, r_ground=r_ground, x_ground=x_ground, r_line_to_line=r_line_to_line, x_line_to_line=x_line_to_line
+        )
+        if clear_time is not None and clear_time <= time:
+            raise PFInterfaceError(f"The fault must be cleared after it occurs (clear_time {clear_time} <= time {time}).")
+        target = self.act_prj._handle_single_pf_object_or_path_input(target)
+        events = [(f"{name}.EvtShc", time, attributes)]
+        if clear_time is not None:
+            events.append((f"{name} clear.EvtShc", clear_time, clear_attributes()))
+        return [
+            ShortCircuitEvent(
+                self.create_dyn_sim_event(
+                    event_name, {"p_target": target, "time": event_time, **event_attributes}, parent_folder, overwrite
+                )
+            )
+            for event_name, event_time, event_attributes in events
+        ]
 
     def clear_all_dyn_sim_events(self) -> None:
         """Clear all dynamic simulation events (the contents of the events folder of the initial conditions calculation, see `ActiveProject.get_events_folder_from_initial_conditions_calc`)."""

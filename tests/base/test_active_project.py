@@ -1417,6 +1417,35 @@ def test_copy_single_obj_use_existing_and_copy_project(
         project.Activate()
 
 
+def test_copy_project_overwrites_an_active_copy(
+    act_prj: ActiveProject, activate_powfacpy_test_project
+):
+    """A fresh copy of a project can overwrite its previous copy even while that copy is active (as when a tutorial is run again)."""
+    project = act_prj.get_active_project()
+    folder = project.GetParent()
+    first = act_prj.copy_project(project, folder, new_name="tc_active_copy")
+    try:
+        first.Activate()
+        second = act_prj.copy_project(project, folder, new_name="tc_active_copy")
+        assert second.loc_name == "tc_active_copy"
+        assert len(folder.GetContents("tc_active_copy*.IntPrj")) == 1
+    finally:
+        for copy in folder.GetContents("tc_active_copy*.IntPrj"):
+            copy.Deactivate()
+            copy.Delete()
+        project.Activate()
+
+
+
+def test_copy_project_rejects_names_longer_than_powerfactory_keeps(
+    act_prj: ActiveProject, activate_powfacpy_test_project
+):
+    """A copy name longer than 40 characters, which PowerFactory would cut silently, raises before anything is changed (the project stays active)."""
+    project = act_prj.get_active_project()
+    with pytest.raises(ValueError, match="40 characters"):
+        act_prj.copy_project(project, project.GetParent(), new_name="x" * 41)
+    assert act_prj.app.GetActiveProject().GetFullName() == project.GetFullName()
+
 def test_composed_helpers_are_cached(
     act_prj: ActiveProject, activate_powfacpy_test_project
 ):

@@ -41,9 +41,19 @@ from powfacpy.exceptions import PFEnumValueError
         ("Prose: a long descriptive sentence that ends with a period.", {}),
         (None, {}),
         ("", {}),
+        # the live API puts the dialog group in front of the label with ": "
+        (
+            "Fault Impedance: Input:Resistance, Reactance:Impedance, Angle:Impedance, X/R:Impedance, R/X",
+            {0: "Resistance, Reactance", 1: "Impedance, Angle", 2: "Impedance, X/R", 3: "Impedance, R/X"},
+        ),
+        ("Fault Impedance: Resistance", {}),
+        # a blank option keeps its code; a trailing colon adds none
+        ("New hotkey:   :CTRL+1:CTRL+2", {0: "", 1: "CTRL+1", 2: "CTRL+2"}),
+        ("Phase:a:b:c:", {0: "a", 1: "b", 2: "c"}),
     ],
 )
 def test_parse_inline_options(description, expected):
+    """Inline option lists are parsed into {code: name}; prose and labels without options give {}."""
     assert _parse_inline_options(description) == expected
 
 
@@ -70,8 +80,27 @@ def test_gui_string_db_is_readable(meta: AttributeMetadata):
 
 
 def test_label(meta: AttributeMetadata):
+    """Labels come from the live description; unknown attributes have none."""
     assert meta.label("ElmSym", "i_mot") == "Machine"
     assert meta.label("ElmSym", "nonexistent_attr") is None
+
+
+def test_label_keeps_the_dialog_group(meta: AttributeMetadata):
+    """A label the API prefixes with its dialog group ("Fault Impedance: ...") is kept whole, so attributes of one group have distinct labels."""
+    assert meta.label("EvtShc", "R_f") == "Fault Impedance: Resistance"
+    assert meta.label("EvtShc", "X_f") == "Fault Impedance: Reactance"
+    assert meta.label("EvtShc", "ZfaultInp") == "Fault Impedance: Input"
+
+
+def test_enum_options_after_a_dialog_group(meta: AttributeMetadata):
+    """`EvtShc.ZfaultInp`: the dialog group in the live description is not read as option 0."""
+    assert meta.enum_options("EvtShc", "ZfaultInp") == {
+        0: "Resistance, Reactance",
+        1: "Impedance, Angle",
+        2: "Impedance, X/R",
+        3: "Impedance, R/X",
+    }
+    assert meta.enum_code("EvtShc", "ZfaultInp", "Resistance, Reactance") == 0
 
 
 def test_enum_options_inline(meta: AttributeMetadata):

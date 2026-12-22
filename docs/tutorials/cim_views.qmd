@@ -1,0 +1,447 @@
+---
+title: CIM Views of Network Elements
+toc: true
+number-sections: true
+mainfont: Arial
+format:
+  html: default
+jupyter: powfacpy
+---
+
+
+```{python}
+#| echo: false
+#| output: false
+%load_ext autoreload
+%autoreload 2
+```
+
+The [CGMES model exchange tutorial](cgmes_model_exchange.qmd) exports and imports whole grids. Often you only need some data of individual elements, but in the terms of the IEC Common Information Model (CIM) that CGMES is based on. For example, a grid-code compliance check may state its requirements in CIM attributes (`ratedS`, `nominalVoltage`, `maxQ`), or you may compare a *PowerFactory* model with data from another tool that speaks CIM.
+
+For this, the wrappers of *powfacpy* have a `cim` property, a *CIM view*. A view presents the *PowerFactory* element as an object of a CIM class:
+
+- **CIM names**: `ratedS` instead of `typ_id.sgn`, `p` instead of `pgini`.
+- **CGMES units and conventions**: MW, Mvar, MVA, kV, ohm, S. Powers are totals over parallel units and follow the CGMES load sign convention (positive from the network into the equipment).
+- **Objects that *PowerFactory* does not have**: CIM splits data that *PowerFactory* keeps on one element (or its type) into several objects, e.g. a machine's `GeneratingUnit` and `RegulatingControl`, or a transformer's two `PowerTransformerEnd`. The views provide these as further views on the same element.
+- **Read and write**: most attributes have setters that write the *PowerFactory* element.
+- **Metadata**: each attribute knows its CGMES profile, its unit and the *PowerFactory* attributes it is computed from.
+
+The mapping follows *PowerFactory*'s own CGMES 3.0 export, including its particular choices (e.g. where the impedance of a transformer is put). The test suite exports the test grids and compares every attribute of every view with the exported value. A view stores no data: every read goes to the *PowerFactory* object, so values are always current.
+
+These elements have views so far:
+
+| *PowerFactory* | *powfacpy* wrapper | `.cim` view | Further views |
+| --- | --- | --- | --- |
+| `ElmSym` | `SynchronousMachine` | `SynchronousMachine` | `GeneratingUnit` (e.g. `ThermalGeneratingUnit`), `RegulatingControl`, `SynchronousMachineDynamics` |
+| `ElmGenstat` | `StaticGenerator` | `PowerElectronicsConnection` | `PowerElectronicsUnit` (`PhotoVoltaicUnit`, `PowerElectronicsWindUnit`, `BatteryUnit`), `RegulatingControl` |
+| `ElmPvsys` | `PVSystem` | `PowerElectronicsConnection` | `PhotoVoltaicUnit`, `RegulatingControl` |
+| `ElmTerm` | `Terminal` | `ConnectivityNode` | `BaseVoltage`, `BusbarSection` or `Junction`, `VoltageLimit` |
+| `ElmTr2` | `TransformerTwoWinding` | `PowerTransformer` | `PowerTransformerEnd`, `RatioTapChanger`, `TapChangerControl` |
+
+: CIM views of *powfacpy* wrappers {#tbl-cimViews}
+
+We use the 39-bus New England system with distributed energy resources (`39_bus_with_der`), which has synchronous machines, wind and PV converters, a battery, terminals and transformers. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).
+
+```{python}
+# If you use IPython/Jupyter:
+import sys
+import json
+
+import pandas as pd
+
+with open(r"..\..\settings_local.json") as settings_file:
+    SETTINGS = json.load(settings_file)
+
+sys.path.append(
+    SETTINGS["local path to PowerFactory application"] # e.g. r"C:\Program Files\DIgSILENT\PowerFactory 2026 SP3\Python\3.13"
+)
+# Get the PF app
+import powerfactory
+
+from powfacpy.base.active_project import ActiveProject
+
+app = powerfactory.GetApplication()
+app.Show()
+act_prj = ActiveProject(app)
+
+# Copy the project, so that the changes of this tutorial leave the original untouched
+powfacpy_folder = act_prj.get_unique_obj(
+    SETTINGS["path to powfacpy folder in PowerFactory database"],
+    parent_folder=app.GetCurrentUser(),
+    include_subfolders=False,
+)
+project = act_prj.copy_single_obj(
+    act_prj.get_unique_obj("39_bus_with_der", parent_folder=powfacpy_folder, include_subfolders=False),
+    powfacpy_folder,
+    new_name="tutorial_cim_views",
+)
+project.Activate()
+
+
+def elements(pattern: str) -> dict:
+    """The calculation-relevant elements matching `pattern` (e.g. "*.ElmSym"), by name."""
+    return {obj.loc_name: obj for obj in act_prj.get_calc_relevant_obj(pattern)}
+```
+
+# Synchronous machines
+
+Wrap an `ElmSym` in a `SynchronousMachine` and get its view with `cim`:
+
+```{python}
+from powfacpy import cim
+from powfacpy.pf_classes.elm.sym import SynchronousMachine
+
+machines = elements("*.ElmSym")
+coal_plant = SynchronousMachine(machines["ST_Coal_01"])
+machine = coal_plant.cim
+machine
+```
+
+The view is a `cim.SynchronousMachine`. It is a different class from the wrapper `SynchronousMachine`, but has the same name because it is named after the CIM class. Its attributes have CIM names:
+
+```{python}
+machine.ratedS, machine.ratedU, machine.p, machine.q, machine.type, machine.operatingMode
+```
+
+The plant feeds active power into the network, so `p` is negative (load sign convention). `ratedS` is the rated apparent power of the machine type, times the number of parallel machines. `to_dict` collects all attributes:
+
+```{python}
+machine.to_dict()
+```
+
+`mRID` is `None` here: *PowerFactory* assigns the CIM identifier (`cimRdfId`) of an element at its first CGMES export (see @sec-export). *PowerFactory* stores many values in single precision, hence digits like `0.8500000238418579`.
+
+## Generating unit, regulating control and dynamics
+
+In CIM, a synchronous machine belongs to a `GeneratingUnit`, which has the operating limits. *PowerFactory* keeps these data on the machine element, so the generating unit is a view on the same `ElmSym`. Its CIM class depends on the plant category (`aCategory`): the coal plant is exported as a `ThermalGeneratingUnit`.
+
+```{python}
+unit = machine.GeneratingUnit
+unit.cim_class, unit.to_dict()
+```
+
+The `RegulatingControl` describes the local controller: here voltage control with a target in kV (the voltage setpoint `usetp` times the nominal voltage of the terminal). It is `None` for a machine with constant reactive power.
+
+```{python}
+machine.RegulatingControl.to_dict()
+```
+
+The dynamic model (DY profile) comes from the machine type. Its name is that of the machine's composite model, as in *PowerFactory*'s export:
+
+```{python}
+machine.SynchronousMachineDynamics.to_dict()
+```
+
+## Machines at zero dispatch
+
+In this project, many of the original 39-bus machines are idle (their power is now provided by the converters). The view reports what *PowerFactory* exports for them: a machine that may run at zero active power is a `"generatorOrCondenser"`, and while it is idle it runs in `"condenser"` mode.
+
+```{python}
+idle = SynchronousMachine(machines["G 04"]).cim
+idle.type, idle.operatingMode, idle.p
+```
+
+# Attribute metadata
+
+Each attribute of a view is a `CimAttribute`. It is a property that also knows its CGMES profile, its unit and the *PowerFactory* attributes it is computed from (`source`). `qualified_name` is the name used in CGMES files: the CIM class that declares the attribute, a dot, and the attribute name. `cim_attributes()` lists the attributes of a view class:
+
+```{python}
+pd.DataFrame(
+    [
+        {
+            "qualified name": attribute.qualified_name,
+            "profile": attribute.profile,
+            "unit": attribute.unit,
+            "writable": attribute.writable,
+            "source": attribute.source,
+        }
+        for attribute in cim.SynchronousMachine.cim_attributes().values()
+    ]
+)
+```
+
+`to_dict` can filter by profile and use the qualified names, e.g. to collect the steady state hypothesis (SSH) values of a machine:
+
+```{python}
+machine.to_dict(profile="SSH", qualified=True)
+```
+
+# Tables of many elements
+
+Views make it easy to tabulate a fleet in CIM terms. *PowerFactory* does not export elements that are not connected to the network (here the replaced wind machines), so we skip them as well:
+
+```{python}
+try:
+    app.Hide()
+    rows = []
+    for elm_sym in machines.values():
+        if elm_sym.bus1 is None:
+            continue
+        view = SynchronousMachine(elm_sym).cim
+        rows.append(
+            {
+                **view.to_dict(profile="EQ"),
+                "unit class": view.GeneratingUnit.cim_class,
+                "maxOperatingP": view.GeneratingUnit.maxOperatingP,
+                "p": view.p,
+                "control": view.RegulatingControl.mode if view.RegulatingControl else None,
+            }
+        )
+finally:
+    app.Show()
+pd.DataFrame(rows).drop(columns="mRID").set_index("name").sort_index()
+```
+
+# Converters: static generators and PV systems
+
+Static generators (`ElmGenstat`) and PV systems (`ElmPvsys`) are both exported as a `PowerElectronicsConnection`. The unit behind the converter (`PowerElectronicsUnit`) depends on the plant category: a `PowerElectronicsWindUnit` for wind, a `PhotoVoltaicUnit` for PV, a `BatteryUnit` for storage. For other categories *PowerFactory* exports no unit, and the view returns `None`.
+
+```{python}
+from powfacpy.pf_classes.elm.genstat import StaticGenerator
+from powfacpy.pf_classes.elm.pvsys import PVSystem
+
+static_generators = elements("*.ElmGenstat")
+wind = StaticGenerator(static_generators["Gen Wind 08_stat"]).cim
+wind.to_dict(), wind.PowerElectronicsUnit
+```
+
+A static generator of the storage category (`aCategory` "stor") gets a `BatteryUnit`, whose `batteryState` follows the sign of the dispatch ("discharging", "charging", or "empty" at zero power).
+
+`ElmPvsys` stores its powers in kW, kvar and kVA. The view converts them to MW, Mvar and MVA:
+
+```{python}
+pv_system = PVSystem(elements("*.ElmPvsys")["PV_05"])
+pv_system.sgn, pv_system.cim.ratedS
+```
+
+A table of all converters:
+
+```{python}
+try:
+    app.Hide()
+    converters = [StaticGenerator(obj) for obj in static_generators.values()] + [
+        PVSystem(obj) for obj in elements("*.ElmPvsys").values()
+    ]
+    table = pd.DataFrame(
+        [
+            {
+                "name": view.name,
+                "unit": view.PowerElectronicsUnit.cim_class if view.PowerElectronicsUnit else None,
+                "ratedS": view.ratedS,
+                "p": view.p,
+                "q": view.q,
+                "control": view.RegulatingControl.mode if view.RegulatingControl else None,
+            }
+            for view in (converter.cim for converter in converters)
+        ]
+    ).set_index("name").sort_index()
+finally:
+    app.Show()
+table
+```
+
+# Terminals
+
+A terminal (`ElmTerm`) is exported as a `ConnectivityNode`, together with its base voltage, the busbar section or junction it represents (`Connector`, by its usage `iUsage`), and its voltage limits. Here is the terminal of the coal plant (`terminal` of the machine wrapper):
+
+```{python}
+from powfacpy.pf_classes.elm.term import Terminal
+
+terminal = Terminal(coal_plant.terminal)
+node = terminal.cim
+node.name, node.BaseVoltage.to_dict(), node.Connector
+```
+
+The voltage limits are in kV. Like *PowerFactory*'s export, the view always has the high limit (`vmax`) and has the low limit only if a minimum voltage `vmin` is set. Internal nodes have no limits.
+
+```{python}
+[limit.to_dict() for limit in node.VoltageLimits]
+```
+
+Wrappers pass *PowerFactory* attributes through, so we can set `vmin` on the wrapper. Then the low limit appears:
+
+```{python}
+try:
+    app.Hide()
+    terminal.vmin = 0.95
+finally:
+    app.Show()
+[(limit.direction, limit.value) for limit in node.VoltageLimits]
+```
+
+# Two-winding transformers
+
+A two-winding transformer (`ElmTr2`) is a `PowerTransformer` with two `PowerTransformerEnd`: end 1 on the HV side, end 2 on the LV side.
+
+```{python}
+from powfacpy.pf_classes.elm.tr2 import TransformerTwoWinding
+
+transformer = TransformerTwoWinding(elements("*.ElmTr2")["Trf 11 - 12"])
+hv_end, lv_end = transformer.cim.PowerTransformerEnd
+pd.DataFrame([hv_end.to_dict(profile="EQ"), lv_end.to_dict(profile="EQ")]).set_index("endNumber")
+```
+
+As in *PowerFactory*'s export, the series impedance (`r`, `x`) and the magnetising admittance (`g`, `b`) of the whole transformer are on end 1. They are in ohm and siemens, referred to the HV rated voltage. End 2 has zeros. The transformer type of this project has no magnetising data, so `g` and `b` are 0.
+
+The tap changer sits on the end given by the type's tap side, here the LV side. A transformer without tap changer, or with a single tap position, has none.
+
+```{python}
+tap_changer = lv_end.RatioTapChanger
+tap_changer.to_dict()
+```
+
+`TapChangerControl` exists only while automatic tap changing is on. Switching it on through the view sets `ntrcn` of the transformer. The control then regulates the voltage at the HV side (`t2ldc`): the target is the setpoint `usetp` times the nominal voltage, and the deadband is the width of the voltage band (`usp_low` to `usp_up`), both in kV.
+
+```{python}
+try:
+    app.Hide()
+    tap_changer.controlEnabled = True
+finally:
+    app.Show()
+tap_changer.TapChangerControl.to_dict()
+```
+
+# Writing values
+
+Most attributes have setters (see `writable` in the metadata). They take values in CIM terms and convert them to the *PowerFactory* attributes. Setting the active power of the idle machine `G 04` writes its dispatch `pgini`: 500 MW of generation is `p = -500` in the load sign convention.
+
+```{python}
+g04 = SynchronousMachine(machines["G 04"])
+try:
+    app.Hide()
+    g04.cim.p = -500.0
+finally:
+    app.Show()
+g04.pgini, g04.cim.p, g04.cim.operatingMode
+```
+
+The views read the *actual* dispatch: the input value with characteristics applied (`pgini_a`). This is what *PowerFactory* exports. The coal plant has a characteristic on its dispatch, so writing `p` changes the input `pgini`, but the view still shows the value of the characteristic:
+
+```{python}
+try:
+    app.Hide()
+    machine.p = -100.0
+finally:
+    app.Show()
+coal_plant.pgini, coal_plant.pgini_a, machine.p
+```
+
+## Shared types
+
+Rated data (`ratedS`, `ratedU`, the dynamic parameters, the impedance of a transformer) live on the element's type. Several elements may share that type, and changing it would change all of them. The setters therefore raise an error for a shared type:
+
+```{python}
+from powfacpy.exceptions import PFInterfaceError
+
+try:
+    machine.ratedS = 350.0
+except PFInterfaceError as error:
+    print(error)
+```
+
+`make_type_private` gives the element its own copy of the type. The other machines keep the original:
+
+```{python}
+try:
+    app.Hide()
+    coal_plant.make_type_private()
+    machine.ratedS = 350.0
+finally:
+    app.Show()
+machine.ratedS, coal_plant.typ_id.loc_name, SynchronousMachine(machines["ST_NG_01"]).cim.ratedS
+```
+
+The type of the transformer `Trf 11 - 12` is not shared, so its impedance can be set directly. The setter writes the per-unit reactance `x1pu` of the type:
+
+```{python}
+try:
+    app.Hide()
+    hv_end.x = 50.0
+finally:
+    app.Show()
+hv_end.x, transformer.typ_id.x1pu
+```
+
+::: {.callout-note}
+With *PowerFactory* 2026, the impedance of a two-winding transformer type is stored as `r1pu` and `x1pu`. Writing the short-circuit voltage `uktr` has no effect, and writing the copper losses `pcutr` corrupts the stored impedance. The setters of the views (and `TransformerTwoWinding.set_rated_apparent_power`) therefore write `r1pu` and `x1pu` only, and check that *PowerFactory* kept the value.
+:::
+
+# Comparison with the CGMES export {#sec-export}
+
+Let us check the views against *PowerFactory*'s own export. We export the equipment (EQ) and steady state hypothesis (SSH) profiles as XML files, using the [model exchange interface](cgmes_model_exchange.qmd):
+
+```{python}
+import os
+
+from powfacpy.applications.model_exchange import CGMES
+
+OUTPUT_PATH = os.path.abspath(r".\output\cim_views")
+os.makedirs(OUTPUT_PATH, exist_ok=True)
+
+try:
+    app.Hide()
+    CGMES(app).cgmes_export(OUTPUT_PATH, selected_profiles="eq ssh", as_zip=False)
+finally:
+    app.Show()
+```
+
+The export has assigned the mRID of the machine:
+
+```{python}
+machine.mRID
+```
+
+A small reader collects the values that the export contains for an mRID from all profiles, keyed by qualified name:
+
+```{python}
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
+
+
+def exported_values(folder: str, mrid: str) -> dict[str, str]:
+    """The values exported for the object `mrid` in the CGMES XML files of `folder`, by qualified name. References give the referenced mRID, enumerations their literal."""
+    values = {}
+    for path in Path(folder).glob("*.xml"):
+        for element in ET.parse(path).getroot():
+            identifier = element.get(f"{RDF}ID") or element.get(f"{RDF}about") or ""
+            if identifier.lstrip("#_") != mrid:
+                continue
+            for prop in element:
+                name = prop.tag.rsplit("}", 1)[-1]
+                resource = prop.get(f"{RDF}resource")
+                if resource is None:
+                    values[name] = prop.text
+                elif resource.startswith("#"):
+                    values[name] = resource.lstrip("#_")
+                else:
+                    values[name] = resource.rsplit(".", 1)[-1]
+    return values
+```
+
+The view of the coal plant and the exported machine side by side, including the changed rating and the active power from the characteristic:
+
+```{python}
+exported_machine = exported_values(OUTPUT_PATH, machine.mRID)
+view_values = machine.to_dict(qualified=True)
+pd.DataFrame({"view": view_values, "export": {name: exported_machine.get(name) for name in view_values}})
+```
+
+The generating unit is a separate object in the export. Its mRID is derived by *PowerFactory* during the export, so the view's `mRID` is `None`. We find the exported unit through the machine's reference:
+
+```{python}
+exported_unit = exported_values(OUTPUT_PATH, exported_machine["RotatingMachine.GeneratingUnit"])
+unit_values = machine.GeneratingUnit.to_dict(qualified=True)
+pd.DataFrame({"view": unit_values, "export": {name: exported_unit.get(name) for name in unit_values}})
+```
+
+# Scope and limitations
+
+- The views target CGMES 3.0.
+- The mapping reproduces *PowerFactory*'s export, including its particular choices. For example, a transformer's normal tap position (`normalStep`) is its current tap position, and the high voltage limit of a terminal is exported even if `vmax` is 0.
+- Data that *PowerFactory* does not export is not mapped. Examples are the phase angle clock of a transformer, the damping of a machine, and the stored energy of a battery (exported as 0).
+- Phase-shifting tap changers are not mapped. Neither are the partial dynamic models that *PowerFactory* exports for converters.
+- Objects whose mRID *PowerFactory* derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, ...) have `mRID` `None`.
+
+The docstrings of the view classes in `powfacpy.cim` give the *PowerFactory* source of every attribute.

@@ -5,26 +5,32 @@ from fnmatch import fnmatch
 import numpy as np
 
 from powfacpy.base.active_project import ActiveProjectCached
+from powfacpy import cim
 from powfacpy.pf_classes.protocols import ElmSym, PFGeneral, TypSym, ElmTerm, ElmDsl
 from powfacpy.pf_classes.elm.elm_base import (
     ElmBase,
+    ElmPlantControlledBase,
     SinglePortBase,
-
+    TypedElementBase,
 )
-from powfacpy.pf_classes.elm.elm_base import ElmPlantControlledBase
 from powfacpy.pf_classes.elm.term import Terminal
 from powfacpy.result_variables import ResVar
 from powfacpy.engineering_helpers import get_weighted_average
-from powfacpy.exceptions import PFInterfaceError
 
 LDF = ResVar.LF_Bal
 
 
-class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
+class SynchronousMachine(ElmBase, TypedElementBase, SinglePortBase, ElmPlantControlledBase):
+    """Wrapper for `ElmSym` (synchronous machine).
+
+    The rating (`sgn`) and the inertia (`h`) live on the machine type (`TypSym`), which several machines may share; setters that change it raise for a shared type unless `copy_shared_type` is True (see `TypedElementBase`). `cim` gives the CIM / CGMES view of the machine.
+    """
 
     __slots__ = ()
+    _classes_sharing_type = ("ElmSym", "ElmAsm")
 
     def __init__(self, obj: ElmSym) -> None:
+        """Wrap an `ElmSym`."""
         super().__init__(obj)
         self._obj: ElmSym
 
@@ -38,88 +44,27 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
         return instance
 
     @property
+    def cim(self) -> cim.SynchronousMachine:
+        """CIM / CGMES 3.0 view of the machine (`powfacpy.cim.SynchronousMachine`): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. `machine.cim.ratedS`, `machine.cim.p`, `machine.cim.GeneratingUnit.maxOperatingP`."""
+        return cim.SynchronousMachine(self)
+
+    @property
     def ratedS(self) -> float:
         "Apparent power [MVA]. Parallel machines are considered. 'ratedS' is CGMES conform."
         return self._obj.typ_id.sgn * self._obj.ngnum
 
     @property
     def rated_apparent_power(self) -> float:
+        """Rated apparent power [MVA] of the whole station (parallel machines included); same as `ratedS`."""
         return self.ratedS
 
     def get_machines_sharing_type(self) -> list[ElmSym]:
-        """Other calculation-relevant machines (`ElmSym` / `ElmAsm`) that use the same `TypSym`.
+        """Other calculation-relevant machines (`ElmSym` / `ElmAsm`) that use the same `TypSym`; changing the type in place (e.g. its rated power) would affect all of them. Same as `get_elements_sharing_type`.
 
-        Changing the type in place (e.g. its rated power) would affect all of them.
-
-        Only the active network is considered - `TypSym.GetReferences()` also
-        returns variation-stage shadows of the machine itself, which are not
-        separate machines.
+        Returns:
+            list[ElmSym]: The other machines.
         """
-        machine_type: TypSym = self._obj.typ_id
-        if machine_type is None:
-            return []
-        type_name = machine_type.GetFullName()
-        own_name = self._obj.GetFullName()
-        act_prj = ActiveProjectCached()
-        machines = act_prj.get_calc_relevant_obj(
-            "*.ElmSym", error_if_non_existent=False
-        ) + act_prj.get_calc_relevant_obj("*.ElmAsm", error_if_non_existent=False)
-        return [
-            machine
-            for machine in machines
-            if machine.GetFullName() != own_name
-            and machine.typ_id is not None
-            and machine.typ_id.GetFullName() == type_name
-        ]
-
-    def _check_type_writable(self, copy_shared_type: bool) -> None:
-        """Raise if the machine's `TypSym` cannot be modified in place.
-
-        For `ElmSym` the rating (`sgn`) and the inertia (`h`) live on the machine type. If that type is shared with other machines, changing it would silently affect all of them, so type-changing setters raise unless `copy_shared_type` is True.
-        """
-        obj = self._obj
-        if obj.typ_id is None:
-            raise PFInterfaceError(
-                f"'{obj.loc_name}' has no machine type ('typ_id'); its type cannot be modified."
-            )
-        others = self.get_machines_sharing_type()
-        if others and not copy_shared_type:
-            names = ", ".join(sorted(o.loc_name for o in others))
-            raise PFInterfaceError(
-                f"The type '{obj.typ_id.loc_name}' of '{obj.loc_name}' is shared with "
-                f"{len(others)} other machine(s) ({names}). Pass copy_shared_type=True "
-                "to give this machine a private copy of its type first."
-            )
-
-    def _writable_type(self, copy_shared_type: bool) -> TypSym:
-        """Return the machine's `TypSym`, ready to be modified in place.
-
-        Runs `_check_type_writable`; if the type is shared and `copy_shared_type` is True, the machine is first given a private copy of its type (next to the original) and that copy is returned and re-pointed to via `typ_id`.
-        """
-        self._check_type_writable(copy_shared_type)
-        machine_type: TypSym = self._obj.typ_id
-        if self.get_machines_sharing_type():
-            act_prj = ActiveProjectCached()
-            # not use_existing: several machines can share both a type and a
-            # loc_name (a fleet built from one template), and use_existing would
-            # then hand them all the same "copy" - collapsing the private types
-            # back into one. A name clash instead auto-suffixes "(1)", "(2)".
-            machine_type = act_prj.copy_single_obj(
-                machine_type,
-                machine_type.GetParent(),
-                new_name=f"{machine_type.loc_name} ({self._obj.loc_name})",
-                overwrite=False,
-                use_existing=False,
-            )
-            self._obj.typ_id = machine_type
-        return machine_type
-
-    def make_type_private(self) -> TypSym:
-        """Give the machine a private copy of its `TypSym` if it currently shares one.
-
-        The copy is created next to the original and `typ_id` is re-pointed to it. Returns the machine's type (the copy, or the original if it was already private). Call this once - e.g. on a fleet built from a single template - before setting each machine's rating or inertia individually.
-        """
-        return self._writable_type(copy_shared_type=True)
+        return self.get_elements_sharing_type()
 
     def set_rated_apparent_power(
         self,
@@ -166,15 +111,12 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
     ) -> None:
         """Set the inertia constant H [s] of the machine type (`TypSym.h`).
 
-        H is per unit of the type's rated apparent power. Like the rating, it
-        lives on the (possibly shared) `TypSym`, so this raises for a shared type
-        unless `copy_shared_type` is True.
+        H is per unit of the type's rated apparent power. Like the rating, it lives on the (possibly shared) `TypSym`, so this raises for a shared type unless `copy_shared_type` is True.
 
         Args:
             inertia_constant_seconds: new H [s].
 
-            copy_shared_type: give the machine a private copy of its type first
-                (required when the type is shared).
+            copy_shared_type: give the machine a private copy of its type first (required when the type is shared).
         """
         self._writable_type(copy_shared_type).h = inertia_constant_seconds
 
@@ -204,8 +146,10 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
     def get_averaged_internal_reactance(
         self, base_apparent_power_MVA: float | None = None
     ) -> float:
-        """Get average of the d-and q-axis internal reactances:
-        xG = 0.5 (x''d + x''q)
+        """Get average of the d-and q-axis subtransient reactances: xG = 0.5 (x''d + x''q).
+
+        Args:
+            base_apparent_power_MVA: Base apparent power [MVA] of the per-unit value. Defaults to None (the machine's rating).
 
         Returns:
             float: internal reactance [pu]
@@ -220,6 +164,14 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
     def get_averaged_internal_susceptance(
         self, base_apparent_power_MVA: float | None = None
     ) -> float:
+        """Inverse of `get_averaged_internal_reactance`.
+
+        Args:
+            base_apparent_power_MVA: Base apparent power [MVA] of the per-unit value. Defaults to None (the machine's rating).
+
+        Returns:
+            float: internal susceptance [pu]
+        """
         return 1 / self.get_averaged_internal_reactance(base_apparent_power_MVA)
 
     def get_approximate_internal_voltage(self) -> complex:
@@ -238,7 +190,14 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
         return u_bus + (q * x + 1j * p * x) / u_bus
 
     def get_H_in_seconds(self, base_apparent_power_MVA: float | None = None) -> float:
-        "Inertia constant [s]"
+        """Inertia constant H [s].
+
+        Args:
+            base_apparent_power_MVA: Base apparent power [MVA]. Defaults to None (the machine type's rating).
+
+        Returns:
+            float: H on the given base.
+        """
         if base_apparent_power_MVA is None:
             return self._obj.typ_id.h
         else:
@@ -247,13 +206,13 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
     def get_connecting_transformer(
         self, transformer_class: str = "ElmTr*"
     ) -> PFGeneral:
-        """Gets the next trafo (compared to GetStepupTransformer which requires a voltage level to stop the search)
+        """Get the first transformer connected to the machine's terminal (unlike `GetStepupTransformer`, which needs a voltage level to stop the search).
 
         Args:
-            transformer_class (str, optional): _description_. Defaults to "ElmTr2".
+            transformer_class (str, optional): Class name pattern of the transformer. Defaults to "ElmTr*" (two- and three-winding transformers).
 
         Returns:
-            PFGeneral: _description_
+            PFGeneral: The transformer.
         """
         return Terminal(self.bus1.cterm).get_connected_elements(
             condition=lambda x: fnmatch(x.GetClassName(), transformer_class)
@@ -262,21 +221,30 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
     def get_terminal_of_transformer_hv_side(
         self, transformer_class: str = "ElmTr*"
     ) -> ElmTerm:
+        """The terminal on the high-voltage side of the machine's connecting transformer (see `get_connecting_transformer`).
+
+        Args:
+            transformer_class (str, optional): Class name pattern of the transformer. Defaults to "ElmTr*".
+
+        Returns:
+            ElmTerm: The terminal.
+        """
         return self.get_connecting_transformer(transformer_class).bushv.cterm
 
     def add_external_station_controller(
         self,
         parent_folder: PFGeneral | None = None,
         controlled_terminal: ElmTerm | None = None,
-    ) -> None:
-        """Add external station controller.
+    ) -> PFGeneral:
+        """Add an external station controller (`ElmStactrl`) and assign the machine to it.
 
         Args:
             parent_folder (PFGeneral | None, optional): Parent folder of station controller. Defaults to None (same folder as ElmSym is used).
+
             controlled_terminal (ElmTerm | None, optional): target terminal. Defaults to None.
 
         Returns:
-            _type_: _description_
+            PFGeneral: The station controller.
         """
         if parent_folder is None:
             parent_folder = self._obj.GetParent()
@@ -289,7 +257,15 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
             station_ctrl.rembar = controlled_terminal
         return station_ctrl
 
-    def get_governor(self, error_if_non_existent: bool = True) -> ElmDsl:
+    def get_governor(self, error_if_non_existent: bool = True) -> ElmDsl | None:
+        """The governor of the machine's plant model: the DSL model whose type name starts with "gov_".
+
+        Args:
+            error_if_non_existent: Raise `PFInvalidCondition` if there is none. Defaults to True.
+
+        Returns:
+            ElmDsl | None: The governor, or None if there is none and `error_if_non_existent` is False.
+        """
         list_with_one_obj = self.get_network_elements_of_plant_model(
             lambda x: x.typ_id.loc_name.startswith("gov_"),
             error_if_non_existent=error_if_non_existent,
@@ -299,7 +275,15 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
         else:
             return None
 
-    def get_avr(self, error_if_non_existent: bool = True) -> ElmDsl:
+    def get_avr(self, error_if_non_existent: bool = True) -> ElmDsl | None:
+        """The automatic voltage regulator of the machine's plant model: the DSL model whose type name starts with "avr_".
+
+        Args:
+            error_if_non_existent: Raise `PFInvalidCondition` if there is none. Defaults to True.
+
+        Returns:
+            ElmDsl | None: The AVR, or None if there is none and `error_if_non_existent` is False.
+        """
         list_with_one_obj = self.get_network_elements_of_plant_model(
             lambda x: x.typ_id.loc_name.startswith("avr_"),
             error_if_non_existent=error_if_non_existent,
@@ -309,7 +293,15 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
         else:
             return None
 
-    def get_pss(self, error_if_non_existent: bool = True) -> ElmDsl:
+    def get_pss(self, error_if_non_existent: bool = True) -> ElmDsl | None:
+        """The power system stabiliser of the machine's plant model: the DSL model whose type name starts with "pss_".
+
+        Args:
+            error_if_non_existent: Raise `PFInvalidCondition` if there is none. Defaults to True.
+
+        Returns:
+            ElmDsl | None: The PSS, or None if there is none and `error_if_non_existent` is False.
+        """
         list_with_one_obj = self.get_network_elements_of_plant_model(
             lambda x: x.typ_id.loc_name.startswith("pss_"),
             error_if_non_existent=error_if_non_existent,
@@ -320,7 +312,8 @@ class SynchronousMachine(ElmBase, SinglePortBase, ElmPlantControlledBase):
             return None
 
     @staticmethod
-    def get_cgmes_mapping():
+    def get_cgmes_mapping() -> dict[str, str]:
+        """CGMES name -> `TypSym` attribute of the inertia constant. Superseded by the CIM view: `machine.cim.SynchronousMachineDynamics.inertia` (and `cim_attributes()` for all mapped attributes)."""
         return {"inertia": "h"}
 
 
@@ -329,8 +322,20 @@ def weight_by_apparent_power_of_synchronous_machines(
     synchronous_machines: list[SynchronousMachine] | list[ElmSym],
     return_sum_of_weights: bool = False,
 ) -> float:
+    """Average of `values` weighted by the rated apparent power of the corresponding machines.
+
+    Args:
+        values: One value per machine.
+
+        synchronous_machines: The machines (wrappers or `ElmSym`).
+
+        return_sum_of_weights: Also return the sum of the weights (the total rated power). Defaults to False.
+
+    Returns:
+        float: The weighted average (see `get_weighted_average` for the return value with `return_sum_of_weights`).
+    """
     if not isinstance(synchronous_machines[0], SynchronousMachine):
-        synchronous_machines = [SynchronousMachine[sm] for sm in synchronous_machines]
+        synchronous_machines = [SynchronousMachine(sm) for sm in synchronous_machines]
     values = np.array(values)
     apparent_power = np.array([sm.ratedS for sm in synchronous_machines])
     return get_weighted_average(

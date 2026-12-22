@@ -37,9 +37,12 @@ app = powerfactory.GetApplication()
 import powfacpy
 
 app.Show()
-app.ActivateProject(
-    r"powfacpy\powfacpy_tests_copy_to_run_tests"
-)  # You may change the project path.
+from powfacpy.base.active_project import ActiveProject
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\powfacpy_tests", POWFACPY_FOLDER, new_name="tutorial_study_cases"
+).Activate()
 ```
 
 # Simple Parameter Study

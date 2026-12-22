@@ -189,12 +189,10 @@ class CGMES(ApplicationBase):
             self.act_prj.app.GetActiveStudyCase(),
             use_existing=True,
         )
-        cim_export_tool.targetFolder = output_path  # [output_path]
-        if as_zip:
-            cim_export_tool.zipModels = 0
-            cim_export_tool.archiveName = self.exported_zip_name
-        else:
-            cim_export_tool.zipModels = 2
+        # The archive name must be set before the target folder: PowerFactory 2026 moves the last component of the target folder into an empty archive name (the files would land in the parent folder).
+        cim_export_tool.archiveName = self.exported_zip_name
+        cim_export_tool.targetFolder = output_path
+        cim_export_tool.zipModels = 0 if as_zip else 2
         cim_export_tool.sourcePath = archive
         cim_export_tool.Execute()
         return None

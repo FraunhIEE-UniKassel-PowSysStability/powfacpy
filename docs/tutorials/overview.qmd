@@ -56,6 +56,9 @@ The [Subsystems tutorial](subsystems.qmd) covers similar topics as the topology 
 ## CGMES Model Exchange
 In the [cgmes model exchange tutorial](cgmes_model_exchange.qmd) you can learn how to get started with the application.model_exchange tool to export, import or update grid models using CGMES.
 
+## CIM Views of Network Elements
+The [CIM views tutorial](cim_views.qmd) shows the `cim` property of the element wrappers: synchronous machines, static generators, PV systems, terminals and two-winding transformers presented as CIM / CGMES 3.0 objects, with CIM attribute names, CGMES units and sign conventions, readable and writable. It also compares the views with *PowerFactory*'s own CGMES export.
+
 ## Database Interface
 The [database interface tutorial](database_interface.qmd) illustrates the `Database` interface class of *powfacpy*, which provides methods to export and import larger chunks of data from the *PowerFactory* database (objects and their attributes, results variables, dynamic model parameters). Unlike exporting to formats such as *CGMES*, the `Database` class preserves a structure that stays close to the native *PowerFactory* database layout. 
 

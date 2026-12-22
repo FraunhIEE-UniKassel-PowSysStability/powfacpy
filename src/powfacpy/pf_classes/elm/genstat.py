@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from powfacpy import cim
 from powfacpy.pf_classes.protocols import ElmGenstat
 from powfacpy.pf_classes.elm.elm_base import (
     ElmBase,
@@ -20,6 +21,7 @@ class StaticGenerator(
     __slots__ = ()
 
     def __init__(self, obj: ElmGenstat) -> None:
+        """Wrap the `ElmGenstat` object `obj`."""
         super().__init__(obj)
         self._obj: ElmGenstat
 
@@ -27,3 +29,8 @@ class StaticGenerator(
         """Implemented only to add type hints for the created instance."""
         instance = super().__new__(cls)
         return instance
+
+    @property
+    def cim(self) -> cim.PowerElectronicsConnection:
+        """CIM / CGMES 3.0 view of the static generator (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`."""
+        return cim.PowerElectronicsConnection(self)
