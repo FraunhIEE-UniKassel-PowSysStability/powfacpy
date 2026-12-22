@@ -47,10 +47,15 @@ if not 'EXECUTION_CONTROL' in locals() or "synchronize_notebooks" in EXECUTION_C
 This cell generates the API documentation, which is included as part of the rendered project website.
 
 ```{python}
-from helpers import get_package_name
+from helpers import create_api_docs
 
 if not 'EXECUTION_CONTROL' in locals() or "create_api_docs" in EXECUTION_CONTROL:
-    !(pdoc ../src/powfacpy !powfacpy.result_variables !powfacpy.pf_class_protocols !powfacpy.pf_classes.protocols -o ../docs/api)        
+    # The modules are passed to pdoc one by one: given only the package, pdoc would leave out every submodule not in its __all__
+    create_api_docs(
+        "../src/powfacpy",
+        "../docs/api",
+        exclude=["powfacpy.result_variables", "powfacpy.pf_class_protocols", "powfacpy.pf_classes.protocols"],
+    )
 ```
 
 # Render Quarto
