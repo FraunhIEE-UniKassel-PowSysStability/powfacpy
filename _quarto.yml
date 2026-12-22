@@ -47,6 +47,7 @@ website:
         - docs/tutorials/template_models.qmd
         - docs/tutorials/subsystems.qmd
         - docs/tutorials/cgmes_model_exchange.qmd
+        - docs/tutorials/cim_views.qmd
         - docs/tutorials/database_interface.qmd
         - docs/tutorials/performance.qmd
     - title: "Docs" 
@@ -55,6 +56,7 @@ website:
         - docs/docs/overview.qmd
         - docs/docs/structure_of_powfacpy.qmd  
         - docs/docs/how_to_contribute.qmd
+        - docs/docs/powerfactory_known_issues.qmd
         - docs/docs/release_notes.qmd    
 format:
   html:

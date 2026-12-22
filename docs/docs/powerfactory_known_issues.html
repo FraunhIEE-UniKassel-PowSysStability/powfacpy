@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>PowerFactory Known Issues and Pitfalls – powfacpy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/docs/release_notes.html" rel="next">
+<link href="../../docs/docs/how_to_contribute.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-039da9c96901740e614e1b943a8fff71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">powfacpy</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/tutorials/overview.html"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../docs/docs/overview.html" aria-current="page"> 
+<span class="menu-text">Docs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/api/api.html"> 
+<span class="menu-text">API</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/docs/powerfactory_known_issues.html">PowerFactory Known Issues and Pitfalls</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/structure_of_powfacpy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Structure of <em>powfacpy</em></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/how_to_contribute.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Contribute</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/powerfactory_known_issues.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">PowerFactory Known Issues and Pitfalls</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/release_notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Release Notes</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#bugs" id="toc-bugs" class="nav-link active" data-scroll-target="#bugs">Bugs</a>
+  <ul class="collapse">
+  <li><a href="#writing-the-copper-losses-of-a-two-winding-transformer-type-corrupts-its-impedance" id="toc-writing-the-copper-losses-of-a-two-winding-transformer-type-corrupts-its-impedance" class="nav-link" data-scroll-target="#writing-the-copper-losses-of-a-two-winding-transformer-type-corrupts-its-impedance">Writing the copper losses of a two-winding transformer type corrupts its impedance</a></li>
+  <li><a href="#cgmes-export-writes-into-the-parent-of-the-target-folder" id="toc-cgmes-export-writes-into-the-parent-of-the-target-folder" class="nav-link" data-scroll-target="#cgmes-export-writes-into-the-parent-of-the-target-folder">CGMES export writes into the parent of the target folder</a></li>
+  <li><a href="#plot-data-series-inherit-the-line-width-of-the-previous-series" id="toc-plot-data-series-inherit-the-line-width-of-the-previous-series" class="nav-link" data-scroll-target="#plot-data-series-inherit-the-line-width-of-the-previous-series">Plot data series inherit the line width of the previous series</a></li>
+  <li><a href="#results-file-of-a-plot-is-not-updated-with-auto-search" id="toc-results-file-of-a-plot-is-not-updated-with-auto-search" class="nav-link" data-scroll-target="#results-file-of-a-plot-is-not-updated-with-auto-search">Results file of a plot is not updated with “auto search”</a></li>
+  <li><a href="#names-ending-with-a-dot" id="toc-names-ending-with-a-dot" class="nav-link" data-scroll-target="#names-ending-with-a-dot">Names ending with a dot</a></li>
+  </ul></li>
+  <li><a href="#writes-that-are-ignored-and-read-only-attributes" id="toc-writes-that-are-ignored-and-read-only-attributes" class="nav-link" data-scroll-target="#writes-that-are-ignored-and-read-only-attributes">Writes that are ignored, and read-only attributes</a>
+  <ul class="collapse">
+  <li><a href="#short-circuit-voltage-of-a-two-winding-transformer-type" id="toc-short-circuit-voltage-of-a-two-winding-transformer-type" class="nav-link" data-scroll-target="#short-circuit-voltage-of-a-two-winding-transformer-type">Short-circuit voltage of a two-winding transformer type</a></li>
+  <li><a href="#unknown-local-controller-strings" id="toc-unknown-local-controller-strings" class="nav-link" data-scroll-target="#unknown-local-controller-strings">Unknown local controller strings</a></li>
+  <li><a href="#any-plant-category-is-accepted" id="toc-any-plant-category-is-accepted" class="nav-link" data-scroll-target="#any-plant-category-is-accepted">Any plant category is accepted</a></li>
+  <li><a href="#vector-group-of-a-two-winding-transformer-type-is-read-only" id="toc-vector-group-of-a-two-winding-transformer-type-is-read-only" class="nav-link" data-scroll-target="#vector-group-of-a-two-winding-transformer-type-is-read-only">Vector group of a two-winding transformer type is read-only</a></li>
+  <li><a href="#composite-model-of-a-machine-is-read-only" id="toc-composite-model-of-a-machine-is-read-only" class="nav-link" data-scroll-target="#composite-model-of-a-machine-is-read-only">Composite model of a machine is read-only</a></li>
+  <li><a href="#rows-of-a-dsl-models-internal-array-cannot-be-added-by-writing-them" id="toc-rows-of-a-dsl-models-internal-array-cannot-be-added-by-writing-them" class="nav-link" data-scroll-target="#rows-of-a-dsl-models-internal-array-cannot-be-added-by-writing-them">Rows of a DSL model’s internal array cannot be added by writing them</a></li>
+  <li><a href="#numeric-columns-of-modelica-model-types" id="toc-numeric-columns-of-modelica-model-types" class="nav-link" data-scroll-target="#numeric-columns-of-modelica-model-types">Numeric columns of Modelica model types</a></li>
+  </ul></li>
+  <li><a href="#object-model-pitfalls" id="toc-object-model-pitfalls" class="nav-link" data-scroll-target="#object-model-pitfalls">Object model pitfalls</a>
+  <ul class="collapse">
+  <li><a href="#connections-of-elements-in-an-inactive-grid-read-none" id="toc-connections-of-elements-in-an-inactive-grid-read-none" class="nav-link" data-scroll-target="#connections-of-elements-in-an-inactive-grid-read-none">Connections of elements in an inactive grid read <code>None</code></a></li>
+  <li><a href="#copying-an-active-grid-does-nothing" id="toc-copying-an-active-grid-does-nothing" class="nav-link" data-scroll-target="#copying-an-active-grid-does-nothing">Copying an active grid does nothing</a></li>
+  <li><a href="#references-include-variation-shadows-and-between-handles-is-unreliable" id="toc-references-include-variation-shadows-and-between-handles-is-unreliable" class="nav-link" data-scroll-target="#references-include-variation-shadows-and-between-handles-is-unreliable">References include variation shadows, and <code>==</code> between handles is unreliable</a></li>
+  <li><a href="#modelica-model-types-only-in-the-projects-model-library" id="toc-modelica-model-types-only-in-the-projects-model-library" class="nav-link" data-scroll-target="#modelica-model-types-only-in-the-projects-model-library">Modelica model types only in the project’s model library</a></li>
+  <li><a href="#names-are-cut-to-40-characters" id="toc-names-are-cut-to-40-characters" class="nav-link" data-scroll-target="#names-are-cut-to-40-characters">Names are cut to 40 characters</a></li>
+  <li><a href="#interchange-with-an-empty-zone-or-area-is-an-error" id="toc-interchange-with-an-empty-zone-or-area-is-an-error" class="nav-link" data-scroll-target="#interchange-with-an-empty-zone-or-area-is-an-error">Interchange with an empty zone or area is an error</a></li>
+  <li><a href="#units-of-pv-systems" id="toc-units-of-pv-systems" class="nav-link" data-scroll-target="#units-of-pv-systems">Units of PV systems</a></li>
+  <li><a href="#input-values-and-actual-values" id="toc-input-values-and-actual-values" class="nav-link" data-scroll-target="#input-values-and-actual-values">Input values and actual values</a></li>
+  <li><a href="#single-precision" id="toc-single-precision" class="nav-link" data-scroll-target="#single-precision">Single precision</a></li>
+  <li><a href="#undocumented-project-export-command" id="toc-undocumented-project-export-command" class="nav-link" data-scroll-target="#undocumented-project-export-command">Undocumented project export command</a></li>
+  <li><a href="#licence-held-by-a-running-powerfactory" id="toc-licence-held-by-a-running-powerfactory" class="nav-link" data-scroll-target="#licence-held-by-a-running-powerfactory">Licence held by a running PowerFactory</a></li>
+  </ul></li>
+  <li><a href="#how-powerfactory-exports-cgmes" id="toc-how-powerfactory-exports-cgmes" class="nav-link" data-scroll-target="#how-powerfactory-exports-cgmes">How PowerFactory exports CGMES</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/docs/powerfactory_known_issues.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/docs/powerfactory_known_issues.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PowerFactory Known Issues and Pitfalls</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page collects behaviour of the <em>PowerFactory</em> Python API that we found surprising while developing <em>powfacpy</em>: bugs, writes that are silently ignored, and pitfalls of the object model. Each entry says with which <em>PowerFactory</em> version it was observed and what <em>powfacpy</em> does about it.</p>
+<p>The list is not complete and not an official list of <em>DIgSILENT</em>: report bugs to the <em>DIgSILENT</em> support as well. Entries marked as <em>pinned</em> are checked by <a href="../../tests/test_powerfactory_known_issues.py"><code>tests/test_powerfactory_known_issues.py</code></a> (or the test named in the entry): if a <em>PowerFactory</em> update changes the behaviour, the test fails, and this page and the workaround in <em>powfacpy</em> need an update. Additions are welcome, see <a href="../../docs/docs/how_to_contribute.html">how to contribute</a>.</p>
+<p>Rejected writes raise an <code>AttributeError</code> with a generic message, e.g.&nbsp;“setting attribute ‘vecgrp’ of ‘DataObject’ object failed”, whether the attribute is read-only or the value is invalid (e.g.&nbsp;an unknown fault type of a short-circuit event).</p>
+<section id="bugs" class="level2">
+<h2 class="anchored" data-anchor-id="bugs">Bugs</h2>
+<section id="writing-the-copper-losses-of-a-two-winding-transformer-type-corrupts-its-impedance" class="level3">
+<h3 class="anchored" data-anchor-id="writing-the-copper-losses-of-a-two-winding-transformer-type-corrupts-its-impedance">Writing the copper losses of a two-winding transformer type corrupts its impedance</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> Writing <code>TypTr2.pcutr</code> (copper losses), even its current value, sets the stored impedance to zero: <code>x1pu</code> and <code>uktr</code> become 0 and <code>r1pu</code>, <code>pcutr</code> take values around 1e-38.</li>
+<li><strong>Background:</strong> <em>PowerFactory</em> 2026 stores the positive sequence impedance of the type as <code>r1pu</code> and <code>x1pu</code> (per unit of the rating) and derives <code>uktr</code>, <code>uktrr</code> and <code>pcutr</code> from them. The copper losses follow a change of the rating <code>strn</code> by themselves.</li>
+<li><strong>In powfacpy:</strong> <code>TransformerTwoWinding.set_rated_apparent_power</code> no longer writes <code>pcutr</code> (before, it wiped the impedance). The CIM view writes <code>r1pu</code> and <code>x1pu</code> (<code>hv_end.r</code>, <code>hv_end.x</code>) and checks that <em>PowerFactory</em> kept the value. Write <code>r1pu</code> and <code>x1pu</code> instead of <code>uktr</code> and <code>pcutr</code>.</li>
+</ul>
+</section>
+<section id="cgmes-export-writes-into-the-parent-of-the-target-folder" class="level3">
+<h3 class="anchored" data-anchor-id="cgmes-export-writes-into-the-parent-of-the-target-folder">CGMES export writes into the parent of the target folder</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. Checked by <code>tests/cim/test_cim_export.py</code>.</li>
+<li><strong>Symptom:</strong> With an empty archive name (<code>archiveName</code>), the CGMES export command (<code>ComCimdbexp</code>) takes the last component of the target folder (<code>targetFolder</code>) as the archive name, so the files land in the parent folder.</li>
+<li><strong>In powfacpy:</strong> <code>CGMES.cgmes_export</code> sets the archive name before the target folder.</li>
+</ul>
+</section>
+<section id="plot-data-series-inherit-the-line-width-of-the-previous-series" class="level3">
+<h3 class="anchored" data-anchor-id="plot-data-series-inherit-the-line-width-of-the-previous-series">Plot data series inherit the line width of the previous series</h3>
+<ul>
+<li><strong>Observed with:</strong> older versions, not rechecked.</li>
+<li><strong>Symptom:</strong> A curve added to a data series of a plot without a line width gets the line width of the previous curve.</li>
+<li><strong>In powfacpy:</strong> The plot interface sets the standard line width explicitly.</li>
+</ul>
+</section>
+<section id="results-file-of-a-plot-is-not-updated-with-auto-search" class="level3">
+<h3 class="anchored" data-anchor-id="results-file-of-a-plot-is-not-updated-with-auto-search">Results file of a plot is not updated with “auto search”</h3>
+<ul>
+<li><strong>Observed with:</strong> older versions, not rechecked.</li>
+<li><strong>Symptom:</strong> Even with the automatic results file search (<code>autoSearchResultFile</code>) on, <em>PowerFactory</em> uses <code>userSelectedResultFile</code>, not <code>autoSelectedResultFile</code>, and the automatic search must be switched off and on once to take effect.</li>
+<li><strong>In powfacpy:</strong> The plot interface does both when it adjusts the results file of a plot.</li>
+</ul>
+</section>
+<section id="names-ending-with-a-dot" class="level3">
+<h3 class="anchored" data-anchor-id="names-ending-with-a-dot">Names ending with a dot</h3>
+<ul>
+<li><strong>Observed with:</strong> older versions, not rechecked.</li>
+<li><strong>Symptom:</strong> An object whose name ends with “.” is not found by its path.</li>
+<li><strong>In powfacpy:</strong> The error message of a failed path lookup suggests adding another dot (“..”).</li>
+</ul>
+</section>
+</section>
+<section id="writes-that-are-ignored-and-read-only-attributes" class="level2">
+<h2 class="anchored" data-anchor-id="writes-that-are-ignored-and-read-only-attributes">Writes that are ignored, and read-only attributes</h2>
+<section id="short-circuit-voltage-of-a-two-winding-transformer-type" class="level3">
+<h3 class="anchored" data-anchor-id="short-circuit-voltage-of-a-two-winding-transformer-type">Short-circuit voltage of a two-winding transformer type</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> Writing <code>TypTr2.uktr</code> (and <code>uktrr</code>, <code>uk0tr</code>) changes nothing; no error is raised.</li>
+<li><strong>In powfacpy:</strong> See the bug above: write <code>r1pu</code> and <code>x1pu</code>.</li>
+</ul>
+</section>
+<section id="unknown-local-controller-strings" class="level3">
+<h3 class="anchored" data-anchor-id="unknown-local-controller-strings">Unknown local controller strings</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5 and 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> Setting the local controller <code>av_mode</code> of <code>ElmSym</code>, <code>ElmGenstat</code> or <code>ElmPvsys</code> to an unknown string (e.g.&nbsp;“Q(V)”) raises nothing and keeps the old value. Valid values: “constv”, “vdroop”, “idroop”, “constq”, “qpchar”, “qvchar”, “constc”, “cpchar”.</li>
+<li><strong>In powfacpy:</strong> The setters of <em>powfacpy</em> that write <code>av_mode</code> use only valid values; validate your own values before writing.</li>
+</ul>
+</section>
+<section id="any-plant-category-is-accepted" class="level3">
+<h3 class="anchored" data-anchor-id="any-plant-category-is-accepted">Any plant category is accepted</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> The plant category <code>aCategory</code> of a generator accepts any string. The CGMES export then exports a plain <code>GeneratingUnit</code>, or no unit at all for a static generator.</li>
+<li><strong>In powfacpy:</strong> The CIM views map unknown categories as <em>PowerFactory</em>’s export does (see <code>GENERATING_UNIT_CLASSES</code> and <code>POWER_ELECTRONICS_UNIT_CLASSES</code> in <code>powfacpy.cim</code>).</li>
+</ul>
+</section>
+<section id="vector-group-of-a-two-winding-transformer-type-is-read-only" class="level3">
+<h3 class="anchored" data-anchor-id="vector-group-of-a-two-winding-transformer-type-is-read-only">Vector group of a two-winding transformer type is read-only</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> Writing <code>TypTr2.vecgrp</code> raises an <code>AttributeError</code>.</li>
+<li><strong>In powfacpy:</strong> Set the winding connections <code>tr2cn_h</code>, <code>tr2cn_l</code> and the phase shift <code>nt2ag</code> (the CIM view’s <code>connectionKind</code> does this).</li>
+</ul>
+</section>
+<section id="composite-model-of-a-machine-is-read-only" class="level3">
+<h3 class="anchored" data-anchor-id="composite-model-of-a-machine-is-read-only">Composite model of a machine is read-only</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3. <em>Pinned.</em></li>
+<li><strong>Symptom:</strong> Writing <code>c_pmod</code> of an element (the composite model it belongs to) raises an <code>AttributeError</code>.</li>
+<li><strong>In powfacpy:</strong> Assign the element to a slot of the composite model instead (<code>CompositeModel.fill_free_slot</code>). To detach an element, delete the composite model.</li>
+</ul>
+</section>
+<section id="rows-of-a-dsl-models-internal-array-cannot-be-added-by-writing-them" class="level3">
+<h3 class="anchored" data-anchor-id="rows-of-a-dsl-models-internal-array-cannot-be-added-by-writing-them">Rows of a DSL model’s internal array cannot be added by writing them</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3; older versions grew the array. Pinned.</li>
+<li><strong>Symptom:</strong> Writing a row beyond the end of an internal lookup array of a DSL model (<code>ElmDsl.matrix</code>, the “Advanced 1” tab; <code>matrix:&lt;row&gt;</code>) raises the generic <code>AttributeError</code>. Writing a larger whole matrix also raises it, and <code>SetAttributeShape</code> fails (returns 1).</li>
+<li><strong>Background:</strong> The first row (<code>matrix:0</code>) holds the number of rows of each array. Writing it resizes the stored matrix, as switching pages in the dialog does.</li>
+<li><strong>In powfacpy:</strong> <code>DynamicSimulation.set_dsl_obj_array</code> writes the size row before the data rows. <code>FrameTest</code> now does the same when it extends the input profiles.</li>
+</ul>
+</section>
+<section id="numeric-columns-of-modelica-model-types" class="level3">
+<h3 class="anchored" data-anchor-id="numeric-columns-of-modelica-model-types">Numeric columns of Modelica model types</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> The numeric enumeration columns of a Modelica model type (<code>TypMdl</code>, e.g.&nbsp;<code>inputType</code>, <code>inputVariability</code>) ignore writes of a whole list; the string columns accept them.</li>
+<li><strong>In powfacpy:</strong> <code>powfacpy.applications.modelica</code> writes these columns element by element (<code>SetAttribute("inputType:0", 0)</code>).</li>
+</ul>
+</section>
+</section>
+<section id="object-model-pitfalls" class="level2">
+<h2 class="anchored" data-anchor-id="object-model-pitfalls">Object model pitfalls</h2>
+<section id="connections-of-elements-in-an-inactive-grid-read-none" class="level3">
+<h3 class="anchored" data-anchor-id="connections-of-elements-in-an-inactive-grid-read-none">Connections of elements in an inactive grid read <code>None</code></h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> <code>bus1</code>, <code>bus2</code>, … read <code>None</code> for every element of a grid that is not active, although the connections are kept (they are stored on the cubicles, <code>StaCubic.obj_id</code>). Activating the grid restores them. Exporting such a grid (<code>.pfd</code>) or creating a project version does not change this.</li>
+<li><strong>In powfacpy:</strong> <code>Networks.copy_grid</code> activates a copied grid once, so that its topology is built. Activate a grid before reading or changing its connections.</li>
+</ul>
+</section>
+<section id="copying-an-active-grid-does-nothing" class="level3">
+<h3 class="anchored" data-anchor-id="copying-an-active-grid-does-nothing">Copying an active grid does nothing</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> <code>AddCopy</code> of an active grid (<code>ElmNet</code>) returns nothing and copies nothing.</li>
+<li><strong>In powfacpy:</strong> <code>Networks.copy_grid</code> deactivates the study case for a retry. Do not deactivate the single grid instead: switching the activation of a single grid corrupted the state of the RMS simulation for the rest of the session (later simulations crashed).</li>
+</ul>
+</section>
+<section id="references-include-variation-shadows-and-between-handles-is-unreliable" class="level3">
+<h3 class="anchored" data-anchor-id="references-include-variation-shadows-and-between-handles-is-unreliable">References include variation shadows, and <code>==</code> between handles is unreliable</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5, not rechecked with 2026.</li>
+<li><strong>Symptom:</strong> <code>GetReferences()</code> of a type also returns shadows of the referencing element from variation stages, and comparing such handles with <code>==</code> is unreliable.</li>
+<li><strong>In powfacpy:</strong> <code>TypedElementBase.get_elements_sharing_type</code> looks at the calculation-relevant elements of the active network and compares full names (<code>GetFullName()</code>).</li>
+</ul>
+</section>
+<section id="modelica-model-types-only-in-the-projects-model-library" class="level3">
+<h3 class="anchored" data-anchor-id="modelica-model-types-only-in-the-projects-model-library">Modelica model types only in the project’s model library</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> <code>CreateObject("TypMdl", ...)</code> returns <code>None</code> outside the project’s folder for dynamic models (or its subfolders). The folder’s name differs between projects (“Dynamic Models”, “User Defined Models”), and a folder created by hand is not reliably accepted. The parameters of a new Modelica model instance (<code>ElmMdl</code>) cannot be set with <code>SetAttribute</code> right after its type is assigned.</li>
+<li><strong>In powfacpy:</strong> <code>powfacpy.applications.modelica</code> finds the folder with <code>app.GetProjectFolder("blk")</code>; <code>ModelicaModel.create_model</code> warns about the parameters.</li>
+</ul>
+</section>
+<section id="names-are-cut-to-40-characters" class="level3">
+<h3 class="anchored" data-anchor-id="names-are-cut-to-40-characters">Names are cut to 40 characters</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3.</li>
+<li><strong>Symptom:</strong> A name longer than 40 characters (<code>loc_name</code>) is cut without an error. Code that looks for the object by its full name then misses it. A later copy with the same long name gets the cut name with “(1)” appended, instead of overwriting the first copy.</li>
+<li><strong>In powfacpy:</strong> <code>copy_project</code> raises a <code>ValueError</code> for longer names.</li>
+</ul>
+</section>
+<section id="interchange-with-an-empty-zone-or-area-is-an-error" class="level3">
+<h3 class="anchored" data-anchor-id="interchange-with-an-empty-zone-or-area-is-an-error">Interchange with an empty zone or area is an error</h3>
+<ul>
+<li><strong>Observed with:</strong> 2026 SP3.</li>
+<li><strong>Symptom:</strong> <code>CalculateInterchangeTo</code> returns -1 between a zone (or area) and an empty one, the same code as for missing load flow results.</li>
+<li><strong>In powfacpy:</strong> <code>is_neighbor</code> and <code>get_neighbors</code> treat an empty grouping as no neighbor.</li>
+</ul>
+</section>
+<section id="units-of-pv-systems" class="level3">
+<h3 class="anchored" data-anchor-id="units-of-pv-systems">Units of PV systems</h3>
+<ul>
+<li><strong>Observed with:</strong> all versions.</li>
+<li><strong>Symptom:</strong> <code>ElmPvsys</code> stores its powers in kW, kvar and kVA (<code>sgn</code>, <code>pgini</code>, <code>qgini</code>, <code>cQ_min</code>, <code>cQ_max</code>, …), <code>ElmGenstat</code> and <code>ElmSym</code> in MW, Mvar and MVA.</li>
+<li><strong>In powfacpy:</strong> The CIM views convert to MW, Mvar and MVA. Mind the unit when writing attributes of PV systems directly.</li>
+</ul>
+</section>
+<section id="input-values-and-actual-values" class="level3">
+<h3 class="anchored" data-anchor-id="input-values-and-actual-values">Input values and actual values</h3>
+<ul>
+<li><strong>Observed with:</strong> all versions.</li>
+<li><strong>Symptom:</strong> With a characteristic assigned to an input (e.g.&nbsp;the dispatch <code>pgini</code>), the value used in calculations and in the CGMES export is the actual value (<code>pgini_a</code>). Writing the input does not change it while the characteristic applies.</li>
+<li><strong>In powfacpy:</strong> The CIM views read the actual values (see the <a href="../../docs/tutorials/cim_views.html">CIM views tutorial</a>).</li>
+</ul>
+</section>
+<section id="single-precision" class="level3">
+<h3 class="anchored" data-anchor-id="single-precision">Single precision</h3>
+<ul>
+<li><strong>Observed with:</strong> all versions.</li>
+<li><strong>Symptom:</strong> Many attributes are stored in single precision, so a value read back differs from the written one in the 7th or 8th significant digit (e.g.&nbsp;0.85 reads 0.8500000238418579).</li>
+<li><strong>In powfacpy:</strong> Compare with a relative tolerance (about 1e-5), e.g.&nbsp;<code>math.isclose(a, b, rel_tol=1e-5)</code> or <code>pytest.approx(b, rel=1e-5)</code>.</li>
+</ul>
+</section>
+<section id="undocumented-project-export-command" class="level3">
+<h3 class="anchored" data-anchor-id="undocumented-project-export-command">Undocumented project export command</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> The Python reference documents only the import of <code>.pfd</code> files (<code>ComPfdimport</code>); the export command <code>ComPfdexport</code> works too (attributes <code>g_file</code>, <code>g_objects</code>).</li>
+<li><strong>In powfacpy:</strong> <code>ActiveProject.export_to_pfd</code>.</li>
+</ul>
+</section>
+<section id="licence-held-by-a-running-powerfactory" class="level3">
+<h3 class="anchored" data-anchor-id="licence-held-by-a-running-powerfactory">Licence held by a running PowerFactory</h3>
+<ul>
+<li><strong>Observed with:</strong> 2025 SP5.</li>
+<li><strong>Symptom:</strong> While a <em>PowerFactory</em> GUI holds the licence, <code>powerfactory.GetApplicationExt()</code> from another Python process fails (<code>ExitError 4002</code>).</li>
+<li><strong>In powfacpy:</strong> Close the GUI before running scripts or the test suite in a separate process.</li>
+</ul>
+</section>
+</section>
+<section id="how-powerfactory-exports-cgmes" class="level2">
+<h2 class="anchored" data-anchor-id="how-powerfactory-exports-cgmes">How PowerFactory exports CGMES</h2>
+<p>These are choices of <em>PowerFactory</em>’s CGMES 3.0 export rather than bugs. The CIM views of <em>powfacpy</em> reproduce them, see the <a href="../../docs/tutorials/cim_views.html">CIM views tutorial</a>.</p>
+<ul>
+<li>An element gets its CIM identifier (<code>cimRdfId</code>, the mRID) at its first export. Objects without a <em>PowerFactory</em> object of their own (generating units, regulating controls, transformer ends, tap changers, base voltages) get identifiers derived during the export.</li>
+<li>Elements that are not connected to the network are not exported.</li>
+<li>The series impedance and the magnetising admittance of a two-winding transformer are both on end 1 (HV side), in ohm and siemens referred to its rated voltage; end 2 has zeros.</li>
+<li>The phase angle clock of a transformer is not exported; <code>Equipment.aggregate</code> is omitted when it is false.</li>
+<li>The normal tap position (<code>normalStep</code>) is the current tap position, and <code>ltcFlag</code> is whether automatic tap changing is on. A continuous tap changer has no deadband. A tap changer with a single tap position is not exported.</li>
+<li>A terminal’s high voltage limit is exported even if <code>vmax</code> is 0; the low limit only if <code>vmin</code> is set; an internal node has no limits.</li>
+<li>The damping of a synchronous machine is exported as 0, the rated and stored energy of a battery as 0.</li>
+<li>A generator that may run as a condenser is in condenser mode while its actual active power is 0.</li>
+</ul>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/docs/how_to_contribute.html" class="pagination-link" aria-label="How to Contribute">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">How to Contribute</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/docs/release_notes.html" class="pagination-link" aria-label="Release Notes">
+        <span class="nav-page-text">Release Notes</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/docs/powerfactory_known_issues.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/docs/powerfactory_known_issues.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

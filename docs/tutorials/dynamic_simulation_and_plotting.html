@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.11">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../docs/tutorials/getting_started.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5947b73a06bce04bf1d622ae23e1ec5b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-89699b88b9ca286e3880c839ecacb412.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-238b205182ba21db0b77350224ad2a95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,19 +122,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">powfacpy</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,15 +159,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div class="quarto-navbar-tools">
     <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/dynamic_simulation_and_plotting.html">Dynamic Simulation and Plotting</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/dynamic_simulation_and_plotting.html">Dynamic Simulation and Plotting</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -172,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -279,6 +283,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cim_views.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CIM Views of Network Elements</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/tutorials/database_interface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Database Interface</span></a>
   </div>
@@ -295,7 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -304,18 +314,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#plotting-simulation-results" id="toc-plotting-simulation-results" class="nav-link" data-scroll-target="#plotting-simulation-results"><span class="header-section-number">1.1</span> Plotting Simulation Results</a></li>
   <li><a href="#plotting-from-pandas-dataframe" id="toc-plotting-from-pandas-dataframe" class="nav-link" data-scroll-target="#plotting-from-pandas-dataframe"><span class="header-section-number">1.2</span> Plotting from Pandas DataFrame</a></li>
   </ul></li>
-  <li><a href="#getting-objects-from-the-initial-conditions-calculation-cominc" id="toc-getting-objects-from-the-initial-conditions-calculation-cominc" class="nav-link" data-scroll-target="#getting-objects-from-the-initial-conditions-calculation-cominc"><span class="header-section-number">2</span> Getting Objects from the Initial Conditions Calculation (ComInc)</a></li>
-  <li><a href="#exporting-results-from-powerfactory" id="toc-exporting-results-from-powerfactory" class="nav-link" data-scroll-target="#exporting-results-from-powerfactory"><span class="header-section-number">3</span> Exporting Results from <em>PowerFactory</em></a>
+  <li><a href="#short-circuit-events" id="toc-short-circuit-events" class="nav-link" data-scroll-target="#short-circuit-events"><span class="header-section-number">2</span> Short-Circuit Events</a></li>
+  <li><a href="#getting-objects-from-the-initial-conditions-calculation-cominc" id="toc-getting-objects-from-the-initial-conditions-calculation-cominc" class="nav-link" data-scroll-target="#getting-objects-from-the-initial-conditions-calculation-cominc"><span class="header-section-number">3</span> Getting Objects from the Initial Conditions Calculation (ComInc)</a></li>
+  <li><a href="#exporting-results-from-powerfactory" id="toc-exporting-results-from-powerfactory" class="nav-link" data-scroll-target="#exporting-results-from-powerfactory"><span class="header-section-number">4</span> Exporting Results from <em>PowerFactory</em></a>
   <ul class="collapse">
-  <li><a href="#export-to-pandas-dataframe" id="toc-export-to-pandas-dataframe" class="nav-link" data-scroll-target="#export-to-pandas-dataframe"><span class="header-section-number">3.1</span> Export to Pandas DataFrame</a></li>
-  <li><a href="#export-to-csv-format" id="toc-export-to-csv-format" class="nav-link" data-scroll-target="#export-to-csv-format"><span class="header-section-number">3.2</span> Export to CSV Format</a></li>
+  <li><a href="#export-to-pandas-dataframe" id="toc-export-to-pandas-dataframe" class="nav-link" data-scroll-target="#export-to-pandas-dataframe"><span class="header-section-number">4.1</span> Export to Pandas DataFrame</a></li>
+  <li><a href="#export-to-csv-format" id="toc-export-to-csv-format" class="nav-link" data-scroll-target="#export-to-csv-format"><span class="header-section-number">4.2</span> Export to CSV Format</a></li>
   </ul></li>
-  <li><a href="#exporting-curves-of-plot-to-pandas-dataframe" id="toc-exporting-curves-of-plot-to-pandas-dataframe" class="nav-link" data-scroll-target="#exporting-curves-of-plot-to-pandas-dataframe"><span class="header-section-number">4</span> Exporting Curves of Plot to Pandas DataFrame</a></li>
+  <li><a href="#exporting-curves-of-plot-to-pandas-dataframe" id="toc-exporting-curves-of-plot-to-pandas-dataframe" class="nav-link" data-scroll-target="#exporting-curves-of-plot-to-pandas-dataframe"><span class="header-section-number">5</span> Exporting Curves of Plot to Pandas DataFrame</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/dynamic_simulation_and_plotting.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/dynamic_simulation_and_plotting.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -338,7 +349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>The following tutorial introduces dynamic simulations (RMS/EMT), plotting and exporting of results (to pandas or csv) using <em>powfacpy</em>.</p>
 <p>Let’s again set up <em>PowerFactory</em> and create an instance of <em>powfacpy</em>’s <code>Plots</code> class. This class inherits from <code>ActiveProject</code> (so those methods are available). We use the ‘39-Bus New England’ example from <em>PowerFactory</em> (see File-&gt;Examples).</p>
-<div id="da488c59" class="cell" data-execution_count="2">
+<div id="ca072d42" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -355,14 +366,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> powerfactory.GetApplication()</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>app.Show()</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>app.ActivateProject(</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"powfacpy</span><span class="ch">\3</span><span class="vs">9_bus_new_england_copy_to_run_tests"</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># You may change the project path.</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>pfplt <span class="op">=</span> Plots(app)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> pfplt.act_prj.activate_study_case(</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Study Cases</span><span class="ch">\2</span><span class="dv">.</span><span class="vs">1 Simulation Fault Bus 16 Stable"</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.base.active_project <span class="im">import</span> ActiveProject</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>POWFACPY_FOLDER <span class="op">=</span> SETTINGS[<span class="st">"path to powfacpy folder in PowerFactory database"</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ActiveProject(app).copy_project(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="vs">rf"</span><span class="sc">{</span>POWFACPY_FOLDER<span class="sc">}</span><span class="ch">\3</span><span class="vs">9_bus_new_england"</span>, POWFACPY_FOLDER, new_name<span class="op">=</span><span class="st">"tutorial_dynamic_simulation_and_plotting"</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>).Activate()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>pfplt <span class="op">=</span> Plots(app)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> pfplt.act_prj.activate_study_case(</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Study Cases</span><span class="ch">\2</span><span class="dv">.</span><span class="vs">1 Simulation Fault Bus 16 Stable"</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="plotting-inside-powerfactory" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Plotting Inside <em>PowerFactory</em></h1>
@@ -370,13 +384,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1.1" class="anchored" data-anchor-id="plotting-simulation-results"><span class="header-section-number">1.1</span> Plotting Simulation Results</h2>
 <p>In <em>PowerFactory</em>, monitored result variables (to be later plotted or exported) need to be specified before the simulation. The easiest way to plot results using <em>powfacpy</em> is to simply use the method <code>plot</code> before the simulation, which automaticallly adds a variable to the monitored variables and plots it as soon as the simulation has run.</p>
 <p>First, we set the active plot (starting from a clean graphics board by clearing all plot pages).</p>
-<div id="148c84f1" class="cell" data-execution_count="3">
+<div id="127541a0" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>pfplt.clear_plot_pages()  <span class="co"># Start from a clean graphics board</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pfplt.set_active_plot(<span class="st">"Plot 1"</span>, <span class="st">"Plot page 1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The method <code>set_active_plot</code> takes the name of the plot and the name of the page of the plot as input arguments. If the plot (or the page) does not exist, it is created. If there should be several plots on one page, the method is called several times with the same page name but different plot name (e.g.&nbsp;<code>pfplt.set_active_plot("Plot 2", "Plot page 1")</code>).</p>
 <p>All plot commmands are applied to the active plot. We can now add curves to the plot.</p>
-<div id="6846119b" class="cell" data-execution_count="4">
+<div id="01e3da6b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Curve of variable "s:P1"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pfplt.plot(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 01"</span>, <span class="st">"s:P1"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -399,7 +413,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>NOTE:</strong> If the plot is not shown properly in <em>PowerFactory</em>, click on refresh <img src="attachment:image.png" class="img-fluid" alt="image.png"> and rescale <img src="attachment:image-2.png" class="img-fluid" alt="image-2.png">.</p>
 <p>The method <code>plot</code> takes the PF object (or its path) and a results variable as first and second input. Furthermore, keyword arguments can be specified as shown for the second curve.</p>
 <p>Now we can execute a dynamic simulation using the <code>DynamicSimulations</code> interface class.</p>
-<div id="8c419879" class="cell" data-execution_count="5">
+<div id="81d5ace9" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.dynamic_simulation <span class="im">import</span> DynamicSimulation</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pfds <span class="op">=</span> DynamicSimulation(app)</span>
@@ -410,11 +424,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The two methods initialize and run the simulation. Paramters for the ComInc object (initialization) and the ComSim (run simulation) can be specified in a dictionary. If no parameters need to be set, one can also use:</p>
-<div id="bef80c66" class="cell" data-execution_count="6">
+<div id="b5fc66ff" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>pfds.initialize_and_run_sim()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In some cases, it might be more convenient to add the result variable first, then simulate and finally specifiy the plot:</p>
-<div id="cf32954f" class="cell" data-execution_count="7">
+<div id="fc5870e8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pfplt.clear_curves()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pfds.initialize_sim({<span class="st">"iopt_sim"</span>: <span class="st">"rms"</span>})</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>pfds.act_prj.add_results_variable(g_01, <span class="st">"s:P1"</span>)</span>
@@ -431,7 +445,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>In the variable name, colons (“:”) are replaced by underscores (“_“) to comply with python naming restrictions. The <code>value</code> at the end is required to get the name string of the variable. It is assumed that you set <code>RMS_bal = ResVar.RMS_Bal</code> as in the cell below.</p>
 <p>Additionally, <code>create_dyn_sim_event</code> in the cell below creates an event, here we add a parameter event.</p>
-<div id="07311cef" class="cell" data-execution_count="8">
+<div id="69571530" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.result_variables <span class="im">import</span> ResVar</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>RMS_bal <span class="op">=</span> ResVar.RMS_Bal  <span class="co"># we focus on balanced RMS simulation here</span></span>
@@ -447,7 +461,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>pfplt.plot_monitored_variables(g_01, RMS_bal.ElmSym.s_P1.value)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Sometimes we have created plots in one study case and want to have those plots also in another study case. This can be achieved by copying the graphics board content (or parts of it) from one study case to another:</p>
-<div id="0bfbcb7a" class="cell" data-execution_count="9">
+<div id="307de4db" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>study_case_1 <span class="op">=</span> pfplt.act_prj.get_unique_obj(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"Study Cases</span><span class="ch">\2</span><span class="dv">.</span><span class="vs">1 Simulation Fault Bus 16 Stable"</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>)</span>
@@ -476,7 +490,7 @@ Note
 </div>
 </div>
 <p>Let’s create such a DataFrame.</p>
-<div id="096581ad" class="cell" data-execution_count="10">
+<div id="73300a3a" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -502,7 +516,7 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 </div>
 <p>And we plot the two variables inside <em>PowerFactory</em>.</p>
-<div id="b2017ae7" class="cell" data-execution_count="11">
+<div id="22e1497f" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas.api.types <span class="im">import</span> is_complex_dtype</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>pfplt.set_active_plot(<span class="st">"Test from df"</span>, <span class="st">"Test from df"</span>)</span>
@@ -513,48 +527,136 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">del</span> df[col]</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>pfplt.plot_from_pandas_using_comtrade(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
-<pre><code>'C:\\Users\\seberlein\\AppData\\Local\\DIgSILENT\\PowerFactory 2025 SP5\\Workspace.Muwy05o\\projectdata\\13203716\\comtrade_files\\Test from df_Test from df_1'</code></pre>
+<pre><code>'C:\\Users\\seberlein\\AppData\\Local\\DIgSILENT\\PowerFactory 2026 SP3\\Workspace.jUNskbgu\\projectdata\\7797001\\comtrade_files\\Test from df_Test from df_0'</code></pre>
 </div>
 </div>
 </section>
 </section>
-<section id="getting-objects-from-the-initial-conditions-calculation-cominc" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Getting Objects from the Initial Conditions Calculation (ComInc)</h1>
+<section id="short-circuit-events" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Short-Circuit Events</h1>
+<p><code>create_dyn_sim_event</code> creates any event from its <em>PowerFactory</em> attributes. For a short-circuit event (<code>EvtShc</code>), these attributes are hard to get right. The fault type and the faulted phases are integer codes in different attributes (<code>i_shc</code>; <code>i_pspgf</code>, <code>i_p2psc</code> or <code>i_p2pgf</code>). If the phases are not set, <em>PowerFactory</em> uses its defaults, phase a or phases a-b. Where the fault impedance <code>R_f</code> + j<code>X_f</code> sits also depends on the fault type.</p>
+<p><code>create_short_circuit_event</code> takes the fault in the vocabulary of CIM’s <code>Fault</code> class instead. You give the <code>kind</code> (“lineToGround”, “lineToLine”, “lineToLineToGround”), the faulted <code>phases</code> (“ABC”, “BC”, “A”, …) and the impedance in ohm: the ground part between each faulted phase and ground, and the line-to-line part between each pair of faulted phases. A fault on all three phases is a three-phase fault.</p>
+<p>The study case’s own events are used further below, so we work on a copy of the study case. We replace its events with a two-phase fault between phases b and c at Bus 16 through 20 Ω, cleared after 100 ms:</p>
+<div id="f28c37b8" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    fault_case <span class="op">=</span> pfds.act_prj.copy_single_obj(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        study_case, study_case.GetParent(), new_name<span class="op">=</span><span class="st">"2.1 Two-phase fault (tutorial)"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    fault_case.Activate()</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    pfds.clear_all_dyn_sim_events()</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    bus_16 <span class="op">=</span> <span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\B</span><span class="vs">us 16"</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    fault, clear <span class="op">=</span> pfds.create_short_circuit_event(</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Fault Bus 16"</span>, bus_16, time<span class="op">=</span><span class="fl">0.1</span>, kind<span class="op">=</span><span class="st">"lineToLine"</span>, phases<span class="op">=</span><span class="st">"BC"</span>,</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>        clear_time<span class="op">=</span><span class="fl">0.2</span>, r_line_to_line<span class="op">=</span><span class="fl">20.0</span>,</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>fault.fault, fault.i_shc, fault.i_p2psc, fault.R_f</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>(('lineToLine', 'BC'), 1, 1, 20.0)</code></pre>
+</div>
+</div>
+<p>The method returns the events wrapped in <code>ShortCircuitEvent</code>. Its <code>fault</code> property reads the fault back in CIM terms. Other attributes are those of the <code>EvtShc</code>: fault type 1 (two-phase), phase selection 1 (b-c) and the line-to-line resistance as <code>R_f</code>.</p>
+<p>An unbalanced fault needs an unbalanced simulation (<code>iopt_net</code> “rst”). A balanced RMS simulation turns every fault into a three-phase fault. The phase voltages at Bus 16:</p>
+<div id="13973577" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.results <span class="im">import</span> Results</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>RMS_unbal <span class="op">=</span> ResVar.RMS_Unbal</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>phase_voltages <span class="op">=</span> [RMS_unbal.ElmTerm.m_u_A.value, RMS_unbal.ElmTerm.m_u_B.value, RMS_unbal.ElmTerm.m_u_C.value]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.clear_elmres()</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.add_results_variable(bus_16, phase_voltages)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>    pfds.initialize_and_run_sim({<span class="st">"iopt_sim"</span>: <span class="st">"rms"</span>, <span class="st">"iopt_net"</span>: <span class="st">"rst"</span>}, {<span class="st">"tstop"</span>: <span class="fl">0.5</span>})</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    df_fault <span class="op">=</span> Results(app).export_to_pandas()</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>df_fault.droplevel(<span class="dv">0</span>, axis<span class="op">=</span><span class="dv">1</span>).plot(grid<span class="op">=</span><span class="va">True</span>, xlabel<span class="op">=</span><span class="st">"Time (s)"</span>, ylabel<span class="op">=</span><span class="st">"Voltage (p.u.)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-14-output-1.png" width="589" height="429" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The faulted phases b and c drop most during the fault. They drop by different amounts, because the 20 Ω between them carries the fault current. The healthy phase a drops less.</p>
+<p>The mapping from the CIM description to the event’s attributes is also available without <em>PowerFactory</em>: <code>fault_attributes</code> returns the attributes. Simulator-independent code can use it, for example the test plans of <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/gridcomply">gridcomply</a>.</p>
+<div id="44ca1945" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.evt.shc <span class="im">import</span> fault_attributes</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>fault_attributes(<span class="st">"lineToLine"</span>, <span class="st">"ABC"</span>, r_line_to_line<span class="op">=</span><span class="fl">30.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>{'i_shc': 0, 'ZfaultInp': 0, 'R_f': 10.0, 'X_f': 0.0}</code></pre>
+</div>
+</div>
+<p><em>PowerFactory</em>’s fault impedance sits in a different place for each fault type. Simulations show where (RMS and EMT, <em>PowerFactory</em> 2026 SP3), and <code>fault_attributes</code> converts the CIM impedance accordingly:</p>
+<ul>
+<li>single phase to ground: between the phase and ground; this is the ground part;</li>
+<li>two-phase: between the two phases; this is the line-to-line part;</li>
+<li>three-phase: in each phase, to a common star point; this is the ground part, a third of the line-to-line part (the star equivalent of the delta in the example above), or both in parallel;</li>
+<li>two-phase to ground: in each faulted phase, to a common point bolted to ground. No CIM impedance with a ground part describes that, so <code>fault_attributes</code> raises an error for it. Only a bolted ground part is mapped.</li>
+</ul>
+<p>An existing event can be wrapped as well. <code>set_fault</code> changes the fault, and <code>fault</code> reads it. Here we read the events of the original study case and then delete the copy:</p>
+<div id="82b052e1" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.evt.shc <span class="im">import</span> ShortCircuitEvent</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    study_case.Activate()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    fault_case.Delete()</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    events_folder <span class="op">=</span> pfds.act_prj.get_events_folder_from_initial_conditions_calc()</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    original_events <span class="op">=</span> {</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        event.loc_name: ShortCircuitEvent(event).fault <span class="cf">for</span> event <span class="kw">in</span> events_folder.GetContents(<span class="st">"*.EvtShc"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>original_events</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>{'Short-Circuit Clearance': None,
+ 'Short-Circuit Event X 0.001 p.u.': ('lineToLine', 'ABC')}</code></pre>
+</div>
+</div>
+<p>The original study case has a three-phase fault (read as “lineToLine” on “ABC”). Its clearing event has no fault (<code>None</code>).</p>
+</section>
+<section id="getting-objects-from-the-initial-conditions-calculation-cominc" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Getting Objects from the Initial Conditions Calculation (ComInc)</h1>
 <p>A common source of error is that users access wrong objects from the active study case without noticing. For example, they access a <code>Results Object (ElmRes)</code> which they assume to be used in their time-domain simulation, but actually multiple <code>ElmRes</code> objects exist in the study case and the <code>Initial Conditions Calculation (ComInc)</code> uses a different one to store simualion results.</p>
 <p>This can be avoided by getting the objects directly from the <code>ComInc</code>:</p>
-<div id="bfcb246d" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>elmres <span class="op">=</span> pfplt.act_prj.get_results_obj_from_initial_conditions_calc()</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>events_folder <span class="op">=</span> pfplt.act_prj.get_events_folder_from_initial_conditions_calc()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="981502ed" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>elmres <span class="op">=</span> pfplt.act_prj.get_results_obj_from_initial_conditions_calc()</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>events_folder <span class="op">=</span> pfplt.act_prj.get_events_folder_from_initial_conditions_calc()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="exporting-results-from-powerfactory" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Exporting Results from <em>PowerFactory</em></h1>
+<section id="exporting-results-from-powerfactory" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Exporting Results from <em>PowerFactory</em></h1>
 <p>Simulation results can be exported to a <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">Pandas DataFrame</a> via the class <code>Results</code>.</p>
-<div id="17491077" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.results <span class="im">import</span> Results</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>pfres <span class="op">=</span> Results(app)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="763e9f80" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.results <span class="im">import</span> Results</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>pfres <span class="op">=</span> Results(app)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="export-to-pandas-dataframe" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="export-to-pandas-dataframe"><span class="header-section-number">3.1</span> Export to Pandas DataFrame</h2>
+<section id="export-to-pandas-dataframe" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="export-to-pandas-dataframe"><span class="header-section-number">4.1</span> Export to Pandas DataFrame</h2>
 <p>Let’s export dynamic simulation results to a <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html">Pandas DataFrame</a>. We’ll hide the <em>PowerFactory</em> app to improve the performance.</p>
-<div id="1de3e518" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.clear_elmres()</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.add_results_variable(</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        [</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 01"</span>,</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 02"</span>,</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        ],</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value],</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    pfds.initialize_and_run_sim()</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="14">
+<div id="c592f7a5" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.clear_elmres()</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    pfds.act_prj.add_results_variable(</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        [</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 01"</span>,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>            <span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 02"</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>        ],</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>        [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value],</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>    pfds.initialize_and_run_sim()</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
 <div>
 
 
@@ -584,23 +686,23 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.10</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">-0.09</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.08</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 </tbody>
 </table>
@@ -610,11 +712,11 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 <p>Multi index column labels are used by default. The first index is the path of the object inside the network data folder and the second index is the variable name.</p>
 <p>You can also use single index column format:</p>
-<div id="c65ead83" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div id="d57219dd" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
 
@@ -639,23 +741,23 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.10</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">-0.09</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.08</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 </tbody>
 </table>
@@ -664,12 +766,12 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 </div>
 <p>It is also possible to set the actual PF objects as labels:</p>
-<div id="048367ed" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>pfres.pf_objects_in_labels <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="16">
+<div id="e46d96f8" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>pfres.pf_objects_in_labels <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
 <div>
 
 
@@ -677,8 +779,8 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 01.ElmSym&lt;/l3&gt;</th>
-<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 02.ElmSym&lt;/l3&gt;</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_dynamic_simulation_and_plotting.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 01.ElmSym&lt;/l3&gt;</th>
+<th colspan="2" data-quarto-table-cell-role="th" data-halign="left">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_dynamic_simulation_and_plotting.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 02.ElmSym&lt;/l3&gt;</th>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th"></th>
@@ -699,23 +801,23 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.10</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">-0.09</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.08</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 </tbody>
 </table>
@@ -724,13 +826,13 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 </div>
 <p>The column headers are the path of the objects relative to the network data folder (by default) together with the result variable name. You can change the relative path by setting the attribute <code>pfres.truncate_paths_until</code> (relative to active project):</p>
-<div id="8b3464a8" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>pfres.pf_objects_in_labels <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>pfres.truncate_paths_until <span class="op">=</span> <span class="st">"Network Model</span><span class="ch">\\</span><span class="st">Network Data</span><span class="ch">\\</span><span class="st">Grid</span><span class="ch">\\</span><span class="st">"</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="17">
+<div id="9fdf801d" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pfres.multi_index_labels <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>pfres.pf_objects_in_labels <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>pfres.truncate_paths_until <span class="op">=</span> <span class="st">"Network Model</span><span class="ch">\\</span><span class="st">Network Data</span><span class="ch">\\</span><span class="st">Grid</span><span class="ch">\\</span><span class="st">"</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
 <div>
 
 
@@ -760,23 +862,23 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.10</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">-0.09</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.08</th>
 <td>1000.0</td>
-<td>88.281415</td>
-<td>511.611072</td>
-<td>198.251784</td>
+<td>88.281414</td>
+<td>520.811063</td>
+<td>198.251783</td>
 </tr>
 </tbody>
 </table>
@@ -785,18 +887,18 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 </div>
 <p><em>powfacpy</em> offers methods to easily extract results from the exported pandas DataFrame using <em>PowerFactory</em> objects instead of columns headers (<strong>note that changing the format of the column headers of the DataFrame after export will break this functionality</strong>):</p>
-<div id="eb700f0f" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>p_g_01 <span class="op">=</span> pfres.get_simulation_results_from_dataframe(</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    df_sim_res,</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    g_01,  <span class="co"># accepts using PF objects or their path inside the active project)</span></span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_P1.value,</span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>p_g_01.plot(grid<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>p_g_01.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="18">
+<div id="3c6936c7" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>p_g_01 <span class="op">=</span> pfres.get_simulation_results_from_dataframe(</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    df_sim_res,</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    g_01,  <span class="co"># accepts using PF objects or their path inside the active project)</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_P1.value,</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>p_g_01.plot(grid<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>p_g_01.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
 <div>
 
 
@@ -836,128 +938,128 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-19-output-2.png" width="583" height="429" class="figure-img"></p>
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-23-output-2.png" width="583" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Let’s look a more complicated example where you want to examine the active and reactive power of the synchronous machines <code>G 01</code> and <code>G 02</code>.</p>
-<div id="5df90443" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SM objects</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>sm_objs <span class="op">=</span> [</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    pfres.act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 01"</span>),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    pfres.act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 02"</span>),</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>]</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Results variables</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>sm_res_var <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>pfres.act_prj.clear_elmres()</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>pfres.act_prj.add_results_variable(sm_objs, sm_res_var)</span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>pfdi <span class="op">=</span> DynamicSimulation(app)</span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>pfdi.initialize_and_run_sim()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cf7feace" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># SM objects</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>sm_objs <span class="op">=</span> [</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    pfres.act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 01"</span>),</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    pfres.act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\G</span><span class="vs"> 02"</span>),</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Results variables</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>sm_res_var <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>pfres.act_prj.clear_elmres()</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>pfres.act_prj.add_results_variable(sm_objs, sm_res_var)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>pfdi <span class="op">=</span> DynamicSimulation(app)</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>pfdi.initialize_and_run_sim()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We want to add a legend to the plots. As the default variable and object names might not be very descriptive, <em>powfacpy</em> allows to define aliases, e.g.&nbsp;to be used later for labels in plots:</p>
-<div id="29b6adcc" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pfres.variable_aliases <span class="op">=</span> {</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_P1.value: <span class="st">"Active Power"</span>,</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_Q1.value: <span class="st">"Reactive Power"</span>,</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>}  <span class="co"># note that RMS_bal.ElmSym.s_P1.value gives 's:P1'</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>pfres.obj_aliases <span class="op">=</span> {</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G 01"</span>: <span class="st">"Synch. Maschine 1 (large)"</span>,</span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G 02"</span>: <span class="st">"Synch. Maschine 2"</span>,</span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5d3b7747" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pfres.variable_aliases <span class="op">=</span> {</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_P1.value: <span class="st">"Active Power"</span>,</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    RMS_bal.ElmSym.s_Q1.value: <span class="st">"Reactive Power"</span>,</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>}  <span class="co"># note that RMS_bal.ElmSym.s_P1.value gives 's:P1'</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>pfres.obj_aliases <span class="op">=</span> {</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G 01"</span>: <span class="st">"Synch. Maschine 1 (large)"</span>,</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"G 02"</span>: <span class="st">"Synch. Maschine 2"</span>,</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let’s see how the <code>variable_aliases</code> dictionary can then be used when plotting active and reactive power of <code>G 01</code> using <code>replace_variable_aliases</code>:</p>
-<div id="980cef23" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> var <span class="kw">in</span> sm_res_var:</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(df_sim_res, sm_objs[<span class="dv">0</span>], var)</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> pfres.replace_variable_aliases(var)</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    plt.plot(res, label<span class="op">=</span>label)</span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7dc9d132" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas()</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> var <span class="kw">in</span> sm_res_var:</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(df_sim_res, sm_objs[<span class="dv">0</span>], var)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> pfres.replace_variable_aliases(var)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    plt.plot(res, label<span class="op">=</span>label)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-22-output-1.png" width="583" height="411" class="figure-img"></p>
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-26-output-1.png" width="583" height="411" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Instead of <code>s:P1</code> or <code>s:Q1</code>, the replacements defined in the dictionaries above are used for the labels.</p>
 <p>Or in a similar fashion, using also the <code>object_aliases</code> to plot the reactive power of both machines:</p>
-<div id="451709e0" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>var <span class="op">=</span> RMS_bal.ElmSym.s_P1.value</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sm <span class="kw">in</span> sm_objs:</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(df_sim_res, sm, var)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> (</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>        pfres.replace_object_aliases(sm.loc_name)</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> <span class="st">" | "</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    plt.plot(res, label<span class="op">=</span>label)</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="735234c7" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>var <span class="op">=</span> RMS_bal.ElmSym.s_P1.value</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sm <span class="kw">in</span> sm_objs:</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(df_sim_res, sm, var)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> (</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>        pfres.replace_object_aliases(sm.loc_name)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> <span class="st">" | "</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>    plt.plot(res, label<span class="op">=</span>label)</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-23-output-1.png" width="583" height="411" class="figure-img"></p>
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-27-output-1.png" width="583" height="411" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Hence, the dictionaries are a clean option to define aliases and reuse them anywhere in your code.</p>
 <p>Note that <code>get_simulation_results_from_dataframe</code> also accepts a list of objects (as well as a list of variables). You can easily get various time series results and then process the data using pandas (e.g.&nbsp;calculate mean or average):</p>
-<div id="215d849d" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>var <span class="op">=</span> RMS_bal.ElmSym.s_P1.value</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    df_sim_res, sm_objs, var  <span class="co"># list with G 01 and G 02</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> res.mean(<span class="dv">1</span>)  <span class="co"># pandas method to get mean over axis 1</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="bu">sum</span> <span class="op">=</span> res.<span class="bu">sum</span>(<span class="dv">1</span>)</span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot active power of individual SMs</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sm_num, sm_obj <span class="kw">in</span> <span class="bu">enumerate</span>(sm_objs):</span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> (</span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>        pfres.replace_object_aliases(sm_obj.loc_name)</span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> <span class="st">" | "</span></span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    plt.plot(res.iloc[:, sm_num], label<span class="op">=</span>label)</span>
-<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot mean and sum</span></span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>label_sms <span class="op">=</span> <span class="st">", "</span>.join([pfres.replace_object_aliases(sm.loc_name) <span class="cf">for</span> sm <span class="kw">in</span> sm_objs])</span>
-<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"MEAN of "</span> <span class="op">+</span> label_sms <span class="op">+</span> <span class="st">" | "</span> <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>plt.plot(mean, label<span class="op">=</span>label)</span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"SUM of "</span> <span class="op">+</span> label_sms <span class="op">+</span> <span class="st">" | "</span> <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
-<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">sum</span>, label<span class="op">=</span>label)</span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">"lower center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>))</span>
-<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b07eaa48" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>var <span class="op">=</span> RMS_bal.ElmSym.s_P1.value</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> pfres.get_simulation_results_from_dataframe(</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    df_sim_res, sm_objs, var  <span class="co"># list with G 01 and G 02</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>mean <span class="op">=</span> res.mean(<span class="dv">1</span>)  <span class="co"># pandas method to get mean over axis 1</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="bu">sum</span> <span class="op">=</span> res.<span class="bu">sum</span>(<span class="dv">1</span>)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot active power of individual SMs</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sm_num, sm_obj <span class="kw">in</span> <span class="bu">enumerate</span>(sm_objs):</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> (</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>        pfres.replace_object_aliases(sm_obj.loc_name)</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> <span class="st">" | "</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    plt.plot(res.iloc[:, sm_num], label<span class="op">=</span>label)</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot mean and sum</span></span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>label_sms <span class="op">=</span> <span class="st">", "</span>.join([pfres.replace_object_aliases(sm.loc_name) <span class="cf">for</span> sm <span class="kw">in</span> sm_objs])</span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"MEAN of "</span> <span class="op">+</span> label_sms <span class="op">+</span> <span class="st">" | "</span> <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>plt.plot(mean, label<span class="op">=</span>label)</span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>label <span class="op">=</span> <span class="st">"SUM of "</span> <span class="op">+</span> label_sms <span class="op">+</span> <span class="st">" | "</span> <span class="op">+</span> pfres.replace_variable_aliases(var)</span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">sum</span>, label<span class="op">=</span>label)</span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">"lower center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.0</span>))</span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-24-output-1.png" width="583" height="502" class="figure-img"></p>
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-28-output-1.png" width="583" height="502" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>Note that the same code block can be used with other result variables (e.g.&nbsp;reactive power) just by changing the <code>var</code> assignment in the first line.</p>
 <p>By default, <code>export_to_pandas</code> exports all monitored variables of the first <code>ElmRes</code> object found in the active study case. Alternatively, selections of network elements and the respective variables as well as results objects (<code>ElmRes</code>) can be specified as lists:</p>
-<div id="2619eb6f" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> [g_01, g_01]</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>elmres_list <span class="op">=</span> [pfres.act_prj.get_results_obj_from_initial_conditions_calc()] <span class="op">*</span> <span class="bu">len</span>(</span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    variables</span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas(</span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    list_of_results_objs<span class="op">=</span>elmres_list, elements<span class="op">=</span>elements, variables<span class="op">=</span>variables</span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="24">
+<div id="ee9e5e95" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> [g_01, g_01]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>elmres_list <span class="op">=</span> [pfres.act_prj.get_results_obj_from_initial_conditions_calc()] <span class="op">*</span> <span class="bu">len</span>(</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    variables</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>df_sim_res <span class="op">=</span> pfres.export_to_pandas(</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    list_of_results_objs<span class="op">=</span>elmres_list, elements<span class="op">=</span>elements, variables<span class="op">=</span>variables</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>df_sim_res.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
 <div>
 
 
@@ -982,17 +1084,17 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.10</th>
 <td>1000.0</td>
-<td>88.281415</td>
+<td>88.281414</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">-0.09</th>
 <td>1000.0</td>
-<td>88.281415</td>
+<td>88.281414</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">-0.08</th>
 <td>1000.0</td>
-<td>88.281415</td>
+<td>88.281414</td>
 </tr>
 </tbody>
 </table>
@@ -1001,74 +1103,74 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </div>
 </div>
 <p>Another helpful method to make your exported data more descriptive is <code>get_result_variable_description</code>:</p>
-<div id="49bdd39b" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>pfres.get_result_variable_description(sm_objs[<span class="dv">0</span>], RMS_bal.ElmSym.s_P1.value, simulation_type<span class="op">=</span><span class="st">"RMS_Bal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="25">
+<div id="2bca383b" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>pfres.get_result_variable_description(sm_objs[<span class="dv">0</span>], RMS_bal.ElmSym.s_P1.value, simulation_type<span class="op">=</span><span class="st">"RMS_Bal"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="29">
 <pre><code>'MW, OUT, Positive-sequence, active power continuous, double'</code></pre>
 </div>
 </div>
 <p>This returns the variable description provided by <em>PowerFactory</em> and can be used in labels as well.</p>
 <p>You can also extract variable descriptions for all columns of the results <em>DataFrame</em> and format the dictionary with the <code>json</code> package:</p>
-<div id="6a37dd72" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>classes_and_vars_descriptions <span class="op">=</span> (</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    pfres.get_result_variables_descriptions_from_dataframe(</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        df_sim_res, simulation_type<span class="op">=</span><span class="st">"RMS_Bal"</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(classes_and_vars_descriptions, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5103046d" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>classes_and_vars_descriptions <span class="op">=</span> (</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    pfres.get_result_variables_descriptions_from_dataframe(</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>        df_sim_res, simulation_type<span class="op">=</span><span class="st">"RMS_Bal"</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(json.dumps(classes_and_vars_descriptions, indent<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{
   "ElmSym (Synchronous Machine)": {
-    "s:P1": "MW, OUT, Positive-sequence, active power continuous, double",
-    "s:Q1": "Mvar, OUT, Positive-sequence, reactive power, continuous, double"
+    "s:Q1": "Mvar, OUT, Positive-sequence, reactive power, continuous, double",
+    "s:P1": "MW, OUT, Positive-sequence, active power continuous, double"
   }
 }</code></pre>
 </div>
 </div>
 <p>The descriptions can help users less familiar with <em>PowerFactory</em> understand the exported simulation results.</p>
 </section>
-<section id="export-to-csv-format" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="export-to-csv-format"><span class="header-section-number">3.2</span> Export to CSV Format</h2>
+<section id="export-to-csv-format" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="export-to-csv-format"><span class="header-section-number">4.2</span> Export to CSV Format</h2>
 <p>We can also export simulation results from PowerFactory to a csv file. The syntax is very simlar to the export to pandas:</p>
-<div id="7f8afe6d" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>pfres.export_to_csv()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="27">
+<div id="5e2b0e6f" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>pfres.export_to_csv()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="31">
 <pre><code>'C:\\Users\\seberlein\\local\\FraunhIEE-UniKassel-PowSysStability\\powfacpy\\docs\\tutorials\\results.csv'</code></pre>
 </div>
 </div>
 <p>This exports all variables from the first result object (<code>ElmRes</code>) found in the active study case to the directory from where the script is run. You can also specifiy a directory, a file name (default is “results”) and lists for grid objects, variables and results objects (similar to the method <code>export_to_pandas</code>).</p>
-<div id="bada6752" class="cell" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> [g_01, g_01]</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>elmres_list <span class="op">=</span> [pfres.act_prj.get_results_obj_from_initial_conditions_calc()] <span class="op">*</span> <span class="bu">len</span>(</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    variables</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>pfres.export_to_csv(</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">dir</span><span class="op">=</span><span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\d</span><span class="vs">ynamic_simulation_and_plotting"</span>,</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    file_name<span class="op">=</span><span class="st">"Power of Synchronous Machine 01"</span>,</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    list_of_results_objs<span class="op">=</span>elmres_list,</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    elements<span class="op">=</span>elements,</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    variables<span class="op">=</span>variables,</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="29">
+<div id="88b7bf93" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>elements <span class="op">=</span> [g_01, g_01]</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>variables <span class="op">=</span> [RMS_bal.ElmSym.s_P1.value, RMS_bal.ElmSym.s_Q1.value]</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>elmres_list <span class="op">=</span> [pfres.act_prj.get_results_obj_from_initial_conditions_calc()] <span class="op">*</span> <span class="bu">len</span>(</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    variables</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>pfres.export_to_csv(</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">dir</span><span class="op">=</span><span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\d</span><span class="vs">ynamic_simulation_and_plotting"</span>,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    file_name<span class="op">=</span><span class="st">"Power of Synchronous Machine 01"</span>,</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    list_of_results_objs<span class="op">=</span>elmres_list,</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    elements<span class="op">=</span>elements,</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    variables<span class="op">=</span>variables,</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
 <pre><code>'.\\output\\dynamic_simulation_and_plotting\\Power of Synchronous Machine 01.csv'</code></pre>
 </div>
 </div>
 <p>The static method <code>plot_from_csv</code> pf <code>Plots</code> class is used to plot from files of this format:</p>
-<div id="dbcf049c" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.plots <span class="im">import</span> Plots</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> <span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\d</span><span class="vs">ynamic_simulation_and_plotting</span><span class="er">\</span><span class="vs">Power of Synchronous Machine 01</span><span class="dv">.</span><span class="vs">csv"</span></span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>plot <span class="op">=</span> Plots.plot_from_csv(csv_path, <span class="vs">r"G 01</span><span class="dv">\s</span><span class="vs">:P1"</span>)</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>plot <span class="op">=</span> Plots.plot_from_csv(csv_path, <span class="vs">r"G 01</span><span class="dv">\s</span><span class="vs">:Q1"</span>)</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6bae78cc" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.plots <span class="im">import</span> Plots</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>csv_path <span class="op">=</span> <span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\d</span><span class="vs">ynamic_simulation_and_plotting</span><span class="er">\</span><span class="vs">Power of Synchronous Machine 01</span><span class="dv">.</span><span class="vs">csv"</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>plot <span class="op">=</span> Plots.plot_from_csv(csv_path, <span class="vs">r"G 01</span><span class="dv">\s</span><span class="vs">:P1"</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>plot <span class="op">=</span> Plots.plot_from_csv(csv_path, <span class="vs">r"G 01</span><span class="dv">\s</span><span class="vs">:Q1"</span>)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>plt.grid()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-31-output-1.png" width="583" height="411" class="figure-img"></p>
+<p><img src="dynamic_simulation_and_plotting_files/figure-html/cell-35-output-1.png" width="583" height="411" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1076,13 +1178,13 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 <p><em>Pyplot</em> is used by default, but you can specify a different plot interface using the optional argument <code>plot_interface</code>.</p>
 </section>
 </section>
-<section id="exporting-curves-of-plot-to-pandas-dataframe" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Exporting Curves of Plot to Pandas DataFrame</h1>
+<section id="exporting-curves-of-plot-to-pandas-dataframe" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Exporting Curves of Plot to Pandas DataFrame</h1>
 <p>It is also possible to directly export curves from a plot to a pandas DataFrame. This is useful if you have created a plot in <em>PowerFactory</em> and want to analyze the data further using pandas.</p>
-<div id="33b62be8" class="cell" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>pfplt.set_active_plot(<span class="st">"Plot 1"</span>, <span class="st">"Plot page 1"</span>)</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>pfplt.export_curves_to_pandas_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="31">
+<div id="8afa1a2f" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>pfplt.set_active_plot(<span class="st">"Plot 1"</span>, <span class="st">"Plot page 1"</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>pfplt.export_curves_to_pandas_dataframe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="35">
 <div>
 
 
@@ -1128,23 +1230,23 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0.461667</th>
-<td>785.920645</td>
+<td>784.193487</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">0.471667</th>
-<td>804.297612</td>
+<td>802.592717</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0.481667</th>
-<td>824.679910</td>
+<td>823.002068</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">0.491667</th>
-<td>847.264712</td>
+<td>845.618596</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0.500000</th>
-<td>868.067336</td>
+<td>866.451440</td>
 </tr>
 </tbody>
 </table>
@@ -1231,12 +1333,13 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/FraunhIEE-UniKassel-PowSysStability\.github\.io\/powfacpy\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1245,8 +1348,69 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1260,6 +1424,7 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1422,44 +1587,54 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1558,7 +1733,10 @@ C:\Users\seberlein\local\FraunhIEE-UniKassel-PowSysStability\powfacpy\.venv\Lib\
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../docs/tutorials/getting_started.html" class="pagination-link" aria-label="Getting Started">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting Started</span>

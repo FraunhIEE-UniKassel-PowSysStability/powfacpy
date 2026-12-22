@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.11">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../docs/tutorials/dynamic_model_block_testing.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5947b73a06bce04bf1d622ae23e1ec5b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-89699b88b9ca286e3880c839ecacb412.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-238b205182ba21db0b77350224ad2a95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,19 +122,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">powfacpy</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,15 +159,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div class="quarto-navbar-tools">
     <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/static_calc.html">Static Calculations</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/static_calc.html">Static Calculations</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -172,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -279,6 +283,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cim_views.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CIM Views of Network Elements</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/tutorials/database_interface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Database Interface</span></a>
   </div>
@@ -295,7 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -312,7 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/static_calc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/static_calc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -335,7 +345,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Static calculations like <em>power flow</em> (or <em>load flow</em> as it’s called in <em>PowerFactory</em>) or short circuit analysis are not the main focus of <em>powfacpy</em>. However, <em>powfacpy</em> provides a convenient interface to perform these calculations and to access the results.</p>
 <p>We first activate the <em>IEEE 39 Bus</em> example system and create a study case for this tutorial.</p>
-<div id="0cf5f51a" class="cell" data-execution_count="2">
+<div id="cd6dfed8" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -352,13 +362,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.base.active_project <span class="im">import</span> ActiveProject</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>app.Show()</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>app.ActivateProject(</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"powfacpy</span><span class="ch">\3</span><span class="vs">9_bus_new_england_copy_to_run_tests"</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># You may change the project path.</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> act_prj.copy_single_obj(<span class="st">"Study Cases</span><span class="ch">\\</span><span class="st">2.3 Simulation Fault Bus 31 Stable"</span>, <span class="st">"Study Cases"</span>, new_name<span class="op">=</span><span class="st">"Load flow tutorial"</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>study_case.Activate()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>POWFACPY_FOLDER <span class="op">=</span> SETTINGS[<span class="st">"path to powfacpy folder in PowerFactory database"</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ActiveProject(app).copy_project(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="vs">rf"</span><span class="sc">{</span>POWFACPY_FOLDER<span class="sc">}</span><span class="ch">\3</span><span class="vs">9_bus_new_england"</span>, POWFACPY_FOLDER, new_name<span class="op">=</span><span class="st">"tutorial_static_calc"</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>).Activate()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> act_prj.copy_single_obj(<span class="st">"Study Cases</span><span class="ch">\\</span><span class="st">2.3 Simulation Fault Bus 31 Stable"</span>, <span class="st">"Study Cases"</span>, new_name<span class="op">=</span><span class="st">"Load flow tutorial"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>study_case.Activate()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>0</code></pre>
 </div>
@@ -368,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="execute" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="execute"><span class="header-section-number">1.1</span> Execute</h2>
 <p><em>powfacpy</em> provides an interface class for static calculations, which we import and use to execute the load flow calculation.</p>
-<div id="cbb3c6b6" class="cell" data-execution_count="3">
+<div id="d0570e51" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.static_calc <span class="im">import</span> StaticCalc</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pfstat <span class="op">=</span> StaticCalc(app)</span>
@@ -378,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>We can check the results for validity. If the results are invalid, an exception is raised by default (see docstring for more options).</p>
-<div id="304459e7" class="cell" data-execution_count="4">
+<div id="b20d1734" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>pfstat.check_load_flow_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>True</code></pre>
@@ -391,7 +403,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="export-to-pandas-dataframe" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="export-to-pandas-dataframe"><span class="header-section-number">2.1</span> Export to Pandas DataFrame</h2>
 <p>We can easily access results of static calculations using the <code>get_result_dataframe</code> method. For example, we can get the voltage magnitudes and angles for all terminals with a nominal voltage above 300 kV. We use the <code>ResVar</code> class to specify the result variables we want to access.</p>
-<div id="639d1d73" class="cell" data-execution_count="5">
+<div id="3f370a09" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.result_variables <span class="im">import</span> ResVar</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>LF_Bal <span class="op">=</span> ResVar.LF_Bal</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -412,142 +424,142 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 01.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 01.ElmTerm&lt;/l3&gt;</th>
 <td>1.047356</td>
 <td>-8.438685</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 02.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 02.ElmTerm&lt;/l3&gt;</th>
 <td>1.048736</td>
 <td>-5.753762</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 03.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 03.ElmTerm&lt;/l3&gt;</th>
 <td>1.030173</td>
 <td>-8.598549</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 04.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 04.ElmTerm&lt;/l3&gt;</th>
 <td>1.003863</td>
 <td>-9.606667</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 05.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 05.ElmTerm&lt;/l3&gt;</th>
 <td>1.005311</td>
 <td>-8.611863</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 06.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 06.ElmTerm&lt;/l3&gt;</th>
 <td>1.007672</td>
 <td>-7.949683</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 07.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 07.ElmTerm&lt;/l3&gt;</th>
 <td>0.997001</td>
 <td>-10.123823</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 08.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 08.ElmTerm&lt;/l3&gt;</th>
 <td>0.996020</td>
 <td>-10.615381</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 09.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 09.ElmTerm&lt;/l3&gt;</th>
 <td>1.028226</td>
 <td>-10.321987</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 10.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 10.ElmTerm&lt;/l3&gt;</th>
 <td>1.017151</td>
 <td>-5.427126</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 11.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 11.ElmTerm&lt;/l3&gt;</th>
 <td>1.012694</td>
 <td>-6.284262</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 13.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 13.ElmTerm&lt;/l3&gt;</th>
 <td>1.014307</td>
 <td>-6.097718</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 14.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 14.ElmTerm&lt;/l3&gt;</th>
 <td>1.011733</td>
-<td>-7.656411</td>
+<td>-7.656410</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 15.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 15.ElmTerm&lt;/l3&gt;</th>
 <td>1.015384</td>
 <td>-7.736092</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 16.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 16.ElmTerm&lt;/l3&gt;</th>
 <td>1.031774</td>
 <td>-6.187509</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 17.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 17.ElmTerm&lt;/l3&gt;</th>
 <td>1.033555</td>
 <td>-7.301285</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 18.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 18.ElmTerm&lt;/l3&gt;</th>
 <td>1.030931</td>
 <td>-8.223858</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 19.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 19.ElmTerm&lt;/l3&gt;</th>
 <td>1.049861</td>
 <td>-1.022768</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 21.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 21.ElmTerm&lt;/l3&gt;</th>
 <td>1.031760</td>
-<td>-3.780534</td>
+<td>-3.780533</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 22.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 22.ElmTerm&lt;/l3&gt;</th>
 <td>1.049795</td>
 <td>0.668306</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 23.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 23.ElmTerm&lt;/l3&gt;</th>
 <td>1.044789</td>
 <td>0.470028</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 24.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 24.ElmTerm&lt;/l3&gt;</th>
 <td>1.037311</td>
 <td>-6.067907</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 25.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 25.ElmTerm&lt;/l3&gt;</th>
 <td>1.057568</td>
 <td>-4.363391</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 26.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 26.ElmTerm&lt;/l3&gt;</th>
 <td>1.052075</td>
-<td>-5.526725</td>
+<td>-5.526724</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 27.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 27.ElmTerm&lt;/l3&gt;</th>
 <td>1.037741</td>
 <td>-7.495423</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 28.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 28.ElmTerm&lt;/l3&gt;</th>
 <td>1.050122</td>
-<td>-2.014886</td>
+<td>-2.014885</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 29.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 29.ElmTerm&lt;/l3&gt;</th>
 <td>1.049942</td>
-<td>0.744355</td>
+<td>0.744356</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 39.ElmTerm&lt;/l3&gt;</th>
+<th data-quarto-table-cell-role="th">&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_static_calc.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 39.ElmTerm&lt;/l3&gt;</th>
 <td>1.030000</td>
 <td>-10.052961</td>
 </tr>
@@ -558,7 +570,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>While the above dataframe is useful for further processing, it is not very readable. We can use the <code>replace_obj_with_loc_name_and_add_variable_desc</code> method to replace object references with their names and add variable descriptions.</p>
-<div id="6da79e91" class="cell" data-execution_count="6">
+<div id="cb62fae1" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>df_voltage_res_readable <span class="op">=</span> pfstat.replace_obj_with_loc_name_and_add_variable_desc(df_voltage_res)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>df_voltage_res_readable</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -642,7 +654,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Bus 14</th>
 <td>1.011733</td>
-<td>-7.656411</td>
+<td>-7.656410</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Bus 15</th>
@@ -672,7 +684,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Bus 21</th>
 <td>1.031760</td>
-<td>-3.780534</td>
+<td>-3.780533</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Bus 22</th>
@@ -697,7 +709,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <th data-quarto-table-cell-role="th">Bus 26</th>
 <td>1.052075</td>
-<td>-5.526725</td>
+<td>-5.526724</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Bus 27</th>
@@ -707,12 +719,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <th data-quarto-table-cell-role="th">Bus 28</th>
 <td>1.050122</td>
-<td>-2.014886</td>
+<td>-2.014885</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Bus 29</th>
 <td>1.049942</td>
-<td>0.744355</td>
+<td>0.744356</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Bus 39</th>
@@ -729,7 +741,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="export-to-.csv" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="export-to-.csv"><span class="header-section-number">2.2</span> Export to .csv</h2>
 <p>From the dataframe format, we can easily export the results to a .csv file for further analysis or reporting.</p>
-<div id="388f53da" class="cell" data-execution_count="7">
+<div id="1aa36b75" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df_voltage_res_readable.to_csv(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\s</span><span class="vs">tatic_calc_results</span><span class="dv">.</span><span class="vs">csv"</span>, index<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
@@ -811,12 +823,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/FraunhIEE-UniKassel-PowSysStability\.github\.io\/powfacpy\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -825,8 +838,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -840,6 +914,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1002,44 +1077,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1138,7 +1223,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../docs/tutorials/dynamic_model_block_testing.html" class="pagination-link" aria-label="Isolated Testing of Dynamic Model Blocks (DSL/Modelica)">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Isolated Testing of Dynamic Model Blocks (DSL/Modelica)</span>

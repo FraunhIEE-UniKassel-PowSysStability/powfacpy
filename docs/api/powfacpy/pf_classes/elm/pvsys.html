@@ -36,6 +36,9 @@
                         <li>
                                 <a class="function" href="#PVSystem.__init__">PVSystem</a>
                         </li>
+                        <li>
+                                <a class="variable" href="#PVSystem.cim">cim</a>
+                        </li>
                 </ul>
 
             </li>
@@ -62,30 +65,38 @@
 
                         <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmPvsys</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>    <span class="n">SinglePortBase</span><span class="p">,</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>    <span class="n">ElmPlantControlledBase</span><span class="p">,</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="p">)</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PVSystem</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmPvsys` (PV system).</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="sd">    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled &quot;Operating Point Reactive Power/Voltage: Input Mode&quot;.</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">cim</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmPvsys</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>    <span class="n">SinglePortBase</span><span class="p">,</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>    <span class="n">QVCharacteristicBase</span><span class="p">,</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>    <span class="n">ElmPlantControlledBase</span><span class="p">,</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="p">)</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PVSystem</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">QVCharacteristicBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmPvsys` (PV system).</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="sd">    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled &quot;Operating Point Reactive Power/Voltage: Input Mode&quot;.</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="sd">    &quot;&quot;&quot;</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmPvsys</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmPvsys</span>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmPvsys</span> <span class="o">|</span> <span class="n">PVSystem</span><span class="p">:</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmPvsys</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmPvsys` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmPvsys</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmPvsys</span> <span class="o">|</span> <span class="n">PVSystem</span><span class="p">:</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>    <span class="nd">@property</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the PV system (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units (converted from the element&#39;s kW/kvar/kVA) and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -95,34 +106,40 @@
 <div class="attr class">
             
     <span class="def">class</span>
-    <span class="name">PVSystem</span><wbr>(<span class="base"><a href="elm_base.html#ElmBase">powfacpy.pf_classes.elm.elm_base.ElmBase</a></span>, <span class="base"><a href="elm_base.html#SinglePortBase">powfacpy.pf_classes.elm.elm_base.SinglePortBase</a></span>, <span class="base"><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></span>):
+    <span class="name">PVSystem</span><wbr>(<span class="base"><a href="elm_base.html#ElmBase">powfacpy.pf_classes.elm.elm_base.ElmBase</a></span>, <span class="base"><a href="elm_base.html#SinglePortBase">powfacpy.pf_classes.elm.elm_base.SinglePortBase</a></span>, <span class="base"><a href="elm_base.html#QVCharacteristicBase">powfacpy.pf_classes.elm.elm_base.QVCharacteristicBase</a></span>, <span class="base"><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></span>):
 
                 <label class="view-source-button" for="PVSystem-view-source"><span>View Source</span></label>
 
     </div>
     <a class="headerlink" href="#PVSystem"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="PVSystem-12"><a href="#PVSystem-12"><span class="linenos">12</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PVSystem</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
-</span><span id="PVSystem-13"><a href="#PVSystem-13"><span class="linenos">13</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmPvsys` (PV system).</span>
-</span><span id="PVSystem-14"><a href="#PVSystem-14"><span class="linenos">14</span></a>
-</span><span id="PVSystem-15"><a href="#PVSystem-15"><span class="linenos">15</span></a><span class="sd">    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled &quot;Operating Point Reactive Power/Voltage: Input Mode&quot;.</span>
-</span><span id="PVSystem-16"><a href="#PVSystem-16"><span class="linenos">16</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="PVSystem-17"><a href="#PVSystem-17"><span class="linenos">17</span></a>
-</span><span id="PVSystem-18"><a href="#PVSystem-18"><span class="linenos">18</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PVSystem-14"><a href="#PVSystem-14"><span class="linenos">14</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PVSystem</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">QVCharacteristicBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
+</span><span id="PVSystem-15"><a href="#PVSystem-15"><span class="linenos">15</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmPvsys` (PV system).</span>
+</span><span id="PVSystem-16"><a href="#PVSystem-16"><span class="linenos">16</span></a>
+</span><span id="PVSystem-17"><a href="#PVSystem-17"><span class="linenos">17</span></a><span class="sd">    The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`. Note `ElmPvsys` has no `cSubCategory` and its `mode_inp` field is labelled &quot;Operating Point Reactive Power/Voltage: Input Mode&quot;.</span>
+</span><span id="PVSystem-18"><a href="#PVSystem-18"><span class="linenos">18</span></a><span class="sd">    &quot;&quot;&quot;</span>
 </span><span id="PVSystem-19"><a href="#PVSystem-19"><span class="linenos">19</span></a>
-</span><span id="PVSystem-20"><a href="#PVSystem-20"><span class="linenos">20</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmPvsys</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="PVSystem-21"><a href="#PVSystem-21"><span class="linenos">21</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="PVSystem-22"><a href="#PVSystem-22"><span class="linenos">22</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmPvsys</span>
-</span><span id="PVSystem-23"><a href="#PVSystem-23"><span class="linenos">23</span></a>
-</span><span id="PVSystem-24"><a href="#PVSystem-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmPvsys</span> <span class="o">|</span> <span class="n">PVSystem</span><span class="p">:</span>
-</span><span id="PVSystem-25"><a href="#PVSystem-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="PVSystem-26"><a href="#PVSystem-26"><span class="linenos">26</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="PVSystem-27"><a href="#PVSystem-27"><span class="linenos">27</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="PVSystem-20"><a href="#PVSystem-20"><span class="linenos">20</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span><span id="PVSystem-21"><a href="#PVSystem-21"><span class="linenos">21</span></a>
+</span><span id="PVSystem-22"><a href="#PVSystem-22"><span class="linenos">22</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmPvsys</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PVSystem-23"><a href="#PVSystem-23"><span class="linenos">23</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmPvsys` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="PVSystem-24"><a href="#PVSystem-24"><span class="linenos">24</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="PVSystem-25"><a href="#PVSystem-25"><span class="linenos">25</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmPvsys</span>
+</span><span id="PVSystem-26"><a href="#PVSystem-26"><span class="linenos">26</span></a>
+</span><span id="PVSystem-27"><a href="#PVSystem-27"><span class="linenos">27</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmPvsys</span> <span class="o">|</span> <span class="n">PVSystem</span><span class="p">:</span>
+</span><span id="PVSystem-28"><a href="#PVSystem-28"><span class="linenos">28</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
+</span><span id="PVSystem-29"><a href="#PVSystem-29"><span class="linenos">29</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="PVSystem-30"><a href="#PVSystem-30"><span class="linenos">30</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="PVSystem-31"><a href="#PVSystem-31"><span class="linenos">31</span></a>
+</span><span id="PVSystem-32"><a href="#PVSystem-32"><span class="linenos">32</span></a>    <span class="nd">@property</span>
+</span><span id="PVSystem-33"><a href="#PVSystem-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="PVSystem-34"><a href="#PVSystem-34"><span class="linenos">34</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the PV system (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units (converted from the element&#39;s kW/kvar/kVA) and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="PVSystem-35"><a href="#PVSystem-35"><span class="linenos">35</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Wrapper for <code>ElmPvsys</code> (PV system).</p>
 
-<p>The dispatch, limit and rating helpers are provided by <code>SinglePortBase</code>; the plant-model helpers by <code>ElmPlantControlledBase</code>. Note <code>ElmPvsys</code> has no <code>cSubCategory</code> and its <code>mode_inp</code> field is labelled "Operating Point Reactive Power/Voltage: Input Mode".</p>
+<p>The dispatch, limit and rating helpers are provided by <code>SinglePortBase</code>; the Q(V) droop by <code>QVCharacteristicBase</code>; the plant-model helpers by <code>ElmPlantControlledBase</code>. Note <code>ElmPvsys</code> has no <code>cSubCategory</code> and its <code>mode_inp</code> field is labelled "Operating Point Reactive Power/Voltage: Input Mode".</p>
 </div>
 
 
@@ -130,20 +147,41 @@
                                         <input id="PVSystem.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 <div class="attr function">
             
-        <span class="name">PVSystem</span><span class="signature pdoc-code condensed">(<span class="param"><span class="o">*</span><span class="n">args</span>, </span><span class="param"><span class="o">**</span><span class="n">kwargs</span></span>)</span>
+        <span class="name">PVSystem</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">obj</span><span class="p">:</span> <span class="n">powfacpy</span><span class="o">.</span><span class="n">pf_classes</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">ElmPvsys</span></span>)</span>
 
                 <label class="view-source-button" for="PVSystem.__init__-view-source"><span>View Source</span></label>
 
     </div>
     <a class="headerlink" href="#PVSystem.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="PVSystem.__init__-24"><a href="#PVSystem.__init__-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmPvsys</span> <span class="o">|</span> <span class="n">PVSystem</span><span class="p">:</span>
-</span><span id="PVSystem.__init__-25"><a href="#PVSystem.__init__-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="PVSystem.__init__-26"><a href="#PVSystem.__init__-26"><span class="linenos">26</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="PVSystem.__init__-27"><a href="#PVSystem.__init__-27"><span class="linenos">27</span></a>        <span class="k">return</span> <span class="n">instance</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PVSystem.__init__-22"><a href="#PVSystem.__init__-22"><span class="linenos">22</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmPvsys</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PVSystem.__init__-23"><a href="#PVSystem.__init__-23"><span class="linenos">23</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmPvsys` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="PVSystem.__init__-24"><a href="#PVSystem.__init__-24"><span class="linenos">24</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="PVSystem.__init__-25"><a href="#PVSystem.__init__-25"><span class="linenos">25</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmPvsys</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Implemented only to add type hints for the created instance.</p>
+            <div class="docstring"><p>Wrap the <code>ElmPvsys</code> object <code><a href="#PVSystem.obj">obj</a></code>.</p>
+</div>
+
+
+                            </div>
+                            <div id="PVSystem.cim" class="classattr">
+                                        <input id="PVSystem.cim-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr variable">
+            <span class="name">cim</span><span class="annotation">: <a href="../../cim.html#PowerElectronicsConnection">powfacpy.cim.PowerElectronicsConnection</a></span>
+
+                <label class="view-source-button" for="PVSystem.cim-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PVSystem.cim"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PVSystem.cim-32"><a href="#PVSystem.cim-32"><span class="linenos">32</span></a>    <span class="nd">@property</span>
+</span><span id="PVSystem.cim-33"><a href="#PVSystem.cim-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="PVSystem.cim-34"><a href="#PVSystem.cim-34"><span class="linenos">34</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the PV system (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units (converted from the element&#39;s kW/kvar/kVA) and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="PVSystem.cim-35"><a href="#PVSystem.cim-35"><span class="linenos">35</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>CIM / CGMES 3.0 view of the PV system (<code><a href="../../cim.html#PowerElectronicsConnection">powfacpy.cim.PowerElectronicsConnection</a></code>): CIM attribute names, CGMES units (converted from the element's kW/kvar/kVA) and the CGMES load sign convention, e.g. <code>element.cim.ratedS</code>, <code>element.cim.p</code>, <code>element.cim.PowerElectronicsUnit.maxP</code>.</p>
 </div>
 
 
@@ -182,6 +220,10 @@
                 <dd id="PVSystem.scale_rated_apparent_power" class="function"><a href="elm_base.html#SinglePortBase.scale_rated_apparent_power">scale_rated_apparent_power</a></dd>
                 <dd id="PVSystem.get_step_up_transformer" class="function"><a href="elm_base.html#SinglePortBase.get_step_up_transformer">get_step_up_transformer</a></dd>
                 <dd id="PVSystem.rescale_step_up_transformer" class="function"><a href="elm_base.html#SinglePortBase.rescale_step_up_transformer">rescale_step_up_transformer</a></dd>
+
+            </div>
+            <div><dt><a href="elm_base.html#QVCharacteristicBase">powfacpy.pf_classes.elm.elm_base.QVCharacteristicBase</a></dt>
+                                <dd id="PVSystem.set_qv_characteristic" class="function"><a href="elm_base.html#QVCharacteristicBase.set_qv_characteristic">set_qv_characteristic</a></dd>
 
             </div>
             <div><dt><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></dt>

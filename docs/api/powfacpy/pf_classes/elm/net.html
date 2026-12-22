@@ -42,6 +42,9 @@
                         <li>
                                 <a class="function" href="#Network.show_grafic">show_grafic</a>
                         </li>
+                        <li>
+                                <a class="function" href="#Network.delete">delete</a>
+                        </li>
                 </ul>
 
             </li>
@@ -68,45 +71,74 @@
 
                         <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">fnmatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">fnmatch</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.base.active_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActiveProjectCached</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmNet</span><span class="p">,</span> <span class="n">PFGeneral</span><span class="p">,</span> <span class="n">TypSym</span><span class="p">,</span> <span class="n">ElmTerm</span><span class="p">,</span> <span class="n">ElmDsl</span>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>    <span class="n">SinglePortBase</span><span class="p">,</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="p">)</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmPlantControlledBase</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.term</span><span class="w"> </span><span class="kn">import</span> <span class="n">Terminal</span>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.result_variables</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResVar</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.engineering_helpers</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_weighted_average</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">PFInterfaceError</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmNet</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="p">)</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.result_variables</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResVar</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="n">LDF</span> <span class="o">=</span> <span class="n">ResVar</span><span class="o">.</span><span class="n">LF_Bal</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">):</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 </span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="n">LDF</span> <span class="o">=</span> <span class="n">ResVar</span><span class="o">.</span><span class="n">LF_Bal</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>
-</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">):</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmNet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmNet</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
 </span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>
-</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmNet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmNet</span>
-</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>
-</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
-</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
-</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>
-</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="sd">        Returns:</span>
-</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a><span class="sd">            ElmNet | Network: New instance</span>
-</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a>        <span class="k">return</span> <span class="n">instance</span>
-</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>    
-</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a><span class="sd">        Returns:</span>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a><span class="sd">            ElmNet | Network: New instance</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>    
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Show the grid&#39;s single-line diagram.&quot;&quot;&quot;</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>
+</span><span id="L-37"><a href="#L-37"><span class="linenos">37</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">delete_diagram</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-38"><a href="#L-38"><span class="linenos">38</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the grid with everything in it.</span>
+</span><span id="L-39"><a href="#L-39"><span class="linenos">39</span></a>
+</span><span id="L-40"><a href="#L-40"><span class="linenos">40</span></a><span class="sd">        The grid is deactivated first (PowerFactory does not delete an active</span>
+</span><span id="L-41"><a href="#L-41"><span class="linenos">41</span></a><span class="sd">        grid). The cubicles its elements occupy at terminals of other grids -</span>
+</span><span id="L-42"><a href="#L-42"><span class="linenos">42</span></a><span class="sd">        e.g. where a device was connected to a test bench - would stay behind</span>
+</span><span id="L-43"><a href="#L-43"><span class="linenos">43</span></a><span class="sd">        empty; they are deleted too, so the terminals are as before the</span>
+</span><span id="L-44"><a href="#L-44"><span class="linenos">44</span></a><span class="sd">        device was connected.</span>
+</span><span id="L-45"><a href="#L-45"><span class="linenos">45</span></a>
+</span><span id="L-46"><a href="#L-46"><span class="linenos">46</span></a><span class="sd">        Args:</span>
+</span><span id="L-47"><a href="#L-47"><span class="linenos">47</span></a><span class="sd">            delete_diagram: also delete the grid&#39;s single-line diagram (`pDiagram`).</span>
+</span><span id="L-48"><a href="#L-48"><span class="linenos">48</span></a>
+</span><span id="L-49"><a href="#L-49"><span class="linenos">49</span></a><span class="sd">        Raises:</span>
+</span><span id="L-50"><a href="#L-50"><span class="linenos">50</span></a><span class="sd">            PFInterfaceError: if PowerFactory does not delete the grid.</span>
+</span><span id="L-51"><a href="#L-51"><span class="linenos">51</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="L-52"><a href="#L-52"><span class="linenos">52</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.applications.networks</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos">53</span></a>
+</span><span id="L-54"><a href="#L-54"><span class="linenos">54</span></a>        <span class="n">grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span>
+</span><span id="L-55"><a href="#L-55"><span class="linenos">55</span></a>        <span class="n">inside</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span>
+</span><span id="L-56"><a href="#L-56"><span class="linenos">56</span></a>        <span class="n">outside_cubicles</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="L-57"><a href="#L-57"><span class="linenos">57</span></a>        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetContents</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="L-58"><a href="#L-58"><span class="linenos">58</span></a>            <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span><span class="p">:</span>
+</span><span id="L-59"><a href="#L-59"><span class="linenos">59</span></a>                <span class="n">cubicle</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">HasAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="L-60"><a href="#L-60"><span class="linenos">60</span></a>                <span class="k">if</span> <span class="n">cubicle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">inside</span><span class="p">):</span>
+</span><span id="L-61"><a href="#L-61"><span class="linenos">61</span></a>                    <span class="n">outside_cubicles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cubicle</span><span class="p">)</span>
+</span><span id="L-62"><a href="#L-62"><span class="linenos">62</span></a>        <span class="n">diagram</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="s2">&quot;pDiagram&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">delete_diagram</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="L-63"><a href="#L-63"><span class="linenos">63</span></a>        <span class="n">grid</span><span class="o">.</span><span class="n">Deactivate</span><span class="p">()</span>
+</span><span id="L-64"><a href="#L-64"><span class="linenos">64</span></a>        <span class="k">if</span> <span class="n">grid</span><span class="o">.</span><span class="n">Delete</span><span class="p">():</span>
+</span><span id="L-65"><a href="#L-65"><span class="linenos">65</span></a>            <span class="k">raise</span> <span class="n">PFInterfaceError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not delete the grid &#39;</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+</span><span id="L-66"><a href="#L-66"><span class="linenos">66</span></a>        <span class="k">if</span> <span class="n">diagram</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-67"><a href="#L-67"><span class="linenos">67</span></a>            <span class="n">diagram</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
+</span><span id="L-68"><a href="#L-68"><span class="linenos">68</span></a>        <span class="k">for</span> <span class="n">cubicle</span> <span class="ow">in</span> <span class="n">outside_cubicles</span><span class="p">:</span>
+</span><span id="L-69"><a href="#L-69"><span class="linenos">69</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">IsDeleted</span><span class="p">():</span>
+</span><span id="L-70"><a href="#L-70"><span class="linenos">70</span></a>                <span class="n">cubicle</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
 </span></pre></div>
 
 
@@ -134,33 +166,65 @@
 
     </div>
     <a class="headerlink" href="#Network"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Network-24"><a href="#Network-24"><span class="linenos">24</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">):</span>
-</span><span id="Network-25"><a href="#Network-25"><span class="linenos">25</span></a>
-</span><span id="Network-26"><a href="#Network-26"><span class="linenos">26</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Network-17"><a href="#Network-17"><span class="linenos">17</span></a><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">):</span>
+</span><span id="Network-18"><a href="#Network-18"><span class="linenos">18</span></a>
+</span><span id="Network-19"><a href="#Network-19"><span class="linenos">19</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
+</span><span id="Network-20"><a href="#Network-20"><span class="linenos">20</span></a>
+</span><span id="Network-21"><a href="#Network-21"><span class="linenos">21</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmNet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Network-22"><a href="#Network-22"><span class="linenos">22</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="Network-23"><a href="#Network-23"><span class="linenos">23</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmNet</span>
+</span><span id="Network-24"><a href="#Network-24"><span class="linenos">24</span></a>
+</span><span id="Network-25"><a href="#Network-25"><span class="linenos">25</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
+</span><span id="Network-26"><a href="#Network-26"><span class="linenos">26</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
 </span><span id="Network-27"><a href="#Network-27"><span class="linenos">27</span></a>
-</span><span id="Network-28"><a href="#Network-28"><span class="linenos">28</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmNet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="Network-29"><a href="#Network-29"><span class="linenos">29</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="Network-30"><a href="#Network-30"><span class="linenos">30</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmNet</span>
-</span><span id="Network-31"><a href="#Network-31"><span class="linenos">31</span></a>
-</span><span id="Network-32"><a href="#Network-32"><span class="linenos">32</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
-</span><span id="Network-33"><a href="#Network-33"><span class="linenos">33</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
-</span><span id="Network-34"><a href="#Network-34"><span class="linenos">34</span></a>
-</span><span id="Network-35"><a href="#Network-35"><span class="linenos">35</span></a><span class="sd">        Returns:</span>
-</span><span id="Network-36"><a href="#Network-36"><span class="linenos">36</span></a><span class="sd">            ElmNet | Network: New instance</span>
-</span><span id="Network-37"><a href="#Network-37"><span class="linenos">37</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="Network-38"><a href="#Network-38"><span class="linenos">38</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="Network-39"><a href="#Network-39"><span class="linenos">39</span></a>        <span class="k">return</span> <span class="n">instance</span>
-</span><span id="Network-40"><a href="#Network-40"><span class="linenos">40</span></a>    
-</span><span id="Network-41"><a href="#Network-41"><span class="linenos">41</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="Network-42"><a href="#Network-42"><span class="linenos">42</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
+</span><span id="Network-28"><a href="#Network-28"><span class="linenos">28</span></a><span class="sd">        Returns:</span>
+</span><span id="Network-29"><a href="#Network-29"><span class="linenos">29</span></a><span class="sd">            ElmNet | Network: New instance</span>
+</span><span id="Network-30"><a href="#Network-30"><span class="linenos">30</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="Network-31"><a href="#Network-31"><span class="linenos">31</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="Network-32"><a href="#Network-32"><span class="linenos">32</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="Network-33"><a href="#Network-33"><span class="linenos">33</span></a>    
+</span><span id="Network-34"><a href="#Network-34"><span class="linenos">34</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="Network-35"><a href="#Network-35"><span class="linenos">35</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Show the grid&#39;s single-line diagram.&quot;&quot;&quot;</span>
+</span><span id="Network-36"><a href="#Network-36"><span class="linenos">36</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
+</span><span id="Network-37"><a href="#Network-37"><span class="linenos">37</span></a>
+</span><span id="Network-38"><a href="#Network-38"><span class="linenos">38</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">delete_diagram</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Network-39"><a href="#Network-39"><span class="linenos">39</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the grid with everything in it.</span>
+</span><span id="Network-40"><a href="#Network-40"><span class="linenos">40</span></a>
+</span><span id="Network-41"><a href="#Network-41"><span class="linenos">41</span></a><span class="sd">        The grid is deactivated first (PowerFactory does not delete an active</span>
+</span><span id="Network-42"><a href="#Network-42"><span class="linenos">42</span></a><span class="sd">        grid). The cubicles its elements occupy at terminals of other grids -</span>
+</span><span id="Network-43"><a href="#Network-43"><span class="linenos">43</span></a><span class="sd">        e.g. where a device was connected to a test bench - would stay behind</span>
+</span><span id="Network-44"><a href="#Network-44"><span class="linenos">44</span></a><span class="sd">        empty; they are deleted too, so the terminals are as before the</span>
+</span><span id="Network-45"><a href="#Network-45"><span class="linenos">45</span></a><span class="sd">        device was connected.</span>
+</span><span id="Network-46"><a href="#Network-46"><span class="linenos">46</span></a>
+</span><span id="Network-47"><a href="#Network-47"><span class="linenos">47</span></a><span class="sd">        Args:</span>
+</span><span id="Network-48"><a href="#Network-48"><span class="linenos">48</span></a><span class="sd">            delete_diagram: also delete the grid&#39;s single-line diagram (`pDiagram`).</span>
+</span><span id="Network-49"><a href="#Network-49"><span class="linenos">49</span></a>
+</span><span id="Network-50"><a href="#Network-50"><span class="linenos">50</span></a><span class="sd">        Raises:</span>
+</span><span id="Network-51"><a href="#Network-51"><span class="linenos">51</span></a><span class="sd">            PFInterfaceError: if PowerFactory does not delete the grid.</span>
+</span><span id="Network-52"><a href="#Network-52"><span class="linenos">52</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="Network-53"><a href="#Network-53"><span class="linenos">53</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.applications.networks</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span>
+</span><span id="Network-54"><a href="#Network-54"><span class="linenos">54</span></a>
+</span><span id="Network-55"><a href="#Network-55"><span class="linenos">55</span></a>        <span class="n">grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span>
+</span><span id="Network-56"><a href="#Network-56"><span class="linenos">56</span></a>        <span class="n">inside</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span>
+</span><span id="Network-57"><a href="#Network-57"><span class="linenos">57</span></a>        <span class="n">outside_cubicles</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="Network-58"><a href="#Network-58"><span class="linenos">58</span></a>        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetContents</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="Network-59"><a href="#Network-59"><span class="linenos">59</span></a>            <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span><span class="p">:</span>
+</span><span id="Network-60"><a href="#Network-60"><span class="linenos">60</span></a>                <span class="n">cubicle</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">HasAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="Network-61"><a href="#Network-61"><span class="linenos">61</span></a>                <span class="k">if</span> <span class="n">cubicle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">inside</span><span class="p">):</span>
+</span><span id="Network-62"><a href="#Network-62"><span class="linenos">62</span></a>                    <span class="n">outside_cubicles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cubicle</span><span class="p">)</span>
+</span><span id="Network-63"><a href="#Network-63"><span class="linenos">63</span></a>        <span class="n">diagram</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="s2">&quot;pDiagram&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">delete_diagram</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="Network-64"><a href="#Network-64"><span class="linenos">64</span></a>        <span class="n">grid</span><span class="o">.</span><span class="n">Deactivate</span><span class="p">()</span>
+</span><span id="Network-65"><a href="#Network-65"><span class="linenos">65</span></a>        <span class="k">if</span> <span class="n">grid</span><span class="o">.</span><span class="n">Delete</span><span class="p">():</span>
+</span><span id="Network-66"><a href="#Network-66"><span class="linenos">66</span></a>            <span class="k">raise</span> <span class="n">PFInterfaceError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not delete the grid &#39;</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+</span><span id="Network-67"><a href="#Network-67"><span class="linenos">67</span></a>        <span class="k">if</span> <span class="n">diagram</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Network-68"><a href="#Network-68"><span class="linenos">68</span></a>            <span class="n">diagram</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
+</span><span id="Network-69"><a href="#Network-69"><span class="linenos">69</span></a>        <span class="k">for</span> <span class="n">cubicle</span> <span class="ow">in</span> <span class="n">outside_cubicles</span><span class="p">:</span>
+</span><span id="Network-70"><a href="#Network-70"><span class="linenos">70</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">IsDeleted</span><span class="p">():</span>
+</span><span id="Network-71"><a href="#Network-71"><span class="linenos">71</span></a>                <span class="n">cubicle</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Base child class (in object oriented sense - not like in GetParent()) to be used in combination with instances of PF objects (stored in '_obj'). The '__getattribute__' and '__setattr__' methods are overloaded to resemble the behavior of inheriting from the PF object. That means that all methods/data attributes of '_obj' are available and further attributes/methods can be added by any class that inherits from 'BaseChildStatic'.</p>
-
-<p>In addition, functionality is added to cache attributes and methods (the data is stored in '_obj' because 'BaseChildStatic' is static, i.e. it has no '__dict__' attribute because of the static slots).</p>
-
-<p>'__slots__' is required to inherit the slots from 'BaseObjectStatic' (i.e. '__slots__ = "_obj"').</p>
+            <div class="docstring"><p>Base class of the wrappers of PowerFactory elements (<code>Elm*</code>): all attributes and methods of the wrapped object are available on the wrapper (see <code>BaseChildStatic</code>).</p>
 </div>
 
 
@@ -174,14 +238,14 @@
 
     </div>
     <a class="headerlink" href="#Network.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Network.__init__-32"><a href="#Network.__init__-32"><span class="linenos">32</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
-</span><span id="Network.__init__-33"><a href="#Network.__init__-33"><span class="linenos">33</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
-</span><span id="Network.__init__-34"><a href="#Network.__init__-34"><span class="linenos">34</span></a>
-</span><span id="Network.__init__-35"><a href="#Network.__init__-35"><span class="linenos">35</span></a><span class="sd">        Returns:</span>
-</span><span id="Network.__init__-36"><a href="#Network.__init__-36"><span class="linenos">36</span></a><span class="sd">            ElmNet | Network: New instance</span>
-</span><span id="Network.__init__-37"><a href="#Network.__init__-37"><span class="linenos">37</span></a><span class="sd">        &quot;&quot;&quot;</span>
-</span><span id="Network.__init__-38"><a href="#Network.__init__-38"><span class="linenos">38</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="Network.__init__-39"><a href="#Network.__init__-39"><span class="linenos">39</span></a>        <span class="k">return</span> <span class="n">instance</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Network.__init__-25"><a href="#Network.__init__-25"><span class="linenos">25</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmNet</span> <span class="o">|</span> <span class="n">Network</span><span class="p">:</span>
+</span><span id="Network.__init__-26"><a href="#Network.__init__-26"><span class="linenos">26</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.</span>
+</span><span id="Network.__init__-27"><a href="#Network.__init__-27"><span class="linenos">27</span></a>
+</span><span id="Network.__init__-28"><a href="#Network.__init__-28"><span class="linenos">28</span></a><span class="sd">        Returns:</span>
+</span><span id="Network.__init__-29"><a href="#Network.__init__-29"><span class="linenos">29</span></a><span class="sd">            ElmNet | Network: New instance</span>
+</span><span id="Network.__init__-30"><a href="#Network.__init__-30"><span class="linenos">30</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="Network.__init__-31"><a href="#Network.__init__-31"><span class="linenos">31</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="Network.__init__-32"><a href="#Network.__init__-32"><span class="linenos">32</span></a>        <span class="k">return</span> <span class="n">instance</span>
 </span></pre></div>
 
 
@@ -204,12 +268,80 @@
 
     </div>
     <a class="headerlink" href="#Network.show_grafic"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="Network.show_grafic-41"><a href="#Network.show_grafic-41"><span class="linenos">41</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span id="Network.show_grafic-42"><a href="#Network.show_grafic-42"><span class="linenos">42</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Network.show_grafic-34"><a href="#Network.show_grafic-34"><span class="linenos">34</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">show_grafic</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span id="Network.show_grafic-35"><a href="#Network.show_grafic-35"><span class="linenos">35</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Show the grid&#39;s single-line diagram.&quot;&quot;&quot;</span>
+</span><span id="Network.show_grafic-36"><a href="#Network.show_grafic-36"><span class="linenos">36</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">pDiagram</span><span class="o">.</span><span class="n">Show</span><span class="p">()</span>
 </span></pre></div>
 
 
-    
+            <div class="docstring"><p>Show the grid's single-line diagram.</p>
+</div>
+
+
+                            </div>
+                            <div id="Network.delete" class="classattr">
+                                        <input id="Network.delete-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">delete</span><span class="signature pdoc-code condensed">(<span class="param"><span class="bp">self</span>, </span><span class="param"><span class="n">delete_diagram</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="Network.delete-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#Network.delete"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="Network.delete-38"><a href="#Network.delete-38"><span class="linenos">38</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">delete_diagram</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Network.delete-39"><a href="#Network.delete-39"><span class="linenos">39</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Delete the grid with everything in it.</span>
+</span><span id="Network.delete-40"><a href="#Network.delete-40"><span class="linenos">40</span></a>
+</span><span id="Network.delete-41"><a href="#Network.delete-41"><span class="linenos">41</span></a><span class="sd">        The grid is deactivated first (PowerFactory does not delete an active</span>
+</span><span id="Network.delete-42"><a href="#Network.delete-42"><span class="linenos">42</span></a><span class="sd">        grid). The cubicles its elements occupy at terminals of other grids -</span>
+</span><span id="Network.delete-43"><a href="#Network.delete-43"><span class="linenos">43</span></a><span class="sd">        e.g. where a device was connected to a test bench - would stay behind</span>
+</span><span id="Network.delete-44"><a href="#Network.delete-44"><span class="linenos">44</span></a><span class="sd">        empty; they are deleted too, so the terminals are as before the</span>
+</span><span id="Network.delete-45"><a href="#Network.delete-45"><span class="linenos">45</span></a><span class="sd">        device was connected.</span>
+</span><span id="Network.delete-46"><a href="#Network.delete-46"><span class="linenos">46</span></a>
+</span><span id="Network.delete-47"><a href="#Network.delete-47"><span class="linenos">47</span></a><span class="sd">        Args:</span>
+</span><span id="Network.delete-48"><a href="#Network.delete-48"><span class="linenos">48</span></a><span class="sd">            delete_diagram: also delete the grid&#39;s single-line diagram (`pDiagram`).</span>
+</span><span id="Network.delete-49"><a href="#Network.delete-49"><span class="linenos">49</span></a>
+</span><span id="Network.delete-50"><a href="#Network.delete-50"><span class="linenos">50</span></a><span class="sd">        Raises:</span>
+</span><span id="Network.delete-51"><a href="#Network.delete-51"><span class="linenos">51</span></a><span class="sd">            PFInterfaceError: if PowerFactory does not delete the grid.</span>
+</span><span id="Network.delete-52"><a href="#Network.delete-52"><span class="linenos">52</span></a><span class="sd">        &quot;&quot;&quot;</span>
+</span><span id="Network.delete-53"><a href="#Network.delete-53"><span class="linenos">53</span></a>        <span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.applications.networks</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span>
+</span><span id="Network.delete-54"><a href="#Network.delete-54"><span class="linenos">54</span></a>
+</span><span id="Network.delete-55"><a href="#Network.delete-55"><span class="linenos">55</span></a>        <span class="n">grid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span>
+</span><span id="Network.delete-56"><a href="#Network.delete-56"><span class="linenos">56</span></a>        <span class="n">inside</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\\</span><span class="s2">&quot;</span>
+</span><span id="Network.delete-57"><a href="#Network.delete-57"><span class="linenos">57</span></a>        <span class="n">outside_cubicles</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="Network.delete-58"><a href="#Network.delete-58"><span class="linenos">58</span></a>        <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetContents</span><span class="p">(</span><span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="Network.delete-59"><a href="#Network.delete-59"><span class="linenos">59</span></a>            <span class="k">for</span> <span class="n">attribute</span> <span class="ow">in</span> <span class="n">BRANCH_BUS_ATTRIBUTES</span><span class="p">:</span>
+</span><span id="Network.delete-60"><a href="#Network.delete-60"><span class="linenos">60</span></a>                <span class="n">cubicle</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">HasAttribute</span><span class="p">(</span><span class="n">attribute</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="Network.delete-61"><a href="#Network.delete-61"><span class="linenos">61</span></a>                <span class="k">if</span> <span class="n">cubicle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">inside</span><span class="p">):</span>
+</span><span id="Network.delete-62"><a href="#Network.delete-62"><span class="linenos">62</span></a>                    <span class="n">outside_cubicles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cubicle</span><span class="p">)</span>
+</span><span id="Network.delete-63"><a href="#Network.delete-63"><span class="linenos">63</span></a>        <span class="n">diagram</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">GetAttribute</span><span class="p">(</span><span class="s2">&quot;pDiagram&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">delete_diagram</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="Network.delete-64"><a href="#Network.delete-64"><span class="linenos">64</span></a>        <span class="n">grid</span><span class="o">.</span><span class="n">Deactivate</span><span class="p">()</span>
+</span><span id="Network.delete-65"><a href="#Network.delete-65"><span class="linenos">65</span></a>        <span class="k">if</span> <span class="n">grid</span><span class="o">.</span><span class="n">Delete</span><span class="p">():</span>
+</span><span id="Network.delete-66"><a href="#Network.delete-66"><span class="linenos">66</span></a>            <span class="k">raise</span> <span class="n">PFInterfaceError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Could not delete the grid &#39;</span><span class="si">{</span><span class="n">grid</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39;.&quot;</span><span class="p">)</span>
+</span><span id="Network.delete-67"><a href="#Network.delete-67"><span class="linenos">67</span></a>        <span class="k">if</span> <span class="n">diagram</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="Network.delete-68"><a href="#Network.delete-68"><span class="linenos">68</span></a>            <span class="n">diagram</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
+</span><span id="Network.delete-69"><a href="#Network.delete-69"><span class="linenos">69</span></a>        <span class="k">for</span> <span class="n">cubicle</span> <span class="ow">in</span> <span class="n">outside_cubicles</span><span class="p">:</span>
+</span><span id="Network.delete-70"><a href="#Network.delete-70"><span class="linenos">70</span></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">cubicle</span><span class="o">.</span><span class="n">IsDeleted</span><span class="p">():</span>
+</span><span id="Network.delete-71"><a href="#Network.delete-71"><span class="linenos">71</span></a>                <span class="n">cubicle</span><span class="o">.</span><span class="n">Delete</span><span class="p">()</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Delete the grid with everything in it.</p>
+
+<p>The grid is deactivated first (PowerFactory does not delete an active
+grid). The cubicles its elements occupy at terminals of other grids -
+e.g. where a device was connected to a test bench - would stay behind
+empty; they are deleted too, so the terminals are as before the
+device was connected.</p>
+
+<p>Args:
+    delete_diagram: also delete the grid's single-line diagram (<code>pDiagram</code>).</p>
+
+<p>Raises:
+    PFInterfaceError: if PowerFactory does not delete the grid.</p>
+</div>
+
 
                             </div>
                             <div class="inherited">

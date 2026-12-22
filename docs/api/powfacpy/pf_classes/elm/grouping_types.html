@@ -74,21 +74,23 @@ import (and one that breaks when <code>area</code> / <code>zone</code> is the fi
 </span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
 </span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmArea</span><span class="p">,</span> <span class="n">ElmZone</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.area</span><span class="w"> </span><span class="kn">import</span> <span class="n">Area</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.zone</span><span class="w"> </span><span class="kn">import</span> <span class="n">Zone</span>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="c1">#: an `ElmArea` or `ElmZone` (raw PowerFactory object)</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="nb">type</span> <span class="n">ElmAreaOrZone</span> <span class="o">=</span> <span class="n">ElmArea</span> <span class="o">|</span> <span class="n">ElmZone</span>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="c1">#: an `Area` or `Zone` (powfacpy wrapper object)</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="nb">type</span> <span class="n">AreaOrZone</span> <span class="o">=</span> <span class="n">Area</span> <span class="o">|</span> <span class="n">Zone</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypeAlias</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmArea</span><span class="p">,</span> <span class="n">ElmZone</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.area</span><span class="w"> </span><span class="kn">import</span> <span class="n">Area</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.zone</span><span class="w"> </span><span class="kn">import</span> <span class="n">Zone</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a><span class="c1">#: an `ElmArea` or `ElmZone` (raw PowerFactory object)</span>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="n">ElmAreaOrZone</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">ElmArea</span> <span class="o">|</span> <span class="n">ElmZone</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="c1">#: an `Area` or `Zone` (powfacpy wrapper object)</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a><span class="n">AreaOrZone</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Area</span> <span class="o">|</span> <span class="n">Zone</span>
 </span></pre></div>
 
 
             </section>
                 <section id="ElmAreaOrZone">
                     <div class="attr variable">
-            <span class="def">type</span> <span class="name">ElmAreaOrZone</span>        =
+            <span class="name">ElmAreaOrZone</span><span class="annotation">: TypeAlias</span>        =
 <span class="default_value">powfacpy.pf_classes.protocols.ElmArea | powfacpy.pf_classes.protocols.ElmZone</span>
 
         
@@ -100,7 +102,7 @@ import (and one that breaks when <code>area</code> / <code>zone</code> is the fi
                 </section>
                 <section id="AreaOrZone">
                     <div class="attr variable">
-            <span class="def">type</span> <span class="name">AreaOrZone</span>        =
+            <span class="name">AreaOrZone</span><span class="annotation">: TypeAlias</span>        =
 <span class="default_value"><a href="area.html#Area">powfacpy.pf_classes.elm.area.Area</a> | <a href="zone.html#Zone">powfacpy.pf_classes.elm.zone.Zone</a></span>
 
         

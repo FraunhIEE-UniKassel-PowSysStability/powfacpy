@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.11">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -33,17 +36,18 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../docs/docs/how_to_contribute.html" rel="prev">
+<link href="../../docs/docs/powerfactory_known_issues.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5947b73a06bce04bf1d622ae23e1ec5b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-f670ab49fb9634e9dab58972b11477cb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-039da9c96901740e614e1b943a8fff71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -76,19 +80,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">powfacpy</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -114,15 +117,16 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
     <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/docs/release_notes.html">Release Notes</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/docs/release_notes.html">Release Notes</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -130,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -153,6 +157,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/docs/powerfactory_known_issues.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PowerFactory Known Issues and Pitfalls</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/docs/release_notes.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Release Notes</span></a>
   </div>
@@ -163,11 +173,16 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#v0.5.1" id="toc-v0.5.1" class="nav-link active" data-scroll-target="#v0.5.1">v0.5.1</a></li>
+  <li><a href="#v0.7.1" id="toc-v0.7.1" class="nav-link active" data-scroll-target="#v0.7.1">v0.7.1</a></li>
+  <li><a href="#v0.7.0" id="toc-v0.7.0" class="nav-link" data-scroll-target="#v0.7.0">v0.7.0</a></li>
+  <li><a href="#v0.6.1" id="toc-v0.6.1" class="nav-link" data-scroll-target="#v0.6.1">v0.6.1</a></li>
+  <li><a href="#v0.6.0" id="toc-v0.6.0" class="nav-link" data-scroll-target="#v0.6.0">v0.6.0</a></li>
+  <li><a href="#v0.5.2" id="toc-v0.5.2" class="nav-link" data-scroll-target="#v0.5.2">v0.5.2</a></li>
+  <li><a href="#v0.5.1" id="toc-v0.5.1" class="nav-link" data-scroll-target="#v0.5.1">v0.5.1</a></li>
   <li><a href="#v0.5.0" id="toc-v0.5.0" class="nav-link" data-scroll-target="#v0.5.0">v0.5.0</a></li>
   <li><a href="#v0.4.3" id="toc-v0.4.3" class="nav-link" data-scroll-target="#v0.4.3">v0.4.3</a></li>
   <li><a href="#v0.4.1" id="toc-v0.4.1" class="nav-link" data-scroll-target="#v0.4.1">v0.4.1</a></li>
@@ -178,7 +193,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/docs/release_notes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/docs/release_notes.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -199,6 +214,71 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="v0.7.1" class="level2">
+<h2 class="anchored" data-anchor-id="v0.7.1">v0.7.1</h2>
+<p>Bug fix, no breaking changes.</p>
+<ul>
+<li>Fixed: with Python 3.11, every CIM attribute (<code>CimAttribute</code>, e.g.&nbsp;<code>SynchronousMachine.ratedS</code> of <code>machine.cim</code>) gave the docstring of the <code>CimAttribute</code> class as its description instead of its own, because <code>property</code> subclasses take the class docstring before Python 3.12</li>
+</ul>
+</section>
+<section id="v0.7.0" class="level2">
+<h2 class="anchored" data-anchor-id="v0.7.0">v0.7.0</h2>
+<p>New functions and bug fixes, no breaking changes.</p>
+<ul>
+<li>New CIM / CGMES 3.0 views (<code>powfacpy.cim</code>): a wrapper’s <code>cim</code> property presents the element as an object of a CIM class, with CIM attribute names, CGMES units and the CGMES load sign convention, readable and writable. First for <code>SynchronousMachine</code> (<code>ElmSym</code>): <code>machine.cim</code> (<code>SynchronousMachine</code>: <code>ratedS</code>, <code>ratedU</code>, <code>p</code>, <code>q</code>, <code>maxQ</code>, <code>type</code>, …) with <code>GeneratingUnit</code> (operating limits, CIM class by plant category), <code>RegulatingControl</code> (mode and target value) and <code>SynchronousMachineDynamics</code> (inertia, reactances, time constants). The mapping follows <em>PowerFactory</em>’s own CGMES export, which the tests compare it with. Each attribute carries its profile, unit and <em>PowerFactory</em> source (<code>cim_attributes()</code>), and <code>to_dict(profile=...)</code> collects the values of a profile</li>
+<li>CIM views for static generators and PV systems: <code>StaticGenerator.cim</code> and <code>PVSystem.cim</code> (<code>PowerElectronicsConnection</code>: <code>ratedS</code>, <code>ratedU</code>, <code>p</code>, <code>q</code>, <code>maxQ</code>, <code>minQ</code>, <code>RegulatingControl</code>) with <code>PowerElectronicsUnit</code> by plant category (<code>PhotoVoltaicUnit</code>, <code>PowerElectronicsWindUnit</code>, <code>BatteryUnit</code> with <code>batteryState</code>; <code>maxP</code>, <code>minP</code>). For <code>ElmPvsys</code> the views convert from kW/kvar/kVA to MW/Mvar/MVA</li>
+<li>CIM views for terminals and two-winding transformers: <code>Terminal.cim</code> (<code>ConnectivityNode</code>, with <code>BaseVoltage.nominalVoltage</code>, <code>Connector</code> as <code>BusbarSection</code> or <code>Junction</code>, and <code>VoltageLimits</code>) and <code>TransformerTwoWinding.cim</code> (<code>PowerTransformer</code> with its two <code>PowerTransformerEnd</code>: <code>ratedS</code>, <code>ratedU</code>, <code>connectionKind</code>, <code>r</code>, <code>x</code>, <code>g</code>, <code>b</code> in ohm/siemens; <code>RatioTapChanger</code> with <code>step</code>, tap range and voltage step; <code>TapChangerControl</code> with voltage target and deadband)</li>
+<li>New tutorial <a href="../../docs/tutorials/cim_views.html">CIM views of network elements</a>: reading, tabulating and writing elements through the views, attribute metadata, shared types, and a comparison with <em>PowerFactory</em>’s CGMES export</li>
+<li>New short-circuit event wrapper <code>ShortCircuitEvent</code> (<code>powfacpy.pf_classes.evt.shc</code>, for <code>EvtShc</code>): faults are given with the CIM fault vocabulary (<code>kind</code> “lineToGround”, “lineToLine”, “lineToLineToGround”; <code>phases</code> “ABC”, “BC”, “A”, …; ground and line-to-line impedance in ohm) and mapped to <em>PowerFactory</em>’s fault type, phase selection and fault impedance. Where the event’s single fault impedance <code>R_f</code>, <code>X_f</code> sits for each fault type was determined by RMS and EMT simulation; a two-phase-to-ground fault with a ground impedance cannot be mapped and raises. <code>fault_attributes</code> gives this mapping without <em>PowerFactory</em>. New <code>DynamicSimulation.create_short_circuit_event</code> creates a fault event and optionally its clearing event</li>
+<li><code>AttributeMetadata</code> (<code>enum_options</code>, <code>label</code>): a label that the live API prefixes with its dialog group (<code>EvtShc.ZfaultInp</code> -&gt; “Fault Impedance: Input:Resistance, Reactance:…”) is no longer read as the first option, so the codes are right and attributes of one group (<code>R_f</code>, <code>X_f</code>) have distinct labels. A blank option (“Quantity: :Single Point:…”) keeps its code instead of shifting the later ones</li>
+<li>New documentation page <a href="../../docs/docs/powerfactory_known_issues.html">PowerFactory known issues and pitfalls</a>, with tests (<code>tests/test_powerfactory_known_issues.py</code>) that fail when a <em>PowerFactory</em> update changes a documented behaviour</li>
+<li>The CIM views read the actual dispatch (<code>pgini_a</code>, <code>qgini_a</code>, <code>cosgini_a</code>, i.e.&nbsp;with characteristics applied), as <em>PowerFactory</em> exports it. A capacitive power factor (<code>pf_recap</code> 1) is a negative <code>RegulatingControl.targetValue</code>. <code>SynchronousMachine.type</code> is “generatorOrCondenser” only if the machine is not switched off at zero active power (<code>outServPzero</code>), and an idle such machine is in “condenser” <code>operatingMode</code>, as in the export</li>
+<li>New mixin <code>TypedElementBase</code> (<code>powfacpy.pf_classes.elm.elm_base</code>) for elements whose data lives on a shared type: <code>get_elements_sharing_type</code>, <code>make_type_private</code> and the shared-type guard of type-changing setters, now used by <code>SynchronousMachine</code> and <code>TransformerTwoWinding</code> (before: a copy in each). <code>get_machines_sharing_type</code> and <code>get_transformers_sharing_type</code> remain. The error message for a shared type now says “element(s)” instead of “machine(s)” / “transformer(s)”</li>
+<li>Fixed: <code>TransformerTwoWinding.set_rated_apparent_power</code> (also used when rescaling step-up transformers) wiped the impedance of the transformer type with <em>PowerFactory</em> 2026: it wrote the copper losses <code>pcutr</code>, which <em>PowerFactory</em> derives from the per-unit impedance (<code>r1pu</code>, <code>x1pu</code>) and corrupts when written. The copper losses now follow the rating by themselves; the no-load losses <code>pfe</code> are still scaled</li>
+<li>Fixed: <code>FrameTest.set_input_signals</code> failed with <em>PowerFactory</em> 2026 for profiles longer than the input DSL’s lookup array, which <em>PowerFactory</em> 2026 no longer grows when a row beyond its end is written. The size row is now written first</li>
+<li><code>copy_project</code> also deactivates the active project when it is the one the copy overwrites (e.g.&nbsp;the copy of a previous run), so a fresh working copy can always be made</li>
+<li>The tutorials work on fresh copies of their example projects (<code>tutorial_&lt;tutorial&gt;</code>, overwritten at each run) instead of the projects the tests use, so test runs no longer change what the tutorials show, and the tutorials no longer change the example projects</li>
+<li><code>copy_project</code> raises a <code>ValueError</code> for a name longer than 40 characters, which <em>PowerFactory</em> would cut silently (a later copy with the same name then becomes “…(1)” instead of overwriting it)</li>
+<li>Fixed: <code>AreaZoneBase.get_neighbors</code> (zones, areas) raised <code>PFInvalidLoadFlow</code> with valid load flow results: it compared handles with <code>==</code>, which is unreliable, so it checked the grouping against itself; and an empty grouping, for which <em>PowerFactory</em> gives the same error code as for missing results, now counts as no neighbor</li>
+<li>Fixed: <code>PandapowerInterface.pf_project_to_pandapower</code> with pandapower 3, which no longer imports its <em>PowerFactory</em> converter by itself</li>
+<li>Fixed: <code>weight_by_apparent_power_of_synchronous_machines</code> raised a <code>TypeError</code> when given <code>ElmSym</code> objects instead of wrappers</li>
+<li>Fixed: <code>CGMES.cgmes_export</code> wrote the files into the parent folder of <code>output_path</code> with <em>PowerFactory</em> 2026, which takes the last component of the target folder as the archive name when that is not set yet</li>
+</ul>
+</section>
+<section id="v0.6.1" class="level2">
+<h2 class="anchored" data-anchor-id="v0.6.1">v0.6.1</h2>
+<p>Bug fix, no breaking changes.</p>
+<ul>
+<li>Fixed: <code>Database.get_result_variables</code> returned <code>None</code> for result variables and parameters whose value is zero (e.g.&nbsp;<code>"t:*"</code> type parameters of <code>ElmSym</code>). Zeros are kept now; only empty values (empty strings, lists, missing objects) become <code>None</code></li>
+</ul>
+</section>
+<section id="v0.6.0" class="level2">
+<h2 class="anchored" data-anchor-id="v0.6.0">v0.6.0</h2>
+<p>New functions, no breaking changes.</p>
+<ul>
+<li>New class <code>Template</code> (<code>powfacpy.pf_classes.int.template</code>, for <code>IntTemplate</code>): <code>Template.insert</code> inserts a network template and connects it to a terminal. <code>Networks.insert_template</code> is now a thin wrapper of it</li>
+<li>New <code>Networks.adapt_to_terminal_voltage</code>: rates the side of given elements connected to a terminal (terminals up to the first transformers, those transformers’ winding) for the terminal’s voltage; used by <code>Template.insert</code></li>
+<li>New <code>Network.delete</code> (<code>powfacpy.pf_classes.elm.net</code>) and its wrapper <code>Networks.delete_grid</code>: delete a grid with its diagram and the cubicles its elements leave behind at terminals of other grids</li>
+<li>New <code>CompositeModel.get_free_slots_accepting</code> and <code>CompositeModel.fill_free_slot</code>: the free slots whose filter accepts an element, and assigning the element to the one that does (an error if several do)</li>
+<li><code>insert_template</code> wires the one inserted branch with a free side when <code>InsertTemplate</code> leaves the cubicle open, and leaves transformers without a type alone</li>
+<li>New <code>set_qv_characteristic</code> on <code>StaticGenerator</code> and <code>PVSystem</code> (mixin <code>QVCharacteristicBase</code>): switches the local controller to the Q(V)-characteristic and sets droop (or gain), reference voltage / deadband and reactive power limits</li>
+<li><code>BRANCH_BUS_ATTRIBUTES</code> (<code>powfacpy.applications.networks</code>) is public</li>
+<li>Fix: <code>import_project</code> / <code>Projects.import_pfd</code> with <code>keep_current_project_activated=True</code> no longer fail when no project is active</li>
+</ul>
+</section>
+<section id="v0.5.2" class="level2">
+<h2 class="anchored" data-anchor-id="v0.5.2">v0.5.2</h2>
+<p>Bug fixes and new functions, no breaking changes.</p>
+<ul>
+<li>Fixed: <code>clear_all_dyn_sim_events</code> emptied the whole project, and <code>create_dyn_sim_event</code> without a parent folder put the event into the project root, in a study case whose initial conditions were never calculated (no events folder yet). The study case’s events folder is now used (created if missing), and <code>clear_all_dyn_sim_events</code> clears only an events folder</li>
+<li>Fixed: <code>Projects.import_pfd</code> failed without an active study case or project, e.g.&nbsp;right after <code>GetApplication</code></li>
+<li><code>modelica</code>: inputs and outputs can be initialised externally or locally (<code>ModelicaVariable.initialisation</code>), and <code>ModelicaModelSpec.local_input_definition</code> sets the local definition of input start values; both are read from and written to the <code>__PowerFactory</code> annotations</li>
+<li>Type hints for <code>BlockDefinition</code>, <code>Slot</code>, <code>CompositeModel</code> and <code>DSLModel</code>, so editors offer the <em>PowerFactory</em> attributes on them</li>
+<li>Fixed: <code>DigsilentLibrary</code> could not resolve names that contain <code>"/"</code>, such as the folder <code>Templates\Steam/Gas/Diesel Power Plants</code> or templates like <code>WECC SVSMO1 100/-100/20/-140Mvar 50Hz</code>, because it split paths at every <code>"/"</code>. <code>"/"</code> still works as a separator</li>
+<li>New <code>Networks.get_template</code>: a network template of the active project (by name) or of the global library (by the path the GUI shows)</li>
+<li>New <code>Networks.insert_template</code> (<em>PowerFactory</em> 2026 and later, <code>IntTemplate.InsertTemplate</code>): inserts a template and connects it to a terminal - also a template without an open connection, through a coupler from its highest-voltage terminal - and optionally rates the template’s side of the connection (terminals, transformer winding) for the terminal’s voltage</li>
+</ul>
+</section>
 <section id="v0.5.1" class="level2">
 <h2 class="anchored" data-anchor-id="v0.5.1">v0.5.1</h2>
 <p>Bug fixes and internal restructuring, no breaking changes.</p>
@@ -370,12 +450,13 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/FraunhIEE-UniKassel-PowSysStability\.github\.io\/powfacpy\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -384,8 +465,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -399,6 +541,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -561,44 +704,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -697,10 +850,13 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../docs/docs/how_to_contribute.html" class="pagination-link" aria-label="How to Contribute">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">How to Contribute</span>
+      <a href="../../docs/docs/powerfactory_known_issues.html" class="pagination-link" aria-label="PowerFactory Known Issues and Pitfalls">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">PowerFactory Known Issues and Pitfalls</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -36,6 +36,9 @@
                         <li>
                                 <a class="function" href="#StaticGenerator.__init__">StaticGenerator</a>
                         </li>
+                        <li>
+                                <a class="variable" href="#StaticGenerator.cim">cim</a>
+                        </li>
                 </ul>
 
             </li>
@@ -62,30 +65,40 @@
 
                         <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmGenstat</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
-</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>    <span class="n">SinglePortBase</span><span class="p">,</span>
-</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>    <span class="n">ElmPlantControlledBase</span><span class="p">,</span>
-</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a><span class="p">)</span>
-</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
-</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a>
-</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="k">class</span><span class="w"> </span><span class="nc">StaticGenerator</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
-</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmGenstat` (static generator).</span>
-</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a>
-</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="sd">    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`.</span>
-</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a>
-</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
-</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a>
-</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmGenstat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmGenstat</span>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">cim</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ElmGenstat</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">powfacpy.pf_classes.elm.elm_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>    <span class="n">ElmBase</span><span class="p">,</span>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a>    <span class="n">SinglePortBase</span><span class="p">,</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>    <span class="n">QVCharacteristicBase</span><span class="p">,</span>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>    <span class="n">ElmPlantControlledBase</span><span class="p">,</span>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="p">)</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="k">class</span><span class="w"> </span><span class="nc">StaticGenerator</span><span class="p">(</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a>    <span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">QVCharacteristicBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="p">):</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmGenstat` (static generator).</span>
+</span><span id="L-17"><a href="#L-17"><span class="linenos">17</span></a>
+</span><span id="L-18"><a href="#L-18"><span class="linenos">18</span></a><span class="sd">    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`.</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos">19</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-20"><a href="#L-20"><span class="linenos">20</span></a>
+</span><span id="L-21"><a href="#L-21"><span class="linenos">21</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 </span><span id="L-22"><a href="#L-22"><span class="linenos">22</span></a>
-</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmGenstat</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">:</span>
-</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="L-23"><a href="#L-23"><span class="linenos">23</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmGenstat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-24"><a href="#L-24"><span class="linenos">24</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmGenstat` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="L-25"><a href="#L-25"><span class="linenos">25</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="L-26"><a href="#L-26"><span class="linenos">26</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmGenstat</span>
+</span><span id="L-27"><a href="#L-27"><span class="linenos">27</span></a>
+</span><span id="L-28"><a href="#L-28"><span class="linenos">28</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmGenstat</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">:</span>
+</span><span id="L-29"><a href="#L-29"><span class="linenos">29</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
+</span><span id="L-30"><a href="#L-30"><span class="linenos">30</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="L-31"><a href="#L-31"><span class="linenos">31</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="L-32"><a href="#L-32"><span class="linenos">32</span></a>
+</span><span id="L-33"><a href="#L-33"><span class="linenos">33</span></a>    <span class="nd">@property</span>
+</span><span id="L-34"><a href="#L-34"><span class="linenos">34</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="L-35"><a href="#L-35"><span class="linenos">35</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the static generator (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="L-36"><a href="#L-36"><span class="linenos">36</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -95,34 +108,42 @@
 <div class="attr class">
             
     <span class="def">class</span>
-    <span class="name">StaticGenerator</span><wbr>(<span class="base"><a href="elm_base.html#ElmBase">powfacpy.pf_classes.elm.elm_base.ElmBase</a></span>, <span class="base"><a href="elm_base.html#SinglePortBase">powfacpy.pf_classes.elm.elm_base.SinglePortBase</a></span>, <span class="base"><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></span>):
+    <span class="name">StaticGenerator</span><wbr>(<span class="base"><a href="elm_base.html#ElmBase">powfacpy.pf_classes.elm.elm_base.ElmBase</a></span>, <span class="base"><a href="elm_base.html#SinglePortBase">powfacpy.pf_classes.elm.elm_base.SinglePortBase</a></span>, <span class="base"><a href="elm_base.html#QVCharacteristicBase">powfacpy.pf_classes.elm.elm_base.QVCharacteristicBase</a></span>, <span class="base"><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></span>):
 
                 <label class="view-source-button" for="StaticGenerator-view-source"><span>View Source</span></label>
 
     </div>
     <a class="headerlink" href="#StaticGenerator"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="StaticGenerator-12"><a href="#StaticGenerator-12"><span class="linenos">12</span></a><span class="k">class</span><span class="w"> </span><span class="nc">StaticGenerator</span><span class="p">(</span><span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span><span class="p">):</span>
-</span><span id="StaticGenerator-13"><a href="#StaticGenerator-13"><span class="linenos">13</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmGenstat` (static generator).</span>
-</span><span id="StaticGenerator-14"><a href="#StaticGenerator-14"><span class="linenos">14</span></a>
-</span><span id="StaticGenerator-15"><a href="#StaticGenerator-15"><span class="linenos">15</span></a><span class="sd">    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the plant-model helpers by `ElmPlantControlledBase`.</span>
-</span><span id="StaticGenerator-16"><a href="#StaticGenerator-16"><span class="linenos">16</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="StaticGenerator-17"><a href="#StaticGenerator-17"><span class="linenos">17</span></a>
-</span><span id="StaticGenerator-18"><a href="#StaticGenerator-18"><span class="linenos">18</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
-</span><span id="StaticGenerator-19"><a href="#StaticGenerator-19"><span class="linenos">19</span></a>
-</span><span id="StaticGenerator-20"><a href="#StaticGenerator-20"><span class="linenos">20</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmGenstat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="StaticGenerator-21"><a href="#StaticGenerator-21"><span class="linenos">21</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
-</span><span id="StaticGenerator-22"><a href="#StaticGenerator-22"><span class="linenos">22</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmGenstat</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="StaticGenerator-14"><a href="#StaticGenerator-14"><span class="linenos">14</span></a><span class="k">class</span><span class="w"> </span><span class="nc">StaticGenerator</span><span class="p">(</span>
+</span><span id="StaticGenerator-15"><a href="#StaticGenerator-15"><span class="linenos">15</span></a>    <span class="n">ElmBase</span><span class="p">,</span> <span class="n">SinglePortBase</span><span class="p">,</span> <span class="n">QVCharacteristicBase</span><span class="p">,</span> <span class="n">ElmPlantControlledBase</span>
+</span><span id="StaticGenerator-16"><a href="#StaticGenerator-16"><span class="linenos">16</span></a><span class="p">):</span>
+</span><span id="StaticGenerator-17"><a href="#StaticGenerator-17"><span class="linenos">17</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Wrapper for `ElmGenstat` (static generator).</span>
+</span><span id="StaticGenerator-18"><a href="#StaticGenerator-18"><span class="linenos">18</span></a>
+</span><span id="StaticGenerator-19"><a href="#StaticGenerator-19"><span class="linenos">19</span></a><span class="sd">    In PowerFactory `ElmGenstat` models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (`aCategory`). The dispatch, limit and rating helpers are provided by `SinglePortBase`; the Q(V) droop by `QVCharacteristicBase`; the plant-model helpers by `ElmPlantControlledBase`.</span>
+</span><span id="StaticGenerator-20"><a href="#StaticGenerator-20"><span class="linenos">20</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="StaticGenerator-21"><a href="#StaticGenerator-21"><span class="linenos">21</span></a>
+</span><span id="StaticGenerator-22"><a href="#StaticGenerator-22"><span class="linenos">22</span></a>    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 </span><span id="StaticGenerator-23"><a href="#StaticGenerator-23"><span class="linenos">23</span></a>
-</span><span id="StaticGenerator-24"><a href="#StaticGenerator-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmGenstat</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">:</span>
-</span><span id="StaticGenerator-25"><a href="#StaticGenerator-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="StaticGenerator-26"><a href="#StaticGenerator-26"><span class="linenos">26</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="StaticGenerator-27"><a href="#StaticGenerator-27"><span class="linenos">27</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="StaticGenerator-24"><a href="#StaticGenerator-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmGenstat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="StaticGenerator-25"><a href="#StaticGenerator-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmGenstat` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="StaticGenerator-26"><a href="#StaticGenerator-26"><span class="linenos">26</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="StaticGenerator-27"><a href="#StaticGenerator-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmGenstat</span>
+</span><span id="StaticGenerator-28"><a href="#StaticGenerator-28"><span class="linenos">28</span></a>
+</span><span id="StaticGenerator-29"><a href="#StaticGenerator-29"><span class="linenos">29</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmGenstat</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">:</span>
+</span><span id="StaticGenerator-30"><a href="#StaticGenerator-30"><span class="linenos">30</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
+</span><span id="StaticGenerator-31"><a href="#StaticGenerator-31"><span class="linenos">31</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+</span><span id="StaticGenerator-32"><a href="#StaticGenerator-32"><span class="linenos">32</span></a>        <span class="k">return</span> <span class="n">instance</span>
+</span><span id="StaticGenerator-33"><a href="#StaticGenerator-33"><span class="linenos">33</span></a>
+</span><span id="StaticGenerator-34"><a href="#StaticGenerator-34"><span class="linenos">34</span></a>    <span class="nd">@property</span>
+</span><span id="StaticGenerator-35"><a href="#StaticGenerator-35"><span class="linenos">35</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="StaticGenerator-36"><a href="#StaticGenerator-36"><span class="linenos">36</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the static generator (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="StaticGenerator-37"><a href="#StaticGenerator-37"><span class="linenos">37</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 </span></pre></div>
 
 
             <div class="docstring"><p>Wrapper for <code>ElmGenstat</code> (static generator).</p>
 
-<p>In PowerFactory <code>ElmGenstat</code> models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (<code>aCategory</code>). The dispatch, limit and rating helpers are provided by <code>SinglePortBase</code>; the plant-model helpers by <code>ElmPlantControlledBase</code>.</p>
+<p>In PowerFactory <code>ElmGenstat</code> models non-synchronous units - PV, wind, battery storage, fuel cells, ... - distinguished by their plant category (<code>aCategory</code>). The dispatch, limit and rating helpers are provided by <code>SinglePortBase</code>; the Q(V) droop by <code>QVCharacteristicBase</code>; the plant-model helpers by <code>ElmPlantControlledBase</code>.</p>
 </div>
 
 
@@ -130,20 +151,41 @@
                                         <input id="StaticGenerator.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
 <div class="attr function">
             
-        <span class="name">StaticGenerator</span><span class="signature pdoc-code condensed">(<span class="param"><span class="o">*</span><span class="n">args</span>, </span><span class="param"><span class="o">**</span><span class="n">kwargs</span></span>)</span>
+        <span class="name">StaticGenerator</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">obj</span><span class="p">:</span> <span class="n">powfacpy</span><span class="o">.</span><span class="n">pf_classes</span><span class="o">.</span><span class="n">protocols</span><span class="o">.</span><span class="n">ElmGenstat</span></span>)</span>
 
                 <label class="view-source-button" for="StaticGenerator.__init__-view-source"><span>View Source</span></label>
 
     </div>
     <a class="headerlink" href="#StaticGenerator.__init__"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="StaticGenerator.__init__-24"><a href="#StaticGenerator.__init__-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ElmGenstat</span> <span class="o">|</span> <span class="n">StaticGenerator</span><span class="p">:</span>
-</span><span id="StaticGenerator.__init__-25"><a href="#StaticGenerator.__init__-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Implemented only to add type hints for the created instance.&quot;&quot;&quot;</span>
-</span><span id="StaticGenerator.__init__-26"><a href="#StaticGenerator.__init__-26"><span class="linenos">26</span></a>        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
-</span><span id="StaticGenerator.__init__-27"><a href="#StaticGenerator.__init__-27"><span class="linenos">27</span></a>        <span class="k">return</span> <span class="n">instance</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="StaticGenerator.__init__-24"><a href="#StaticGenerator.__init__-24"><span class="linenos">24</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">:</span> <span class="n">ElmGenstat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="StaticGenerator.__init__-25"><a href="#StaticGenerator.__init__-25"><span class="linenos">25</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;Wrap the `ElmGenstat` object `obj`.&quot;&quot;&quot;</span>
+</span><span id="StaticGenerator.__init__-26"><a href="#StaticGenerator.__init__-26"><span class="linenos">26</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span>
+</span><span id="StaticGenerator.__init__-27"><a href="#StaticGenerator.__init__-27"><span class="linenos">27</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_obj</span><span class="p">:</span> <span class="n">ElmGenstat</span>
 </span></pre></div>
 
 
-            <div class="docstring"><p>Implemented only to add type hints for the created instance.</p>
+            <div class="docstring"><p>Wrap the <code>ElmGenstat</code> object <code><a href="#StaticGenerator.obj">obj</a></code>.</p>
+</div>
+
+
+                            </div>
+                            <div id="StaticGenerator.cim" class="classattr">
+                                        <input id="StaticGenerator.cim-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr variable">
+            <span class="name">cim</span><span class="annotation">: <a href="../../cim.html#PowerElectronicsConnection">powfacpy.cim.PowerElectronicsConnection</a></span>
+
+                <label class="view-source-button" for="StaticGenerator.cim-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#StaticGenerator.cim"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="StaticGenerator.cim-34"><a href="#StaticGenerator.cim-34"><span class="linenos">34</span></a>    <span class="nd">@property</span>
+</span><span id="StaticGenerator.cim-35"><a href="#StaticGenerator.cim-35"><span class="linenos">35</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">cim</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">:</span>
+</span><span id="StaticGenerator.cim-36"><a href="#StaticGenerator.cim-36"><span class="linenos">36</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;CIM / CGMES 3.0 view of the static generator (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`.&quot;&quot;&quot;</span>
+</span><span id="StaticGenerator.cim-37"><a href="#StaticGenerator.cim-37"><span class="linenos">37</span></a>        <span class="k">return</span> <span class="n">cim</span><span class="o">.</span><span class="n">PowerElectronicsConnection</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>CIM / CGMES 3.0 view of the static generator (<code><a href="../../cim.html#PowerElectronicsConnection">powfacpy.cim.PowerElectronicsConnection</a></code>): CIM attribute names, CGMES units and the CGMES load sign convention, e.g. <code>element.cim.ratedS</code>, <code>element.cim.p</code>, <code>element.cim.PowerElectronicsUnit.maxP</code>.</p>
 </div>
 
 
@@ -182,6 +224,10 @@
                 <dd id="StaticGenerator.scale_rated_apparent_power" class="function"><a href="elm_base.html#SinglePortBase.scale_rated_apparent_power">scale_rated_apparent_power</a></dd>
                 <dd id="StaticGenerator.get_step_up_transformer" class="function"><a href="elm_base.html#SinglePortBase.get_step_up_transformer">get_step_up_transformer</a></dd>
                 <dd id="StaticGenerator.rescale_step_up_transformer" class="function"><a href="elm_base.html#SinglePortBase.rescale_step_up_transformer">rescale_step_up_transformer</a></dd>
+
+            </div>
+            <div><dt><a href="elm_base.html#QVCharacteristicBase">powfacpy.pf_classes.elm.elm_base.QVCharacteristicBase</a></dt>
+                                <dd id="StaticGenerator.set_qv_characteristic" class="function"><a href="elm_base.html#QVCharacteristicBase.set_qv_characteristic">set_qv_characteristic</a></dd>
 
             </div>
             <div><dt><a href="elm_base.html#ElmPlantControlledBase">powfacpy.pf_classes.elm.elm_base.ElmPlantControlledBase</a></dt>

@@ -376,11 +376,7 @@
 </span></pre></div>
 
 
-            <div class="docstring"><p>Base child class (in object oriented sense - not like in GetParent()) to be used in combination with instances of PF objects (stored in '_obj'). The '__getattribute__' and '__setattr__' methods are overloaded to resemble the behavior of inheriting from the PF object. That means that all methods/data attributes of '_obj' are available and further attributes/methods can be added by any class that inherits from 'BaseChildStatic'.</p>
-
-<p>In addition, functionality is added to cache attributes and methods (the data is stored in '_obj' because 'BaseChildStatic' is static, i.e. it has no '__dict__' attribute because of the static slots).</p>
-
-<p>'__slots__' is required to inherit the slots from 'BaseObjectStatic' (i.e. '__slots__ = "_obj"').</p>
+            <div class="docstring"><p>Base class of the wrappers of PowerFactory elements (<code>Elm*</code>): all attributes and methods of the wrapped object are available on the wrapper (see <code>BaseChildStatic</code>).</p>
 </div>
 
 

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.11">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../docs/tutorials/template_models.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5947b73a06bce04bf1d622ae23e1ec5b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-89699b88b9ca286e3880c839ecacb412.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-238b205182ba21db0b77350224ad2a95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,19 +122,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">powfacpy</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,15 +159,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div class="quarto-navbar-tools">
     <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/subsystems.html">Subsystems</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/subsystems.html">Subsystems</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -172,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -279,6 +283,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cim_views.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CIM Views of Network Elements</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/tutorials/database_interface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Database Interface</span></a>
   </div>
@@ -295,7 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -325,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/subsystems.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/subsystems.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -361,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Accessing information on the topology (e.g.&nbsp;neighbors/connectivity, tie lines/branches connecting subsystems)</li>
 </ul>
 <p>We first activate the <em>IEEE 39 bus system</em> project and create a study case for this tutorial. All existing grouping onjects are cleared.</p>
-<div id="95443714" class="cell" data-execution_count="2">
+<div id="2a06453c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -378,19 +388,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.base.active_project <span class="im">import</span> ActiveProject</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>app.Show()</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>app.ActivateProject(</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"powfacpy</span><span class="ch">\3</span><span class="vs">9_bus_new_england_copy_to_run_tests"</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># You may change the project path.</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> act_prj.copy_single_obj(<span class="st">"Study Cases</span><span class="ch">\\</span><span class="st">2.3 Simulation Fault Bus 31 Stable"</span>, <span class="st">"Study Cases"</span>, new_name<span class="op">=</span><span class="st">"SubSystems tutorial"</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>study_case.Activate()</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.zones_folder)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.boundaries_folder)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.areas_folder)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>act_prj.create_variation(<span class="st">"SubSystems tutorial"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>POWFACPY_FOLDER <span class="op">=</span> SETTINGS[<span class="st">"path to powfacpy folder in PowerFactory database"</span>]</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ActiveProject(app).copy_project(</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="vs">rf"</span><span class="sc">{</span>POWFACPY_FOLDER<span class="sc">}</span><span class="ch">\3</span><span class="vs">9_bus_new_england"</span>, POWFACPY_FOLDER, new_name<span class="op">=</span><span class="st">"tutorial_subsystems"</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>).Activate()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>study_case <span class="op">=</span> act_prj.copy_single_obj(<span class="st">"Study Cases</span><span class="ch">\\</span><span class="st">2.3 Simulation Fault Bus 31 Stable"</span>, <span class="st">"Study Cases"</span>, new_name<span class="op">=</span><span class="st">"SubSystems tutorial"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>study_case.Activate()</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.zones_folder)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.boundaries_folder)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>act_prj.clear_folder(act_prj.areas_folder)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>act_prj.create_variation(<span class="st">"SubSystems tutorial"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
-<pre><code>&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Variations.IntPrjfolder\SubSystems tutorial.IntScheme&lt;/l1&gt;&gt;</code></pre>
+<pre><code>&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Variations.IntPrjfolder\SubSystems tutorial.IntScheme&lt;/l1&gt;&gt;</code></pre>
 </div>
 </div>
 <section id="subsystems" class="level1" data-number="1">
@@ -398,7 +410,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="create" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="create"><span class="header-section-number">1.1</span> Create</h2>
 <p>We want to create two subsystems which represent the western and eastern part of the system. This is best done by creating two boundaries and then creating zones from these boundaries. The <code>SubSystem</code> class can then be used to create subsystems from these zones.</p>
-<div id="ace7abb3" class="cell" data-execution_count="3">
+<div id="b4b83c1a" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.topology <span class="im">import</span> Topology</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.boundary <span class="im">import</span> Boundary</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.zone <span class="im">import</span> Zone</span>
@@ -429,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-flow-state" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="load-flow-state"><span class="header-section-number">1.2</span> Load Flow State</h2>
 <p>We can get a summary of the load flow state of the subsystem by calling the <code>get_load_flow_state()</code> method. This returns a pandas DataFrame with information on the active and reactive power balance, etc.</p>
-<div id="6431973b" class="cell" data-execution_count="4">
+<div id="e150ee1a" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> subsys <span class="kw">in</span> subsystems:</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        display(subsys.get_load_flow_state())</span>
@@ -451,9 +463,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">East</th>
-<td>2107.100006+ 395.700001j</td>
-<td>2350.000000+ 681.456464j</td>
-<td>224.540595+ 2.324056j</td>
+<td>2107.1+ 395.7j</td>
+<td>2350.000000+ 681.456467j</td>
+<td>224.540601+ 2.324056j</td>
 </tr>
 </tbody>
 </table>
@@ -476,9 +488,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">West</th>
-<td>3980.800003+1013.200001j</td>
-<td>3781.611072+ 661.117299j</td>
-<td>-224.540595- 2.324056j</td>
+<td>3990.0+1013.2j</td>
+<td>3790.811063+ 661.117295j</td>
+<td>-224.540601- 2.324056j</td>
 </tr>
 </tbody>
 </table>
@@ -487,17 +499,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The load flow state can be accessed also as attributes, for example:</p>
-<div id="35eaf6df" class="cell" data-execution_count="5">
+<div id="f315cc00" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>subsystems[<span class="dv">0</span>].load_flow.total_power_generation</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
-<pre><code>(2350.0000000274126+681.4564641218697j)</code></pre>
+<pre><code>(2350.0000000274126+681.4564665021759j)</code></pre>
 </div>
 </div>
 </section>
 <section id="topology" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="topology"><span class="header-section-number">1.3</span> Topology</h2>
 <p>We can access the internal topology of the subsystem, for example the lines and terminals contained in the subsystem.</p>
-<div id="a3763a2d" class="cell" data-execution_count="6">
+<div id="e7e5617f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].topology.lines)</span>
@@ -505,34 +517,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    app.Show()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 14 - 15.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 15 - 16.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 17.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 19.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 21.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 24.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 21 - 22.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 22 - 23.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 23 - 24.ElmLne&lt;/l1&gt;&gt;]</code></pre>
+<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 14 - 15.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 15 - 16.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 17.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 19.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 21.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 24.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 21 - 22.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 22 - 23.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 23 - 24.ElmLne&lt;/l1&gt;&gt;]</code></pre>
 </div>
 <div class="cell-output cell-output-display">
-<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 14.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 15.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 16.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 19.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 20.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 21.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 22.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 23.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 24.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 33.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 34.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 35.ElmTerm&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 36.ElmTerm&lt;/l1&gt;&gt;]</code></pre>
+<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 14.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 15.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 16.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 19.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 20.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 21.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 22.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 23.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 24.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 33.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 34.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 35.ElmTerm&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Bus 36.ElmTerm&lt;/l1&gt;&gt;]</code></pre>
 </div>
 </div>
 <p>You can also check wheter subsystems are connected to each other:</p>
-<div id="61922c93" class="cell" data-execution_count="7">
+<div id="65043df8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>subsystems[<span class="dv">0</span>].topology.is_neighbor(subsystems[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>True</code></pre>
@@ -544,34 +556,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="synchronous-machines" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="synchronous-machines"><span class="header-section-number">1.4.1</span> Synchronous Machines</h3>
 <p>We can also access information on the synchronous machines and their controllers (governors, AVRs, PSS) contained in the subsystem.</p>
-<div id="b67ce591" class="cell" data-execution_count="8">
+<div id="e5a02b0f" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].dynamic_models.synchronous_machines.synchronous_machines)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].dynamic_models.synchronous_machines.governors)</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    app.Show() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l1&gt;&gt;]</code></pre>
+<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l1&gt;&gt;]</code></pre>
 </div>
 <div class="cell-output cell-output-display">
-<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 04.ElmComp\GOV 04.ElmDsl&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 05.ElmComp\GOV 05.ElmDsl&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 06.ElmComp\GOV 06.ElmDsl&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 07.ElmComp\GOV 07.ElmDsl&lt;/l1&gt;&gt;]</code></pre>
+<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 04.ElmComp\GOV 04.ElmDsl&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 05.ElmComp\GOV 05.ElmDsl&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 06.ElmComp\GOV 06.ElmDsl&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 07.ElmComp\GOV 07.ElmDsl&lt;/l1&gt;&gt;]</code></pre>
 </div>
 </div>
 <p>You can also get more detailled information on dynamic models such as governors. The <code>get_governor_info()</code> method for example returns a dictionary with the block definitions (BlkDef) of the governors as keys and the values are the respective synchronous machines (<code>parent_elms</code>), the parameter values and the average parameter values (weighted by the rated apparent power by default) of the respective DSL models. The information is sorted by block definition, so you can easily compare the parameter values of different synchronous machines with the same block definition.</p>
-<div id="95232114" class="cell" data-execution_count="9">
+<div id="7825dbf4" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>governor_info <span class="op">=</span> subsystems[<span class="dv">0</span>].dynamic_models.synchronous_machines.get_governor_info()</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>governor_info</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
-<pre><code>{&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Library.IntPrjfolder\User Defined Models.IntPrjfolder\gov_IEEEG1.BlkDef&lt;/l1&gt;&gt;: {'dsl_models': [&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 04.ElmComp\GOV 04.ElmDsl&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 05.ElmComp\GOV 05.ElmDsl&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 06.ElmComp\GOV 06.ElmDsl&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 07.ElmComp\GOV 07.ElmDsl&lt;/l1&gt;&gt;],
+<pre><code>{&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Library.IntPrjfolder\User Defined Models.IntPrjfolder\gov_IEEEG1.BlkDef&lt;/l1&gt;&gt;: {'dsl_models': [&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 04.ElmComp\GOV 04.ElmDsl&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 05.ElmComp\GOV 05.ElmDsl&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 06.ElmComp\GOV 06.ElmDsl&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Power Plant 07.ElmComp\GOV 07.ElmDsl&lt;/l1&gt;&gt;],
   'parameters': {'K': [5.0, 5.0, 5.0, 5.0],
    'T1': [0.2, 0.2, 0.2, 0.2],
    'T2': [1.0, 1.0, 1.0, 1.0],
@@ -594,10 +606,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    'Pmin': [0.0, 0.0, 0.0, 0.0],
    'Uo': [0.3, 0.3, 0.3, 0.3],
    'Pmax': [1.0, 1.0, 1.0, 1.0]},
-  'parent_elms': [&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l1&gt;&gt;,
-   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l1&gt;&gt;],
+  'parent_elms': [&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l1&gt;&gt;,
+   &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l1&gt;&gt;],
   'average': {'K': np.float64(5.0),
    'T1': np.float64(0.2),
    'T2': np.float64(1.0),
@@ -623,16 +635,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>We can also display the information in a more readable format:</p>
-<div id="a9db7655" class="cell" data-execution_count="10">
+<div id="dcc52363" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.dsl <span class="im">import</span> display_dsl_models_info</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>display_dsl_models_info(governor_info)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Block Definition 'gov_IEEEG1': &lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Library.IntPrjfolder\User Defined Models.IntPrjfolder\gov_IEEEG1.BlkDef&lt;/l3&gt;
+<pre><code>Block Definition 'gov_IEEEG1': &lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Library.IntPrjfolder\User Defined Models.IntPrjfolder\gov_IEEEG1.BlkDef&lt;/l3&gt;
    Parent elements:
-      G 04 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l3&gt;)
-      G 05 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l3&gt;)
-      G 06 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l3&gt;)
-      G 07 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l3&gt;)
+      G 04 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 04.ElmSym&lt;/l3&gt;)
+      G 05 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 05.ElmSym&lt;/l3&gt;)
+      G 06 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 06.ElmSym&lt;/l3&gt;)
+      G 07 of class ElmSym (&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\G 07.ElmSym&lt;/l3&gt;)
    Parameter values:
       K: [5.0, 5.0, 5.0, 5.0]
       T1: [0.2, 0.2, 0.2, 0.2]
@@ -686,13 +698,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="csv-export" class="level4" data-number="1.4.1.1">
 <h4 data-number="1.4.1.1" class="anchored" data-anchor-id="csv-export"><span class="header-section-number">1.4.1.1</span> CSV Export</h4>
 <p>Or export the information to csv files:</p>
-<div id="2a871ce0" class="cell" data-execution_count="11">
+<div id="56376bbf" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.dsl <span class="im">import</span> export_dsl_model_info_to_csv</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>export_dsl_model_info_to_csv(governor_info, <span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="er">\</span><span class="vs">governor_info"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>There is also a method to export the information on all dynamic models (governors, AVRs, PSS) of the subsystem to csv files:</p>
-<div id="344b2faf" class="cell" data-execution_count="12">
+<div id="b706cc30" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>subsystems[<span class="dv">0</span>].dynamic_models.synchronous_machines.export_info_to_csv(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\s</span><span class="vs">ynchronous_machines_info"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
@@ -702,7 +714,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1.5" class="anchored" data-anchor-id="dynamics"><span class="header-section-number">1.5</span> Dynamics</h2>
 <p><code>subsystem.dynamics</code> collects dynamics-related aggregate quantities - relevant e.g.&nbsp;for frequency stability and islanding: the inertia of every dynamic unit, the active-power margins, and the load / generation balance.</p>
 <p>Inertia is resolved per unit - directly from the type for synchronous machines, and via the <a href="../../docs/tutorials/template_models.html">template model interfaces</a> for grid-forming converters (this system has none, so the converter rows are empty here):</p>
-<div id="8b6ef4bc" class="cell" data-execution_count="13">
+<div id="2411ac22" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].dynamics.get_inertia_details())</span>
@@ -772,14 +784,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="da5d1415" class="cell" data-execution_count="14">
+<div id="fa9a24ec" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>subsystems[<span class="dv">0</span>].dynamics.total_inertia_MWs()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>11579.499983787537</code></pre>
 </div>
 </div>
 <p>The active-power headroom is a load-flow property, so it lives on <code>subsystem.load_flow</code>: <code>get_power_margins()</code> reports the up- and downward headroom per generator (from the operational limits configured on the elements):</p>
-<div id="75dcd0b1" class="cell" data-execution_count="15">
+<div id="33107012" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].load_flow.get_power_margins())</span>
@@ -850,14 +862,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>If you only need the fleet-wide totals rather than the per-generator breakdown, <code>upward_power_margin_MW()</code> / <code>downward_power_margin_MW()</code> sum the respective column:</p>
-<div id="02f67368" class="cell" data-execution_count="16">
+<div id="53b6beeb" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>subsystems[<span class="dv">0</span>].load_flow.upward_power_margin_MW(), subsystems[<span class="dv">0</span>].load_flow.downward_power_margin_MW()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>(-140.00000002741263, 2350.0000000274126)</code></pre>
 </div>
 </div>
 <p><code>dynamics.get_state()</code> is a one-row summary of the whole subsystem (it pulls the margins from <code>load_flow</code>):</p>
-<div id="4099b566" class="cell" data-execution_count="17">
+<div id="93979371" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    display(subsystems[<span class="dv">0</span>].dynamics.get_state())</span>
@@ -885,9 +897,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">East</th>
-<td>2107.100006</td>
+<td>2107.1</td>
 <td>2350.0</td>
-<td>224.540595</td>
+<td>224.540601</td>
 <td>11579.499984</td>
 <td>0.0</td>
 <td>11579.499984</td>
@@ -906,7 +918,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="1.6" class="anchored" data-anchor-id="secondary-power-frequency-control"><span class="header-section-number">1.6</span> Secondary (Power-Frequency) Control</h2>
 <p>A subsystem intended to run as an island (or otherwise balance its own interchange) needs a secondary controller regulating <em>its own</em> power exchange, not the whole grid’s. <code>load_flow.create_secondary_controller()</code> is a thin wrapper around <code>StaticCalc.create_secondary_controller</code> that sets this up automatically: it creates an <code>ElmSecctrl</code> with <code>iexchange</code> (“Exchange for”) set to <em>Zone</em>/<em>Area</em> as appropriate and <code>pPmeas</code> (“Boundary/Zone/Area”) set to the subsystem’s own grouping object, so the controller measures and regulates this subsystem’s interchange rather than a grid-wide setpoint.</p>
 <p>The controlled machines (<code>psym</code>) are assembled from the subsystem’s internal units, one flag per category - here we regulate the internal synchronous machines:</p>
-<div id="70bef01b" class="cell" data-execution_count="18">
+<div id="d7decfb2" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    secondary_controller <span class="op">=</span> subsystems[<span class="dv">0</span>].load_flow.create_secondary_controller(</span>
@@ -916,7 +928,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
 <span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>secondary_controller</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
-<pre><code>&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\East secondary controller.ElmSecctrl&lt;/l1&gt;&gt;</code></pre>
+<pre><code>&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\East secondary controller.ElmSecctrl&lt;/l1&gt;&gt;</code></pre>
 </div>
 </div>
 <p><code>batteries</code>, <code>wind</code> and <code>pv</code> add the corresponding internal unit categories to <code>psym</code> in the same way. Everything else on the controller (<code>i_net</code>, <code>psetp</code>, <code>Kpf</code>, …) is left at its PowerFactory default - set it explicitly via <code>attr={...}</code>, or afterwards like any other object. Without <code>parent_folder</code>, the controller is created in the grid of the subsystem’s first internal terminal.</p>
@@ -928,7 +940,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="create-1" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="create-1"><span class="header-section-number">2.1</span> Create</h2>
 <p>For example, you can create a subsystem container for the two subsystems we created in the previous section and one additional zone named ‘North’:</p>
-<div id="802e9bab" class="cell" data-execution_count="19">
+<div id="be1e63b0" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.subsystems <span class="im">import</span> SubSystemContainer</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
@@ -944,7 +956,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="load-flow-state-1" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="load-flow-state-1"><span class="header-section-number">2.2</span> Load Flow State</h2>
 <p>We can get a summary of the load flow states of the subsystems:</p>
-<div id="3b7fb167" class="cell" data-execution_count="20">
+<div id="46c8ae1a" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    display(ss_container.get_load_flow_state())</span>
@@ -966,20 +978,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">East</th>
-<td>2107.100006+ 395.700001j</td>
-<td>2350.000000+ 681.456464j</td>
-<td>224.540595+ 2.324056j</td>
+<td>2107.1+ 395.7j</td>
+<td>2350.000000+ 681.456467j</td>
+<td>224.540601+ 2.324056j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">West</th>
-<td>3756.800003+ 966.000000j</td>
-<td>2991.611072+ 514.519195j</td>
-<td>-782.871862- 98.529796j</td>
+<td>3766.0+ 966.0j</td>
+<td>3000.811063+ 514.519192j</td>
+<td>-782.871868- 98.529796j</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">North</th>
-<td>224.000000+ 47.200001j</td>
-<td>790.000000+ 146.598105j</td>
+<td>224.0+ 47.2j</td>
+<td>790.000000+ 146.598104j</td>
 <td>558.331267+ 96.205739j</td>
 </tr>
 </tbody>
@@ -989,7 +1001,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>You can also get a matrix (pandas DataFrame) with the power exchange between the subsystems:</p>
-<div id="3425b658" class="cell" data-execution_count="21">
+<div id="894bfcc4" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    display(ss_container.power_exchange)</span>
@@ -1012,12 +1024,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <th data-quarto-table-cell-role="th">East</th>
 <td>NaN+ 0.000000j</td>
-<td>224.540595+ 2.324056j</td>
+<td>224.540601+ 2.324056j</td>
 <td>NaN+ 0.000000j</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">West</th>
-<td>-224.540595- 2.324056j</td>
+<td>-224.540601- 2.324056j</td>
 <td>NaN+ 0.000000j</td>
 <td>-558.331267- 96.205739j</td>
 </tr>
@@ -1037,7 +1049,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="topology-1" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="topology-1"><span class="header-section-number">2.3</span> Topology</h2>
 <p>We can also get the neighbors of the subsystems:</p>
-<div id="9474d133" class="cell" data-execution_count="22">
+<div id="60ecbbfc" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> subsys <span class="kw">in</span> ss_container.subsystems:</span>
@@ -1055,7 +1067,7 @@ North has neighbors:
 </div>
 </div>
 <p>You can also get the branch elements that physically tie subsystems together - lines, transformers, couplers, … - regardless of the current load flow (unlike the neighbor check above, this does not need a valid power flow, since it only looks at the topology):</p>
-<div id="bac33258" class="cell" data-execution_count="23">
+<div id="565213fe" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    display(ss_container.get_tie_lines())</span>
@@ -1078,42 +1090,42 @@ North has neighbors:
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 04 - 14</td>
 <td>(East, West)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 13 - 14</td>
 <td>(East, West)</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 16 - 17</td>
 <td>(East, West)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 01 - 02</td>
 <td>(West, North)</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 02 - 03</td>
 <td>(West, North)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 25 - 26</td>
 <td>(West, North)</td>
@@ -1125,7 +1137,7 @@ North has neighbors:
 </div>
 </div>
 <p><code>get_tie_lines()</code> is a shortcut for <code>get_tie_branches(element_classes=["ElmLne"])</code>; omit <code>element_classes</code> to also catch tie transformers, couplers, etc.:</p>
-<div id="59742bd2" class="cell" data-execution_count="24">
+<div id="a8f79530" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    display(ss_container.get_tie_branches())</span>
@@ -1148,42 +1160,42 @@ North has neighbors:
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">0</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 04 - 14</td>
 <td>(East, West)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 13 - 14</td>
 <td>(East, West)</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">2</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 16 - 17</td>
 <td>(East, West)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">3</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 01 - 02</td>
 <td>(West, North)</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">4</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 02 - 03</td>
 <td>(West, North)</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">5</th>
-<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\39_bus_new_eng...</td>
+<td>&lt;l3&gt;\seberlein.IntUser\powfacpy\tutorial_subsy...</td>
 <td>ElmLne</td>
 <td>Line 25 - 26</td>
 <td>(West, North)</td>
@@ -1195,16 +1207,16 @@ North has neighbors:
 </div>
 </div>
 <p>To get just the elements between one specific pair of subsystems:</p>
-<div id="9e9e7b4a" class="cell" data-execution_count="25">
+<div id="621f08b3" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    display(ss_container.get_tie_branches_between(zone_east, zone_west))</span>
 <span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 04 - 14.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 13 - 14.ElmLne&lt;/l1&gt;&gt;,
- &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\39_bus_new_england_copy_to_run_tests.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 17.ElmLne&lt;/l1&gt;&gt;]</code></pre>
+<pre><code>[&lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 04 - 14.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 13 - 14.ElmLne&lt;/l1&gt;&gt;,
+ &lt;powerfactory.DataObject &lt;l1&gt;\seberlein.IntUser\powfacpy\tutorial_subsystems.IntPrj\Network Model.IntPrjfolder\Network Data.IntPrjfolder\Grid.ElmNet\Line 16 - 17.ElmLne&lt;/l1&gt;&gt;]</code></pre>
 </div>
 </div>
 </section>
@@ -1213,7 +1225,7 @@ North has neighbors:
 <section id="synchronous-machines-1" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="synchronous-machines-1"><span class="header-section-number">2.4.1</span> Synchronous Machines</h3>
 <p>The <code>SubSystemContainer</code> class also provides a method to export the information on the synchronous machines contained in all subsystems to csv files.</p>
-<div id="2596e358" class="cell" data-execution_count="26">
+<div id="53cdccff" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>ss_container.export_synchronous_machines_info_to_csv(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="dv">\s</span><span class="vs">ynchronous_machines_info_by_subsystem"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
@@ -1296,12 +1308,13 @@ North has neighbors:
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/FraunhIEE-UniKassel-PowSysStability\.github\.io\/powfacpy\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1310,8 +1323,69 @@ North has neighbors:
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1325,6 +1399,7 @@ North has neighbors:
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1487,44 +1562,54 @@ North has neighbors:
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1623,7 +1708,10 @@ North has neighbors:
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../docs/tutorials/template_models.html" class="pagination-link" aria-label="Dynamic Model Templates">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Dynamic Model Templates</span>

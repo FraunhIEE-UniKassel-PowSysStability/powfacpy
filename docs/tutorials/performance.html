@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.11">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,14 +74,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../docs/tutorials/database_interface.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5947b73a06bce04bf1d622ae23e1ec5b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-89699b88b9ca286e3880c839ecacb412.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-238b205182ba21db0b77350224ad2a95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,19 +115,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">powfacpy</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -149,15 +152,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div class="quarto-navbar-tools">
     <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/performance.html">A Word on Performance</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/performance.html">A Word on Performance</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -165,7 +169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -272,6 +276,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cim_views.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CIM Views of Network Elements</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../docs/tutorials/database_interface.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Database Interface</span></a>
   </div>
@@ -288,7 +298,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -302,7 +312,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/performance.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/performance.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -325,7 +335,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>This tutorial evaluates the performance characteristics of the Python API of <em>PowerFactory</em>. The <em>powfacpy</em> wrapper is benchmarked against the native API. Moreover, the performance improvements achieved through the caching mechanisms provided by <em>powfacpy</em> are demonstrated.</p>
 <p>We begin by activating the IEEE 39-bus system project.</p>
-<div id="49fd8e47" class="cell" data-execution_count="2">
+<div id="1038008c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -343,14 +353,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>app: PFApp <span class="op">=</span> powerfactory.GetApplication()</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>app.Show()</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>app.ActivateProject(</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="vs">r"powfacpy</span><span class="ch">\3</span><span class="vs">9_bus_new_england_copy_to_run_tests"</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>)  <span class="co"># Adjust the project path if required.</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>act_prj_cached <span class="op">=</span> ActiveProjectCached(app)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>POWFACPY_FOLDER <span class="op">=</span> SETTINGS[<span class="st">"path to powfacpy folder in PowerFactory database"</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>ActiveProject(app).copy_project(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="vs">rf"</span><span class="sc">{</span>POWFACPY_FOLDER<span class="sc">}</span><span class="ch">\3</span><span class="vs">9_bus_new_england"</span>, POWFACPY_FOLDER, new_name<span class="op">=</span><span class="st">"tutorial_performance"</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>).Activate()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>act_prj_cached <span class="op">=</span> ActiveProjectCached(app)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The following platform is used:</p>
-<div id="26c9c0a3" class="cell" data-execution_count="3">
+<div id="2033ccce" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> platform</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>uname <span class="op">=</span> platform.uname()</span>
@@ -362,7 +374,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-stdout">
 <pre><code>System: Windows
 Release: 11
-Version: 10.0.26200
+Version: 10.0.26300
 Machine: AMD64
 Processor: Intel64 Family 6 Model 181 Stepping 0, GenuineIntel</code></pre>
 </div>
@@ -385,7 +397,7 @@ Processor: Intel64 Family 6 Model 181 Stepping 0, GenuineIntel</code></pre>
 </div>
 </div>
 <p>The methods are benchmarked both with the <em>PowerFactory</em> application visible and hidden (non-interactive engine mode). It is good practice to use a <code>try</code> statement to ensure that the application is restored to a visible state even if an exception occurs during execution.</p>
-<div id="30976bf1" class="cell" data-execution_count="4">
+<div id="747fc54e" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>act_prj_obj <span class="op">=</span> app.GetActiveProject()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{:&lt;70}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="st">"Using `get_obj`:"</span>), end<span class="op">=</span><span class="st">""</span>)</span>
@@ -407,17 +419,17 @@ Processor: Intel64 Family 6 Model 181 Stepping 0, GenuineIntel</code></pre>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Using `get_obj`:                                                      59.8 ms ± 2.94 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `get_obj` (cached):                                             28.7 ms ± 549 μs per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `GetContents`:                                                  28.1 ms ± 1.35 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `get_obj` (app is hidden):                                      1.32 ms ± 64.8 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `get_obj` (cached, app is hidden):                              712 μs ± 27 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `GetContents` (app is hidden):                                  720 μs ± 28.3 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)</code></pre>
+<pre><code>Using `get_obj`:                                                      126 ms ± 24.3 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `get_obj` (cached):                                             50.2 ms ± 5.81 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `GetContents`:                                                  46.9 ms ± 4.34 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `get_obj` (app is hidden):                                      1.66 ms ± 457 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `get_obj` (cached, app is hidden):                              1.05 ms ± 138 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `GetContents` (app is hidden):                                  938 μs ± 295 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)</code></pre>
 </div>
 </div>
 <p><code>get_obj</code> is approximately 50% slower than <code>GetContents</code>, but using <code>ActiveProjectCached</code> can mitigate this. However, the dominant performance factor is whether the <em>PowerFactory</em> application is visible or hidden.</p>
 <p>We next compare <code>get_calc_relevant_obj</code> with <code>GetCalcRelevantObjects</code>.</p>
-<div id="6b9c009d" class="cell" data-execution_count="5">
+<div id="ca7e07cf" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{:&lt;70}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="st">"Using `get_calc_relevant_obj`:"</span>), end<span class="op">=</span><span class="st">""</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>timeit act_prj.get_calc_relevant_obj(<span class="vs">r"ElmTerm"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{:&lt;70}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="st">"Using `get_calc_relevant_obj` (cached):"</span>), end<span class="op">=</span><span class="st">""</span>)</span>
@@ -437,12 +449,12 @@ Using `GetContents` (app is hidden):                                  720 μs ±
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Using `get_calc_relevant_obj`:                                        31.7 ms ± 795 μs per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `get_calc_relevant_obj` (cached):                               31.7 ms ± 612 μs per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `GetCalcRelevantObject`:                                        28.7 ms ± 707 μs per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `get_calc_relevant_obj` (app is hidden):                        1.45 ms ± 84.2 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `get_calc_relevant_obj` (cached, app is hidden):                1.77 ms ± 295 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `GetCalcRelevantObject` (app is hidden):                        3.4 ms ± 262 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)</code></pre>
+<pre><code>Using `get_calc_relevant_obj`:                                        45.4 ms ± 17.5 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `get_calc_relevant_obj` (cached):                               35.8 ms ± 928 μs per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `GetCalcRelevantObject`:                                        34.9 ms ± 2.27 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `get_calc_relevant_obj` (app is hidden):                        1.06 ms ± 48.1 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `get_calc_relevant_obj` (cached, app is hidden):                914 μs ± 160 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `GetCalcRelevantObject` (app is hidden):                        977 μs ± 25.9 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)</code></pre>
 </div>
 </div>
 <p>Here, the difference between the wrapper and the native method is small. Again, the application state has a substantially larger impact than the method choice.</p>
@@ -450,7 +462,7 @@ Using `GetCalcRelevantObject` (app is hidden):                        3.4 ms ± 
 <section id="getting-attributes" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Getting Attributes</h1>
 <p>We now compare attribute access using <code>get_attr</code> with the native <code>GetAttribute</code> method. The wrapper is evaluated in two modes: passing the object directly and passing its path.</p>
-<div id="7a963fa8" class="cell" data-execution_count="6">
+<div id="f72d5735" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\B</span><span class="vs">us 01"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -481,16 +493,16 @@ Using `GetCalcRelevantObject` (app is hidden):                        3.4 ms ± 
 <span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Using `get_attr`:                                                     7.32 μs ± 1.4 μs per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
-Using `get_attr` (cached):                                            5.69 μs ± 455 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
-Using `get_attr` and path:                                            109 ms ± 17.1 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `get_attr` and path (cached):                                   51.4 ms ± 4.61 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `GetAttribute`:                                                 6.08 μs ± 334 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
-Using `get_attr` (app is hidden):                                     6.71 μs ± 637 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
-Using `get_attr` (cached, app is hidden):                             6.13 μs ± 207 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
-Using `get_attr` and path (app is hidden):                            1.45 ms ± 60.7 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `get_attr` and path (cached, app is hidden):                    747 μs ± 43.9 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `GetAttribute` (app is hidden):                                 5.86 μs ± 209 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)</code></pre>
+<pre><code>Using `get_attr`:                                                     2.51 μs ± 365 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+Using `get_attr` (cached):                                            2.74 μs ± 531 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+Using `get_attr` and path:                                            58.6 ms ± 1.5 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `get_attr` and path (cached):                                   29.1 ms ± 1.98 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `GetAttribute`:                                                 2.53 μs ± 337 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+Using `get_attr` (app is hidden):                                     3.1 μs ± 350 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+Using `get_attr` (cached, app is hidden):                             3.27 μs ± 246 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+Using `get_attr` and path (app is hidden):                            1.4 ms ± 71.8 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `get_attr` and path (cached, app is hidden):                    861 μs ± 81.3 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `GetAttribute` (app is hidden):                                 2.6 μs ± 315 ns per loop (mean ± std. dev. of 7 runs, 100,000 loops each)</code></pre>
 </div>
 </div>
 <p><code>get_attr</code> performs similarly to <code>GetAttribute</code>, except when a path must first be resolved to an object, which introduces additional overhead. Notably, the visibility of the application has only a minor influence on pure read operations.</p>
@@ -498,7 +510,7 @@ Using `GetAttribute` (app is hidden):                                 5.86 μs �
 <section id="setting-attributes" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Setting Attributes</h1>
 <p>We now evaluate write performance using <code>set_attr</code> versus <code>SetAttribute</code>. In addition to hiding the application, we examine the effect of enabling the write cache via <code>SetWriteCacheEnabled</code>.</p>
-<div id="e8fdfc92" class="cell" data-execution_count="7">
+<div id="65ed4d19" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> act_prj_cached.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\B</span><span class="vs">us 01"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="sc">{:&lt;70}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="st">"Using `set_attr`:"</span>), end<span class="op">=</span><span class="st">""</span>)</span>
@@ -546,25 +558,25 @@ Using `GetAttribute` (app is hidden):                                 5.86 μs �
 <span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Using `set_attr`:                                                     55.8 ms ± 2.07 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `set_attr` (cached):                                            55.1 ms ± 1.87 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `set_attr` and path:                                            105 ms ± 2.57 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `set_attr` and path (cached):                                   101 ms ± 26.4 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `SetAttribute`:                                                 83.4 ms ± 5.03 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+<pre><code>Using `set_attr`:                                                     96.5 ms ± 17.6 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `set_attr` (cached):                                            90.3 ms ± 1.26 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `set_attr` and path:                                            178 ms ± 4.08 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `set_attr` and path (cached):                                   180 ms ± 24.9 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `SetAttribute`:                                                 171 ms ± 44.9 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
 
-Using `set_attr` (app is hidden):                                    6.71 ms ± 1.35 ms per loop (mean ± std. dev. of 7 runs, 100 loops each)
-Using `set_attr` (cached, app is hidden):                             6.22 ms ± 576 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
-Using `set_attr` and path (app is hidden):                            7.43 ms ± 260 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
-Using `set_attr` and path (cached, app is hidden):                    7.84 ms ± 1.51 ms per loop (mean ± std. dev. of 7 runs, 100 loops each)
-Using `SetAttribute` (app is hidden):                                 5.56 ms ± 226 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` (app is hidden):                                    3.27 ms ± 527 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` (cached, app is hidden):                             3.91 ms ± 322 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` and path (app is hidden):                            6.35 ms ± 300 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` and path (cached, app is hidden):                    4.99 ms ± 181 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `SetAttribute` (app is hidden):                                 3.8 ms ± 328 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
 
-Execute `SetWriteCacheEnabled`:                                      286 ns ± 19.3 ns per loop (mean ± std. dev. of 7 runs, 1,000,000 loops each)
-Using `set_attr` (app hidden, cache enabled):                         1.17 ms ± 35.3 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `set_attr` (cached, app hidden, cache enabled):                 1.23 ms ± 81.9 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `set_attr` and path (app hidden, cache enabled):                2.56 ms ± 132 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
-Using `set_attr` and path (cached, app hidden, cache enabled):        1.98 ms ± 56.7 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `SetAttribute` (app hidden, cache enabled):                     1.17 ms ± 36.9 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Execute `WriteChangesToDb`:                                           634 μs ± 21.8 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)</code></pre>
+Execute `SetWriteCacheEnabled`:                                      326 ns ± 20.1 ns per loop (mean ± std. dev. of 7 runs, 1,000,000 loops each)
+Using `set_attr` (app hidden, cache enabled):                         2.46 ms ± 55.6 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` (cached, app hidden, cache enabled):                 2.4 ms ± 188 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` and path (app hidden, cache enabled):                6.37 ms ± 1.69 ms per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `set_attr` and path (cached, app hidden, cache enabled):        3.7 ms ± 143 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Using `SetAttribute` (app hidden, cache enabled):                     2.35 ms ± 362 μs per loop (mean ± std. dev. of 7 runs, 100 loops each)
+Execute `WriteChangesToDb`:                                           1.28 ms ± 232 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)</code></pre>
 </div>
 </div>
 <p>Write operations are the most computationally expensive. The choice between wrapper and native method has limited influence, whereas the application state again plays a major role. Enabling the write cache reduces execution time by roughly 50%. However, the overhead of calling <code>SetWriteCacheEnabled</code> and <code>WriteChangesToDb</code> makes this strategy most beneficial when writing larger batches of data.</p>
@@ -572,7 +584,7 @@ Execute `WriteChangesToDb`:                                           634 μs ±
 <section id="caching-return-values" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Caching Return Values</h1>
 <p>Caching refers to storing previously computed or frequently accessed data in a temporary storage layer so that subsequent requests can be served more efficiently. For example, the return value of a method without input arguments can be cached. This is appropriate only if the return value is invariant.</p>
-<div id="3599a366" class="cell" data-execution_count="8">
+<div id="76ecc956" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.caching <span class="im">import</span> cache_method</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> act_prj.get_unique_obj(<span class="vs">r"Network Model</span><span class="er">\</span><span class="vs">Network Data</span><span class="dv">\G</span><span class="vs">rid</span><span class="dv">\B</span><span class="vs">us 01"</span>)</span>
@@ -594,10 +606,10 @@ Execute `WriteChangesToDb`:                                           634 μs ±
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
 <span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Using `GetClassName`:                                                 34.5 ms ± 5.97 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
-Using `GetClassName` after caching:                                   109 ns ± 1.81 ns per loop (mean ± std. dev. of 7 runs, 10,000,000 loops each)
-Using `GetClassName` (app is hidden):                                 599 μs ± 17.1 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
-Using `GetClassName` after caching (app is hidden):                   106 ns ± 2.97 ns per loop (mean ± std. dev. of 7 runs, 10,000,000 loops each)</code></pre>
+<pre><code>Using `GetClassName`:                                                 86.7 ms ± 20.1 ms per loop (mean ± std. dev. of 7 runs, 10 loops each)
+Using `GetClassName` after caching:                                   132 ns ± 12 ns per loop (mean ± std. dev. of 7 runs, 10,000,000 loops each)
+Using `GetClassName` (app is hidden):                                 1.06 ms ± 66.1 μs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)
+Using `GetClassName` after caching (app is hidden):                   99.2 ns ± 3.22 ns per loop (mean ± std. dev. of 7 runs, 10,000,000 loops each)</code></pre>
 </div>
 </div>
 <p>Caching substantially reduces execution time. This approach improves readability compared to manually storing return values in intermediate variables and reusing them.</p>
@@ -697,12 +709,13 @@ Using `GetClassName` after caching (app is hidden):                   106 ns ± 
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/FraunhIEE-UniKassel-PowSysStability\.github\.io\/powfacpy\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -711,8 +724,69 @@ Using `GetClassName` after caching (app is hidden):                   106 ns ± 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -726,6 +800,7 @@ Using `GetClassName` after caching (app is hidden):                   106 ns ± 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -888,44 +963,54 @@ Using `GetClassName` after caching (app is hidden):                   106 ns ± 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1024,7 +1109,10 @@ Using `GetClassName` after caching (app is hidden):                   106 ns ± 
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../../docs/tutorials/database_interface.html" class="pagination-link" aria-label="Database Interface">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Database Interface</span>

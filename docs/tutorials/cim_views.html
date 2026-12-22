@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>CIM Views of Network Elements – powfacpy</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../docs/tutorials/database_interface.html" rel="next">
+<link href="../../docs/tutorials/cgmes_model_exchange.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-238b205182ba21db0b77350224ad2a95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">powfacpy</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../docs/tutorials/overview.html" aria-current="page"> 
+<span class="menu-text">Tutorials</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/docs/overview.html"> 
+<span class="menu-text">Docs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/api/api.html"> 
+<span class="menu-text">API</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../docs/tutorials/cim_views.html">CIM Views of Network Elements</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/getting_started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/dynamic_simulation_and_plotting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic Simulation and Plotting</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/dynamic_model_validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic Model Validation and Requirements Testing</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/dynamic_model_documentation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic Model Documentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/modelica_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Importing Modelica Models</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/dynamic_model_block_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Isolated Testing of Dynamic Model Blocks (DSL/Modelica)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/static_calc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Static Calculations</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/study_cases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Cases</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/parameter_studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Parameter Studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/dynamic_modal_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic Modal Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/network_matrices_and_pandapower_interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Network Matrices and Pandapower Interface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/topology_and_groupings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Topology and Groupings</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/digsilent_library.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Global DIgSILENT Library</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/template_models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dynamic Model Templates</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/subsystems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Subsystems</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cgmes_model_exchange.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">CGMES handling with model exchange interface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/cim_views.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">CIM Views of Network Elements</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/database_interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Database Interface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/tutorials/performance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A Word on Performance</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#synchronous-machines" id="toc-synchronous-machines" class="nav-link active" data-scroll-target="#synchronous-machines"><span class="header-section-number">1</span> Synchronous machines</a>
+  <ul class="collapse">
+  <li><a href="#generating-unit-regulating-control-and-dynamics" id="toc-generating-unit-regulating-control-and-dynamics" class="nav-link" data-scroll-target="#generating-unit-regulating-control-and-dynamics"><span class="header-section-number">1.1</span> Generating unit, regulating control and dynamics</a></li>
+  <li><a href="#machines-at-zero-dispatch" id="toc-machines-at-zero-dispatch" class="nav-link" data-scroll-target="#machines-at-zero-dispatch"><span class="header-section-number">1.2</span> Machines at zero dispatch</a></li>
+  </ul></li>
+  <li><a href="#attribute-metadata" id="toc-attribute-metadata" class="nav-link" data-scroll-target="#attribute-metadata"><span class="header-section-number">2</span> Attribute metadata</a></li>
+  <li><a href="#tables-of-many-elements" id="toc-tables-of-many-elements" class="nav-link" data-scroll-target="#tables-of-many-elements"><span class="header-section-number">3</span> Tables of many elements</a></li>
+  <li><a href="#converters-static-generators-and-pv-systems" id="toc-converters-static-generators-and-pv-systems" class="nav-link" data-scroll-target="#converters-static-generators-and-pv-systems"><span class="header-section-number">4</span> Converters: static generators and PV systems</a></li>
+  <li><a href="#terminals" id="toc-terminals" class="nav-link" data-scroll-target="#terminals"><span class="header-section-number">5</span> Terminals</a></li>
+  <li><a href="#two-winding-transformers" id="toc-two-winding-transformers" class="nav-link" data-scroll-target="#two-winding-transformers"><span class="header-section-number">6</span> Two-winding transformers</a></li>
+  <li><a href="#writing-values" id="toc-writing-values" class="nav-link" data-scroll-target="#writing-values"><span class="header-section-number">7</span> Writing values</a>
+  <ul class="collapse">
+  <li><a href="#shared-types" id="toc-shared-types" class="nav-link" data-scroll-target="#shared-types"><span class="header-section-number">7.1</span> Shared types</a></li>
+  </ul></li>
+  <li><a href="#sec-export" id="toc-sec-export" class="nav-link" data-scroll-target="#sec-export"><span class="header-section-number">8</span> Comparison with the CGMES export</a></li>
+  <li><a href="#scope-and-limitations" id="toc-scope-and-limitations" class="nav-link" data-scroll-target="#scope-and-limitations"><span class="header-section-number">9</span> Scope and limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">CIM Views of Network Elements</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The <a href="../../docs/tutorials/cgmes_model_exchange.html">CGMES model exchange tutorial</a> exports and imports whole grids. Often you only need some data of individual elements, but in the terms of the IEC Common Information Model (CIM) that CGMES is based on. For example, a grid-code compliance check may state its requirements in CIM attributes (<code>ratedS</code>, <code>nominalVoltage</code>, <code>maxQ</code>), or you may compare a <em>PowerFactory</em> model with data from another tool that speaks CIM.</p>
+<p>For this, the wrappers of <em>powfacpy</em> have a <code>cim</code> property, a <em>CIM view</em>. A view presents the <em>PowerFactory</em> element as an object of a CIM class:</p>
+<ul>
+<li><strong>CIM names</strong>: <code>ratedS</code> instead of <code>typ_id.sgn</code>, <code>p</code> instead of <code>pgini</code>.</li>
+<li><strong>CGMES units and conventions</strong>: MW, Mvar, MVA, kV, ohm, S. Powers are totals over parallel units and follow the CGMES load sign convention (positive from the network into the equipment).</li>
+<li><strong>Objects that <em>PowerFactory</em> does not have</strong>: CIM splits data that <em>PowerFactory</em> keeps on one element (or its type) into several objects, e.g.&nbsp;a machine’s <code>GeneratingUnit</code> and <code>RegulatingControl</code>, or a transformer’s two <code>PowerTransformerEnd</code>. The views provide these as further views on the same element.</li>
+<li><strong>Read and write</strong>: most attributes have setters that write the <em>PowerFactory</em> element.</li>
+<li><strong>Metadata</strong>: each attribute knows its CGMES profile, its unit and the <em>PowerFactory</em> attributes it is computed from.</li>
+</ul>
+<p>The mapping follows <em>PowerFactory</em>’s own CGMES 3.0 export, including its particular choices (e.g.&nbsp;where the impedance of a transformer is put). The test suite exports the test grids and compares every attribute of every view with the exported value. A view stores no data: every read goes to the <em>PowerFactory</em> object, so values are always current.</p>
+<p>These elements have views so far:</p>
+<div id="tbl-cimViews" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cimViews-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
+</figcaption>
+<div aria-describedby="tbl-cimViews-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><em>PowerFactory</em></th>
+<th><em>powfacpy</em> wrapper</th>
+<th><code>.cim</code> view</th>
+<th>Further views</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ElmSym</code></td>
+<td><code>SynchronousMachine</code></td>
+<td><code>SynchronousMachine</code></td>
+<td><code>GeneratingUnit</code> (e.g.&nbsp;<code>ThermalGeneratingUnit</code>), <code>RegulatingControl</code>, <code>SynchronousMachineDynamics</code></td>
+</tr>
+<tr class="even">
+<td><code>ElmGenstat</code></td>
+<td><code>StaticGenerator</code></td>
+<td><code>PowerElectronicsConnection</code></td>
+<td><code>PowerElectronicsUnit</code> (<code>PhotoVoltaicUnit</code>, <code>PowerElectronicsWindUnit</code>, <code>BatteryUnit</code>), <code>RegulatingControl</code></td>
+</tr>
+<tr class="odd">
+<td><code>ElmPvsys</code></td>
+<td><code>PVSystem</code></td>
+<td><code>PowerElectronicsConnection</code></td>
+<td><code>PhotoVoltaicUnit</code>, <code>RegulatingControl</code></td>
+</tr>
+<tr class="even">
+<td><code>ElmTerm</code></td>
+<td><code>Terminal</code></td>
+<td><code>ConnectivityNode</code></td>
+<td><code>BaseVoltage</code>, <code>BusbarSection</code> or <code>Junction</code>, <code>VoltageLimit</code></td>
+</tr>
+<tr class="odd">
+<td><code>ElmTr2</code></td>
+<td><code>TransformerTwoWinding</code></td>
+<td><code>PowerTransformer</code></td>
+<td><code>PowerTransformerEnd</code>, <code>RatioTapChanger</code>, <code>TapChangerControl</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>We use the 39-bus New England system with distributed energy resources (<code>39_bus_with_der</code>), which has synchronous machines, wind and PV converters, a battery, terminals and transformers. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).</p>
+<div id="0632c276" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="vs">r"</span><span class="dv">..</span><span class="ch">\.</span><span class="dv">.\s</span><span class="vs">ettings_local</span><span class="dv">.</span><span class="vs">json"</span>) <span class="im">as</span> settings_file:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    SETTINGS <span class="op">=</span> json.load(settings_file)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>sys.path.append(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    SETTINGS[<span class="st">"local path to PowerFactory application"</span>] <span class="co"># e.g. r"C:\Program Files\DIgSILENT\PowerFactory 2026 SP3\Python\3.13"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Get the PF app</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> powerfactory</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.base.active_project <span class="im">import</span> ActiveProject</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>app <span class="op">=</span> powerfactory.GetApplication()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>app.Show()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>act_prj <span class="op">=</span> ActiveProject(app)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Copy the project, so that the changes of this tutorial leave the original untouched</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>powfacpy_folder <span class="op">=</span> act_prj.get_unique_obj(</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    SETTINGS[<span class="st">"path to powfacpy folder in PowerFactory database"</span>],</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    parent_folder<span class="op">=</span>app.GetCurrentUser(),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    include_subfolders<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>project <span class="op">=</span> act_prj.copy_single_obj(</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    act_prj.get_unique_obj(<span class="st">"39_bus_with_der"</span>, parent_folder<span class="op">=</span>powfacpy_folder, include_subfolders<span class="op">=</span><span class="va">False</span>),</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    powfacpy_folder,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    new_name<span class="op">=</span><span class="st">"tutorial_cim_views"</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>project.Activate()</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elements(pattern: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The calculation-relevant elements matching `pattern` (e.g. "*.ElmSym"), by name."""</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {obj.loc_name: obj <span class="cf">for</span> obj <span class="kw">in</span> act_prj.get_calc_relevant_obj(pattern)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="synchronous-machines" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Synchronous machines</h1>
+<p>Wrap an <code>ElmSym</code> in a <code>SynchronousMachine</code> and get its view with <code>cim</code>:</p>
+<div id="7a4878f1" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy <span class="im">import</span> cim</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.sym <span class="im">import</span> SynchronousMachine</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>machines <span class="op">=</span> elements(<span class="st">"*.ElmSym"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>coal_plant <span class="op">=</span> SynchronousMachine(machines[<span class="st">"ST_Coal_01"</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>machine <span class="op">=</span> coal_plant.cim</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>machine</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>&lt;cim.SynchronousMachine of 'ST_Coal_01'&gt;</code></pre>
+</div>
+</div>
+<p>The view is a <code>cim.SynchronousMachine</code>. It is a different class from the wrapper <code>SynchronousMachine</code>, but has the same name because it is named after the CIM class. Its attributes have CIM names:</p>
+<div id="60b3181e" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>machine.ratedS, machine.ratedU, machine.p, machine.q, machine.<span class="bu">type</span>, machine.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>(300.0, 16.5, -255.0, 0.0, 'generator', 'generator')</code></pre>
+</div>
+</div>
+<p>The plant feeds active power into the network, so <code>p</code> is negative (load sign convention). <code>ratedS</code> is the rated apparent power of the machine type, times the number of parallel machines. <code>to_dict</code> collects all attributes:</p>
+<div id="af16dfca" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>{'mRID': None,
+ 'name': 'ST_Coal_01',
+ 'inService': True,
+ 'controlEnabled': True,
+ 'ratedS': 300.0,
+ 'ratedU': 16.5,
+ 'ratedPowerFactor': 0.8500000238418579,
+ 'p': -255.0,
+ 'q': 0.0,
+ 'type': 'generator',
+ 'operatingMode': 'generator',
+ 'referencePriority': 0,
+ 'maxQ': 180.0,
+ 'minQ': -150.0}</code></pre>
+</div>
+</div>
+<p><code>mRID</code> is <code>None</code> here: <em>PowerFactory</em> assigns the CIM identifier (<code>cimRdfId</code>) of an element at its first CGMES export (see <a href="#sec-export" class="quarto-xref">Section&nbsp;8</a>). <em>PowerFactory</em> stores many values in single precision, hence digits like <code>0.8500000238418579</code>.</p>
+<section id="generating-unit-regulating-control-and-dynamics" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="generating-unit-regulating-control-and-dynamics"><span class="header-section-number">1.1</span> Generating unit, regulating control and dynamics</h2>
+<p>In CIM, a synchronous machine belongs to a <code>GeneratingUnit</code>, which has the operating limits. <em>PowerFactory</em> keeps these data on the machine element, so the generating unit is a view on the same <code>ElmSym</code>. Its CIM class depends on the plant category (<code>aCategory</code>): the coal plant is exported as a <code>ThermalGeneratingUnit</code>.</p>
+<div id="c57fe0a8" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>unit <span class="op">=</span> machine.GeneratingUnit</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>unit.cim_class, unit.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>('ThermalGeneratingUnit',
+ {'mRID': None,
+  'name': 'ST_Coal_01',
+  'inService': True,
+  'maxOperatingP': 255.0,
+  'minOperatingP': 0.0})</code></pre>
+</div>
+</div>
+<p>The <code>RegulatingControl</code> describes the local controller: here voltage control with a target in kV (the voltage setpoint <code>usetp</code> times the nominal voltage of the terminal). It is <code>None</code> for a machine with constant reactive power.</p>
+<div id="d421cda3" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>machine.RegulatingControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<pre><code>{'mRID': None,
+ 'name': 'ST_Coal_01',
+ 'mode': 'voltage',
+ 'enabled': True,
+ 'discrete': False,
+ 'targetValue': 17.283750236034393,
+ 'targetValueUnitMultiplier': 'k'}</code></pre>
+</div>
+</div>
+<p>The dynamic model (DY profile) comes from the machine type. Its name is that of the machine’s composite model, as in <em>PowerFactory</em>’s export:</p>
+<div id="ee402b26" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>machine.SynchronousMachineDynamics.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>{'mRID': None,
+ 'name': 'control_ST_Coal_01',
+ 'enabled': True,
+ 'inertia': 3.999999761581421,
+ 'statorLeakageReactance': 0.172,
+ 'statorResistance': 0.0,
+ 'rotorType': 'roundRotor',
+ 'xDirectSync': 2.0,
+ 'xDirectTrans': 0.30000001192092896,
+ 'xDirectSubtrans': 0.20000000298023224,
+ 'xQuadSync': 2.0,
+ 'xQuadTrans': 0.30000001192092896,
+ 'xQuadSubtrans': 0.20000000298023224,
+ 'tpdo': 6.666669845581055,
+ 'tppdo': 0.07500000298023224,
+ 'tpqo': 6.666669845581055,
+ 'tppqo': 0.07500000298023224}</code></pre>
+</div>
+</div>
+</section>
+<section id="machines-at-zero-dispatch" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="machines-at-zero-dispatch"><span class="header-section-number">1.2</span> Machines at zero dispatch</h2>
+<p>In this project, many of the original 39-bus machines are idle (their power is now provided by the converters). The view reports what <em>PowerFactory</em> exports for them: a machine that may run at zero active power is a <code>"generatorOrCondenser"</code>, and while it is idle it runs in <code>"condenser"</code> mode.</p>
+<div id="ac8c753d" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>idle <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>]).cim</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>idle.<span class="bu">type</span>, idle.operatingMode, idle.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>('generatorOrCondenser', 'condenser', 0.0)</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="attribute-metadata" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Attribute metadata</h1>
+<p>Each attribute of a view is a <code>CimAttribute</code>. It is a property that also knows its CGMES profile, its unit and the <em>PowerFactory</em> attributes it is computed from (<code>source</code>). <code>qualified_name</code> is the name used in CGMES files: the CIM class that declares the attribute, a dot, and the attribute name. <code>cim_attributes()</code> lists the attributes of a view class:</p>
+<div id="4df64a33" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        {</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"qualified name"</span>: attribute.qualified_name,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"profile"</span>: attribute.profile,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"unit"</span>: attribute.unit,</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"writable"</span>: attribute.writable,</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"source"</span>: attribute.source,</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> attribute <span class="kw">in</span> cim.SynchronousMachine.cim_attributes().values()</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">qualified name</th>
+<th data-quarto-table-cell-role="th">profile</th>
+<th data-quarto-table-cell-role="th">unit</th>
+<th data-quarto-table-cell-role="th">writable</th>
+<th data-quarto-table-cell-role="th">source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>IdentifiedObject.mRID</td>
+<td>EQ</td>
+<td>None</td>
+<td>False</td>
+<td>cimRdfId[0]</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>IdentifiedObject.name</td>
+<td>EQ</td>
+<td>None</td>
+<td>True</td>
+<td>loc_name</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Equipment.inService</td>
+<td>SSH</td>
+<td>None</td>
+<td>True</td>
+<td>not outserv</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>RegulatingCondEq.controlEnabled</td>
+<td>SSH</td>
+<td>None</td>
+<td>False</td>
+<td>av_mode != 'constq'</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>RotatingMachine.ratedS</td>
+<td>EQ</td>
+<td>MVA</td>
+<td>True</td>
+<td>typ_id.sgn * ngnum</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>RotatingMachine.ratedU</td>
+<td>EQ</td>
+<td>kV</td>
+<td>True</td>
+<td>typ_id.ugn</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>RotatingMachine.ratedPowerFactor</td>
+<td>EQ</td>
+<td>None</td>
+<td>True</td>
+<td>typ_id.cosn</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>RotatingMachine.p</td>
+<td>SSH</td>
+<td>MW</td>
+<td>True</td>
+<td>-pgini_a * ngnum (generator), pgini_a * ngnum ...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>RotatingMachine.q</td>
+<td>SSH</td>
+<td>Mvar</td>
+<td>True</td>
+<td>-qgini_a * ngnum (motor: qgini_a * ngnum)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>SynchronousMachine.type</td>
+<td>EQ</td>
+<td>None</td>
+<td>False</td>
+<td>i_mot, Pmin_uc, outServPzero</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>SynchronousMachine.operatingMode</td>
+<td>SSH</td>
+<td>None</td>
+<td>True</td>
+<td>i_mot, pgini_a</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>SynchronousMachine.referencePriority</td>
+<td>SSH</td>
+<td>None</td>
+<td>True</td>
+<td>ip_ctrl</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>SynchronousMachine.maxQ</td>
+<td>EQ</td>
+<td>Mvar</td>
+<td>True</td>
+<td>cQ_max * ngnum</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>SynchronousMachine.minQ</td>
+<td>EQ</td>
+<td>Mvar</td>
+<td>True</td>
+<td>cQ_min * ngnum</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><code>to_dict</code> can filter by profile and use the qualified names, e.g.&nbsp;to collect the steady state hypothesis (SSH) values of a machine:</p>
+<div id="812c9d8d" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict(profile<span class="op">=</span><span class="st">"SSH"</span>, qualified<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>{'Equipment.inService': True,
+ 'RegulatingCondEq.controlEnabled': True,
+ 'RotatingMachine.p': -255.0,
+ 'RotatingMachine.q': 0.0,
+ 'SynchronousMachine.operatingMode': 'generator',
+ 'SynchronousMachine.referencePriority': 0}</code></pre>
+</div>
+</div>
+</section>
+<section id="tables-of-many-elements" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Tables of many elements</h1>
+<p>Views make it easy to tabulate a fleet in CIM terms. <em>PowerFactory</em> does not export elements that are not connected to the network (here the replaced wind machines), so we skip them as well:</p>
+<div id="62fd56b4" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm_sym <span class="kw">in</span> machines.values():</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm_sym.bus1 <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        view <span class="op">=</span> SynchronousMachine(elm_sym).cim</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        rows.append(</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>            {</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">**</span>view.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>),</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                <span class="st">"unit class"</span>: view.GeneratingUnit.cim_class,</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"maxOperatingP"</span>: view.GeneratingUnit.maxOperatingP,</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"p"</span>: view.p,</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">"control"</span>: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).drop(columns<span class="op">=</span><span class="st">"mRID"</span>).set_index(<span class="st">"name"</span>).sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ratedS</th>
+<th data-quarto-table-cell-role="th">ratedU</th>
+<th data-quarto-table-cell-role="th">ratedPowerFactor</th>
+<th data-quarto-table-cell-role="th">type</th>
+<th data-quarto-table-cell-role="th">maxQ</th>
+<th data-quarto-table-cell-role="th">minQ</th>
+<th data-quarto-table-cell-role="th">unit class</th>
+<th data-quarto-table-cell-role="th">maxOperatingP</th>
+<th data-quarto-table-cell-role="th">p</th>
+<th data-quarto-table-cell-role="th">control</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CC_NG_01</th>
+<td>450.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>315.000000</td>
+<td>-225.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>382.5</td>
+<td>-382.500000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CC_NG_02</th>
+<td>400.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>280.000000</td>
+<td>-200.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>340.0</td>
+<td>-340.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CC_NG_03</th>
+<td>400.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>280.000000</td>
+<td>-200.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>340.0</td>
+<td>-340.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CC_NG_04</th>
+<td>400.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>240.000015</td>
+<td>-200.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>340.0</td>
+<td>-340.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CT_NG_01</th>
+<td>300.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>210.000000</td>
+<td>-150.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>255.0</td>
+<td>-85.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">CT_Oil_01</th>
+<td>350.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>245.000000</td>
+<td>-175.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>297.5</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">CT_Oil_02</th>
+<td>300.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>180.000000</td>
+<td>-150.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>255.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Exchange_01</th>
+<td>10000.0</td>
+<td>345.0</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>7000.000000</td>
+<td>-7000.000000</td>
+<td>GeneratingUnit</td>
+<td>8500.0</td>
+<td>-2496.263428</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">G 01</th>
+<td>10000.0</td>
+<td>345.0</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>7000.000000</td>
+<td>-3000.000000</td>
+<td>GeneratingUnit</td>
+<td>8500.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">G 02</th>
+<td>700.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>490.000000</td>
+<td>-210.000015</td>
+<td>NuclearGeneratingUnit</td>
+<td>595.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">G 03</th>
+<td>800.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>560.000000</td>
+<td>-240.000015</td>
+<td>NuclearGeneratingUnit</td>
+<td>680.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">G 04</th>
+<td>800.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>560.000000</td>
+<td>-240.000015</td>
+<td>ThermalGeneratingUnit</td>
+<td>680.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">G 05</th>
+<td>600.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>420.000000</td>
+<td>-180.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>510.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">G 06</th>
+<td>800.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>560.000000</td>
+<td>-240.000015</td>
+<td>NuclearGeneratingUnit</td>
+<td>680.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">G 07</th>
+<td>700.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>490.000000</td>
+<td>-210.000015</td>
+<td>ThermalGeneratingUnit</td>
+<td>595.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">G 08</th>
+<td>700.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>490.000000</td>
+<td>-210.000015</td>
+<td>NuclearGeneratingUnit</td>
+<td>595.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">G 09</th>
+<td>1000.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>700.000000</td>
+<td>-300.000000</td>
+<td>NuclearGeneratingUnit</td>
+<td>850.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">G 10</th>
+<td>1000.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generatorOrCondenser</td>
+<td>600.000000</td>
+<td>-500.000000</td>
+<td>HydroGeneratingUnit</td>
+<td>850.0</td>
+<td>0.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ST_Coal_01</th>
+<td>300.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>180.000000</td>
+<td>-150.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>255.0</td>
+<td>-255.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">ST_NG_01</th>
+<td>300.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>210.000000</td>
+<td>-150.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>255.0</td>
+<td>-85.000000</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">ST_NG_02</th>
+<td>300.0</td>
+<td>16.5</td>
+<td>0.85</td>
+<td>generator</td>
+<td>210.000000</td>
+<td>-150.000000</td>
+<td>ThermalGeneratingUnit</td>
+<td>255.0</td>
+<td>-49.183216</td>
+<td>voltage</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="converters-static-generators-and-pv-systems" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Converters: static generators and PV systems</h1>
+<p>Static generators (<code>ElmGenstat</code>) and PV systems (<code>ElmPvsys</code>) are both exported as a <code>PowerElectronicsConnection</code>. The unit behind the converter (<code>PowerElectronicsUnit</code>) depends on the plant category: a <code>PowerElectronicsWindUnit</code> for wind, a <code>PhotoVoltaicUnit</code> for PV, a <code>BatteryUnit</code> for storage. For other categories <em>PowerFactory</em> exports no unit, and the view returns <code>None</code>.</p>
+<div id="0e6fffa7" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.genstat <span class="im">import</span> StaticGenerator</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.pvsys <span class="im">import</span> PVSystem</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>static_generators <span class="op">=</span> elements(<span class="st">"*.ElmGenstat"</span>)</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>wind <span class="op">=</span> StaticGenerator(static_generators[<span class="st">"Gen Wind 08_stat"</span>]).cim</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>wind.to_dict(), wind.PowerElectronicsUnit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<pre><code>({'mRID': None,
+  'name': 'Gen Wind 08_stat',
+  'inService': True,
+  'controlEnabled': True,
+  'ratedS': 200.0,
+  'ratedU': 16.5,
+  'maxQ': 140.0,
+  'minQ': -100.0,
+  'p': -17.95975112915039,
+  'q': 0.0},
+ &lt;cim.PowerElectronicsWindUnit of 'Gen Wind 08_stat'&gt;)</code></pre>
+</div>
+</div>
+<p>A static generator of the storage category (<code>aCategory</code> “stor”) gets a <code>BatteryUnit</code>, whose <code>batteryState</code> follows the sign of the dispatch (“discharging”, “charging”, or “empty” at zero power).</p>
+<p><code>ElmPvsys</code> stores its powers in kW, kvar and kVA. The view converts them to MW, Mvar and MVA:</p>
+<div id="63c5610f" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pv_system <span class="op">=</span> PVSystem(elements(<span class="st">"*.ElmPvsys"</span>)[<span class="st">"PV_05"</span>])</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pv_system.sgn, pv_system.cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>(180000.0, 180.0)</code></pre>
+</div>
+</div>
+<p>A table of all converters:</p>
+<div id="dab96a56" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    converters <span class="op">=</span> [StaticGenerator(obj) <span class="cf">for</span> obj <span class="kw">in</span> static_generators.values()] <span class="op">+</span> [</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        PVSystem(obj) <span class="cf">for</span> obj <span class="kw">in</span> elements(<span class="st">"*.ElmPvsys"</span>).values()</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        [</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>            {</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>                <span class="st">"name"</span>: view.name,</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>                <span class="st">"unit"</span>: view.PowerElectronicsUnit.cim_class <span class="cf">if</span> view.PowerElectronicsUnit <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>                <span class="st">"ratedS"</span>: view.ratedS,</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"p"</span>: view.p,</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"q"</span>: view.q,</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">"control"</span>: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> view <span class="kw">in</span> (converter.cim <span class="cf">for</span> converter <span class="kw">in</span> converters)</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    ).set_index(<span class="st">"name"</span>).sort_index()</span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">unit</th>
+<th data-quarto-table-cell-role="th">ratedS</th>
+<th data-quarto-table-cell-role="th">p</th>
+<th data-quarto-table-cell-role="th">q</th>
+<th data-quarto-table-cell-role="th">control</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gen Wind 06_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>120.0</td>
+<td>-14.614066</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Gen Wind 07_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>180.0</td>
+<td>-5.410680</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gen Wind 08_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
+<td>-17.959751</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Gen Wind 09_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>120.0</td>
+<td>-10.702043</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gen Wind 10_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>80.0</td>
+<td>-6.914585</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_01</th>
+<td>PhotoVoltaicUnit</td>
+<td>150.0</td>
+<td>-77.774953</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_02</th>
+<td>PhotoVoltaicUnit</td>
+<td>90.0</td>
+<td>-41.676633</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_03</th>
+<td>PhotoVoltaicUnit</td>
+<td>60.0</td>
+<td>-31.109982</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_04</th>
+<td>PhotoVoltaicUnit</td>
+<td>100.0</td>
+<td>-46.025215</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_05</th>
+<td>PhotoVoltaicUnit</td>
+<td>180.0</td>
+<td>-83.353266</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_06</th>
+<td>PhotoVoltaicUnit</td>
+<td>120.0</td>
+<td>-31.838619</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_07</th>
+<td>PhotoVoltaicUnit</td>
+<td>150.0</td>
+<td>-78.775945</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_08</th>
+<td>PhotoVoltaicUnit</td>
+<td>60.0</td>
+<td>-28.052148</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_09</th>
+<td>PhotoVoltaicUnit</td>
+<td>100.0</td>
+<td>-47.031094</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_10</th>
+<td>PhotoVoltaicUnit</td>
+<td>180.0</td>
+<td>-94.531133</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_11</th>
+<td>PhotoVoltaicUnit</td>
+<td>120.0</td>
+<td>-32.342480</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_12</th>
+<td>PhotoVoltaicUnit</td>
+<td>90.0</td>
+<td>-42.327984</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PV_13</th>
+<td>PhotoVoltaicUnit</td>
+<td>220.0</td>
+<td>-115.797742</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PV_14</th>
+<td>PhotoVoltaicUnit</td>
+<td>380.0</td>
+<td>-178.154875</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Wind_01_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>150.0</td>
+<td>-7.861206</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Wind_02_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
+<td>-14.988807</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Wind_03_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>90.0</td>
+<td>-60.986534</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Wind_04_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
+<td>-133.371414</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Wind_05_stat</th>
+<td>PowerElectronicsWindUnit</td>
+<td>160.0</td>
+<td>-12.697946</td>
+<td>0.0</td>
+<td>voltage</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="terminals" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Terminals</h1>
+<p>A terminal (<code>ElmTerm</code>) is exported as a <code>ConnectivityNode</code>, together with its base voltage, the busbar section or junction it represents (<code>Connector</code>, by its usage <code>iUsage</code>), and its voltage limits. Here is the terminal of the coal plant (<code>terminal</code> of the machine wrapper):</p>
+<div id="6a5e0cb4" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.term <span class="im">import</span> Terminal</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> Terminal(coal_plant.terminal)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>node <span class="op">=</span> terminal.cim</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>node.name, node.BaseVoltage.to_dict(), node.Connector</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<pre><code>('Bus 30.2',
+ {'mRID': None, 'name': '16.50 kV', 'nominalVoltage': 16.5},
+ &lt;cim.BusbarSection of 'Bus 30.2'&gt;)</code></pre>
+</div>
+</div>
+<p>The voltage limits are in kV. Like <em>PowerFactory</em>’s export, the view always has the high limit (<code>vmax</code>) and has the low limit only if a minimum voltage <code>vmin</code> is set. Internal nodes have no limits.</p>
+<div id="14bc0f16" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>[limit.to_dict() <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>[{'mRID': None,
+  'name': 'high limit for Bus 30.2',
+  'normalValue': 17.32499921321869,
+  'value': 17.32499921321869}]</code></pre>
+</div>
+</div>
+<p>Wrappers pass <em>PowerFactory</em> attributes through, so we can set <code>vmin</code> on the wrapper. Then the low limit appears:</p>
+<div id="f543c145" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    terminal.vmin <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>[(limit.direction, limit.value) <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>[('high', 17.32499921321869), ('low', 15.674999803304672)]</code></pre>
+</div>
+</div>
+</section>
+<section id="two-winding-transformers" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Two-winding transformers</h1>
+<p>A two-winding transformer (<code>ElmTr2</code>) is a <code>PowerTransformer</code> with two <code>PowerTransformerEnd</code>: end 1 on the HV side, end 2 on the LV side.</p>
+<div id="887d480f" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.tr2 <span class="im">import</span> TransformerTwoWinding</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>transformer <span class="op">=</span> TransformerTwoWinding(elements(<span class="st">"*.ElmTr2"</span>)[<span class="st">"Trf 11 - 12"</span>])</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>hv_end, lv_end <span class="op">=</span> transformer.cim.PowerTransformerEnd</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([hv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>), lv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>)]).set_index(<span class="st">"endNumber"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mRID</th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">ratedS</th>
+<th data-quarto-table-cell-role="th">ratedU</th>
+<th data-quarto-table-cell-role="th">connectionKind</th>
+<th data-quarto-table-cell-role="th">r</th>
+<th data-quarto-table-cell-role="th">x</th>
+<th data-quarto-table-cell-role="th">g</th>
+<th data-quarto-table-cell-role="th">b</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">endNumber</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>None</td>
+<td>Trf 11 - 12</td>
+<td>300.0</td>
+<td>345.0</td>
+<td>Yn</td>
+<td>1.9044</td>
+<td>51.775853</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>None</td>
+<td>Trf 11 - 12</td>
+<td>300.0</td>
+<td>138.0</td>
+<td>Y</td>
+<td>0.0000</td>
+<td>0.000000</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>As in <em>PowerFactory</em>’s export, the series impedance (<code>r</code>, <code>x</code>) and the magnetising admittance (<code>g</code>, <code>b</code>) of the whole transformer are on end 1. They are in ohm and siemens, referred to the HV rated voltage. End 2 has zeros. The transformer type of this project has no magnetising data, so <code>g</code> and <code>b</code> are 0.</p>
+<p>The tap changer sits on the end given by the type’s tap side, here the LV side. A transformer without tap changer, or with a single tap position, has none.</p>
+<div id="f095641d" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>tap_changer <span class="op">=</span> lv_end.RatioTapChanger</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>tap_changer.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<pre><code>{'mRID': None,
+ 'name': 'Trf 11 - 12',
+ 'highStep': 1,
+ 'lowStep': -1,
+ 'neutralStep': 0,
+ 'neutralU': 138.0,
+ 'normalStep': 1,
+ 'ltcFlag': False,
+ 'controlEnabled': False,
+ 'step': 1,
+ 'stepVoltageIncrement': 0.6000000238418579}</code></pre>
+</div>
+</div>
+<p><code>TapChangerControl</code> exists only while automatic tap changing is on. Switching it on through the view sets <code>ntrcn</code> of the transformer. The control then regulates the voltage at the HV side (<code>t2ldc</code>): the target is the setpoint <code>usetp</code> times the nominal voltage, and the deadband is the width of the voltage band (<code>usp_low</code> to <code>usp_up</code>), both in kV.</p>
+<div id="5e9298a2" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    tap_changer.controlEnabled <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>tap_changer.TapChangerControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>{'mRID': None,
+ 'name': 'Trf 11 - 12',
+ 'mode': 'voltage',
+ 'enabled': True,
+ 'discrete': True,
+ 'targetValue': 345.0,
+ 'targetValueUnitMultiplier': 'k',
+ 'targetDeadband': 6.899993419647217}</code></pre>
+</div>
+</div>
+</section>
+<section id="writing-values" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Writing values</h1>
+<p>Most attributes have setters (see <code>writable</code> in the metadata). They take values in CIM terms and convert them to the <em>PowerFactory</em> attributes. Setting the active power of the idle machine <code>G 04</code> writes its dispatch <code>pgini</code>: 500 MW of generation is <code>p = -500</code> in the load sign convention.</p>
+<div id="c4f3a511" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>g04 <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>])</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    g04.cim.p <span class="op">=</span> <span class="op">-</span><span class="fl">500.0</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>g04.pgini, g04.cim.p, g04.cim.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<pre><code>(500.0, -500.0, 'generator')</code></pre>
+</div>
+</div>
+<p>The views read the <em>actual</em> dispatch: the input value with characteristics applied (<code>pgini_a</code>). This is what <em>PowerFactory</em> exports. The coal plant has a characteristic on its dispatch, so writing <code>p</code> changes the input <code>pgini</code>, but the view still shows the value of the characteristic:</p>
+<div id="f95b5e77" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    machine.p <span class="op">=</span> <span class="op">-</span><span class="fl">100.0</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>coal_plant.pgini, coal_plant.pgini_a, machine.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<pre><code>(100.0, 255.0, -255.0)</code></pre>
+</div>
+</div>
+<section id="shared-types" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="shared-types"><span class="header-section-number">7.1</span> Shared types</h2>
+<p>Rated data (<code>ratedS</code>, <code>ratedU</code>, the dynamic parameters, the impedance of a transformer) live on the element’s type. Several elements may share that type, and changing it would change all of them. The setters therefore raise an error for a shared type:</p>
+<div id="6b224dfc" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.exceptions <span class="im">import</span> PFInterfaceError</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> PFInterfaceError <span class="im">as</span> error:</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(error)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The type 'Gen Type 05' of 'ST_Coal_01' is shared with 4 other element(s) (CT_NG_01, CT_Oil_02, ST_NG_01, ST_NG_02). Pass copy_shared_type=True to give this element a private copy of its type first.</code></pre>
+</div>
+</div>
+<p><code>make_type_private</code> gives the element its own copy of the type. The other machines keep the original:</p>
+<div id="a33776fb" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    coal_plant.make_type_private()</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>machine.ratedS, coal_plant.typ_id.loc_name, SynchronousMachine(machines[<span class="st">"ST_NG_01"</span>]).cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>(350.0, 'Gen Type 05 (ST_Coal_01)', 300.0)</code></pre>
+</div>
+</div>
+<p>The type of the transformer <code>Trf 11 - 12</code> is not shared, so its impedance can be set directly. The setter writes the per-unit reactance <code>x1pu</code> of the type:</p>
+<div id="f29dfbca" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    hv_end.x <span class="op">=</span> <span class="fl">50.0</span></span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>hv_end.x, transformer.typ_id.x1pu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<pre><code>(50.00000735744834, 0.12602396309375763)</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>With <em>PowerFactory</em> 2026, the impedance of a two-winding transformer type is stored as <code>r1pu</code> and <code>x1pu</code>. Writing the short-circuit voltage <code>uktr</code> has no effect, and writing the copper losses <code>pcutr</code> corrupts the stored impedance. The setters of the views (and <code>TransformerTwoWinding.set_rated_apparent_power</code>) therefore write <code>r1pu</code> and <code>x1pu</code> only, and check that <em>PowerFactory</em> kept the value.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-export" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Comparison with the CGMES export</h1>
+<p>Let us check the views against <em>PowerFactory</em>’s own export. We export the equipment (EQ) and steady state hypothesis (SSH) profiles as XML files, using the <a href="../../docs/tutorials/cgmes_model_exchange.html">model exchange interface</a>:</p>
+<div id="e7862f78" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.model_exchange <span class="im">import</span> CGMES</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>OUTPUT_PATH <span class="op">=</span> os.path.abspath(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="er">\</span><span class="vs">cim_views"</span>)</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>os.makedirs(OUTPUT_PATH, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    CGMES(app).cgmes_export(OUTPUT_PATH, selected_profiles<span class="op">=</span><span class="st">"eq ssh"</span>, as_zip<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Info: The CGMES export can trigger error messages in the PowerFactory output window, but these do not usually affect the correctness of the exported data.</code></pre>
+</div>
+</div>
+<p>The export has assigned the mRID of the machine:</p>
+<div id="59d0e718" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>machine.mRID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<pre><code>'a8890544-11fa-45fa-a983-070098b66241'</code></pre>
+</div>
+</div>
+<p>A small reader collects the values that the export contains for an mRID from all profiles, keyed by qualified name:</p>
+<div id="c87df29f" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xml.etree.ElementTree <span class="im">as</span> ET</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>RDF <span class="op">=</span> <span class="st">"{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"</span></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> exported_values(folder: <span class="bu">str</span>, mrid: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>]:</span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The values exported for the object `mrid` in the CGMES XML files of `folder`, by qualified name. References give the referenced mRID, enumerations their literal."""</span></span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> {}</span>
+<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> path <span class="kw">in</span> Path(folder).glob(<span class="st">"*.xml"</span>):</span>
+<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> element <span class="kw">in</span> ET.parse(path).getroot():</span>
+<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>            identifier <span class="op">=</span> element.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">ID"</span>) <span class="kw">or</span> element.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">about"</span>) <span class="kw">or</span> <span class="st">""</span></span>
+<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> identifier.lstrip(<span class="st">"#_"</span>) <span class="op">!=</span> mrid:</span>
+<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
+<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> prop <span class="kw">in</span> element:</span>
+<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>                name <span class="op">=</span> prop.tag.rsplit(<span class="st">"}"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a>                resource <span class="op">=</span> prop.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">resource"</span>)</span>
+<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> resource <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> prop.text</span>
+<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elif</span> resource.startswith(<span class="st">"#"</span>):</span>
+<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> resource.lstrip(<span class="st">"#_"</span>)</span>
+<span id="cb50-22"><a href="#cb50-22" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span>:</span>
+<span id="cb50-23"><a href="#cb50-23" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> resource.rsplit(<span class="st">"."</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb50-24"><a href="#cb50-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The view of the coal plant and the exported machine side by side, including the changed rating and the active power from the characteristic:</p>
+<div id="b2ff9503" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>exported_machine <span class="op">=</span> exported_values(OUTPUT_PATH, machine.mRID)</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>view_values <span class="op">=</span> machine.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: view_values, <span class="st">"export"</span>: {name: exported_machine.get(name) <span class="cf">for</span> name <span class="kw">in</span> view_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">view</th>
+<th data-quarto-table-cell-role="th">export</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IdentifiedObject.mRID</th>
+<td>a8890544-11fa-45fa-a983-070098b66241</td>
+<td>a8890544-11fa-45fa-a983-070098b66241</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IdentifiedObject.name</th>
+<td>ST_Coal_01</td>
+<td>ST_Coal_01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Equipment.inService</th>
+<td>True</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">RegulatingCondEq.controlEnabled</th>
+<td>True</td>
+<td>true</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">RotatingMachine.ratedS</th>
+<td>350.0</td>
+<td>350</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">RotatingMachine.ratedU</th>
+<td>16.5</td>
+<td>16.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">RotatingMachine.ratedPowerFactor</th>
+<td>0.85</td>
+<td>0.85</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">RotatingMachine.p</th>
+<td>-255.0</td>
+<td>-255</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">RotatingMachine.q</th>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">SynchronousMachine.type</th>
+<td>generator</td>
+<td>generator</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">SynchronousMachine.operatingMode</th>
+<td>generator</td>
+<td>generator</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">SynchronousMachine.referencePriority</th>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">SynchronousMachine.maxQ</th>
+<td>210.000015</td>
+<td>210</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">SynchronousMachine.minQ</th>
+<td>-175.0</td>
+<td>-175</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The generating unit is a separate object in the export. Its mRID is derived by <em>PowerFactory</em> during the export, so the view’s <code>mRID</code> is <code>None</code>. We find the exported unit through the machine’s reference:</p>
+<div id="91d0d19d" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>exported_unit <span class="op">=</span> exported_values(OUTPUT_PATH, exported_machine[<span class="st">"RotatingMachine.GeneratingUnit"</span>])</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>unit_values <span class="op">=</span> machine.GeneratingUnit.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: unit_values, <span class="st">"export"</span>: {name: exported_unit.get(name) <span class="cf">for</span> name <span class="kw">in</span> unit_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">view</th>
+<th data-quarto-table-cell-role="th">export</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">IdentifiedObject.mRID</th>
+<td>None</td>
+<td>edfddd9f-0c76-0d18-e07c-dbeb643f33b4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">IdentifiedObject.name</th>
+<td>ST_Coal_01</td>
+<td>ST_Coal_01</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Equipment.inService</th>
+<td>True</td>
+<td>true</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">GeneratingUnit.maxOperatingP</th>
+<td>255.0</td>
+<td>255</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">GeneratingUnit.minOperatingP</th>
+<td>0.0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="scope-and-limitations" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Scope and limitations</h1>
+<ul>
+<li>The views target CGMES 3.0.</li>
+<li>The mapping reproduces <em>PowerFactory</em>’s export, including its particular choices. For example, a transformer’s normal tap position (<code>normalStep</code>) is its current tap position, and the high voltage limit of a terminal is exported even if <code>vmax</code> is 0.</li>
+<li>Data that <em>PowerFactory</em> does not export is not mapped. Examples are the phase angle clock of a transformer, the damping of a machine, and the stored energy of a battery (exported as 0).</li>
+<li>Phase-shifting tap changers are not mapped. Neither are the partial dynamic models that <em>PowerFactory</em> exports for converters.</li>
+<li>Objects whose mRID <em>PowerFactory</em> derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, …) have <code>mRID</code> <code>None</code>.</li>
+</ul>
+<p>The docstrings of the view classes in <code>powfacpy.cim</code> give the <em>PowerFactory</em> source of every attribute.</p>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../docs/tutorials/cgmes_model_exchange.html" class="pagination-link" aria-label="CGMES handling with model exchange interface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">CGMES handling with model exchange interface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../docs/tutorials/database_interface.html" class="pagination-link" aria-label="Database Interface">
+        <span class="nav-page-text">Database Interface</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
