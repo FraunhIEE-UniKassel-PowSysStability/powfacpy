@@ -7,7 +7,7 @@ Base classes for elm.
 import warnings
 from abc import ABC
 from typing import Callable
-from powfacpy.exceptions import PFInvalidCondition, PFInterfaceError
+from powfacpy.exceptions import PFInvalidCondition, PFInterfaceError, PFSharedTypeError
 from powfacpy.pf_classes.protocols import ElmComp, PFGeneral, ElmNet
 from powfacpy.base.base import BaseChildStatic
 from powfacpy.base.active_project import ActiveProject, ActiveProjectCached
@@ -91,7 +91,9 @@ class TypedElementBase(ABC):
             copy_shared_type: Whether the caller allows giving the element a private copy of a shared type; if True, a shared type is not an error.
 
         Raises:
-            PFInterfaceError: If the element has no type, or if the type is shared with other elements and `copy_shared_type` is False.
+            PFInterfaceError: If the element has no type.
+
+            PFSharedTypeError: If the type is shared with other elements and `copy_shared_type` is False.
         """
         obj = self._obj
         if obj.typ_id is None:
@@ -100,12 +102,7 @@ class TypedElementBase(ABC):
             )
         others = self.get_elements_sharing_type()
         if others and not copy_shared_type:
-            names = ", ".join(sorted(o.loc_name for o in others))
-            raise PFInterfaceError(
-                f"The type '{obj.typ_id.loc_name}' of '{obj.loc_name}' is shared with "
-                f"{len(others)} other element(s) ({names}). Pass copy_shared_type=True "
-                "to give this element a private copy of its type first."
-            )
+            raise PFSharedTypeError(obj, obj.typ_id, others)
 
     def _writable_type(self, copy_shared_type: bool) -> PFGeneral:
         """Return the element's type, ready to be modified in place.

@@ -6,6 +6,7 @@ from functools import cached_property
 from collections.abc import Iterable
 
 import powfacpy.base.folder
+from powfacpy.base.functional import objects_by_name
 from powfacpy.base.monitored_variables import MonitoredVariables
 from powfacpy.base.projects import Projects
 from powfacpy.base.study_cases import StudyCases
@@ -293,7 +294,8 @@ class ActiveProject(powfacpy.base.folder.Folder):
         includeOutOfService: int = 1,
         topoElementsOnly: int = 0,
         bAcSchemes: int = 0,
-    ) -> list[PFGeneral]:
+        as_dict: bool = False,
+    ) -> list[PFGeneral] | dict[str, PFGeneral]:
         """Wraps the method 'GetCalcRelevantObjects' (see PF scripting reference) and adds optional arguments similar to 'get_obj'.
 
         Warning: If 'obj_str' contains several objects separated by comma, the order of the returned objects may differ from the order in the string.
@@ -311,9 +313,18 @@ class ActiveProject(powfacpy.base.folder.Folder):
 
             bAcSchemes (int, optional): Flag to include hidden objects in active schemes. Defaults to 0. (Copied from scripting reference)
 
+            as_dict (bool, optional): Return the objects in a dict by name (see `powfacpy.base.functional.objects_by_name`), e.g. `get_calc_relevant_obj("*.ElmSym", as_dict=True)["G 01"]`. Defaults to False.
+
+        Raises:
+            PFDuplicateNameError: If `as_dict` is True and two objects have the same name (e.g. elements of two grids).
+
         Returns:
-            list[PFGeneral]: Found object(s)
+            list[PFGeneral] | dict[str, PFGeneral]: Found object(s), or a dict of them by name if `as_dict` is True
         """
+        if as_dict:
+            return objects_by_name(
+                self.get_calc_relevant_obj(obj_str, condition, error_if_non_existent, includeOutOfService, topoElementsOnly, bAcSchemes)
+            )
         objs = self.__class__.app.GetCalcRelevantObjects(
             obj_str, includeOutOfService, topoElementsOnly, bAcSchemes
         )

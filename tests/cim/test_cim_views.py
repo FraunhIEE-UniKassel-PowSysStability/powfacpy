@@ -11,7 +11,7 @@ import pytest
 
 from powfacpy import cim
 from powfacpy.cim import CimAttribute, CimView, cim_attribute
-from powfacpy.exceptions import PFInterfaceError
+from powfacpy.exceptions import PFInterfaceError, PFSharedTypeError
 from powfacpy.pf_classes.elm.genstat import StaticGenerator
 from powfacpy.pf_classes.elm.lod import Load
 from powfacpy.pf_classes.elm.pvsys import PVSystem
@@ -76,7 +76,7 @@ def fake_elm_sym(**overrides) -> FakePF:
         bus1=SimpleNamespace(cterm=SimpleNamespace(uknom=20.0)),
         c_pmod=SimpleNamespace(loc_name="Power Plant 02"),
         typ_id=FakePF(
-            sgn=300.0, ugn=16.5, cosn=0.85, h=4.3, xl=0.2, rstr=0.003, iturbo=1,
+            loc_name="Nuclear 300 MVA", sgn=300.0, ugn=16.5, cosn=0.85, h=4.3, xl=0.2, rstr=0.003, iturbo=1,
             xd=2.0, xds=0.4, xdss=0.3, xq=1.9, xqs=0.6, xqss=0.3, tds0=6.0, tdss0=0.05, tqs0=1.5, tqss0=0.035,
         ),
     )
@@ -660,7 +660,7 @@ def fake_elm_tr2(**overrides) -> FakePF:
         FakePF: The fake transformer.
     """
     typ = dict(
-        strn=100.0, utrn_h=110.0, utrn_l=20.0, r1pu=0.004, x1pu=0.12, pfe=50.0, curmg=0.5, tr2cn_h="D", tr2cn_l="YN",
+        loc_name="100 MVA 110/20 kV", strn=100.0, utrn_h=110.0, utrn_l=20.0, r1pu=0.004, x1pu=0.12, pfe=50.0, curmg=0.5, tr2cn_h="D", tr2cn_l="YN",
         itapch=1, tapchtype=0, tap_side=0, ntpmn=-8, ntpmx=8, nntap0=0, dutap=1.25,
     )
     typ.update(overrides.pop("typ", {}))
@@ -913,3 +913,87 @@ def test_unbalanced_load_setters_raise():
         load.p = 10.0
     with pytest.raises(PFInterfaceError):
         load.q = 1.0
+
+
+# ---- Shared types ---------------------------------------------------------
+
+
+class SharedMachine(SynchronousMachine):
+    """Machine wrapper whose type is shared with two other machines (the shared-type check needs a project otherwise)."""
+
+    __slots__ = ()
+
+    def get_elements_sharing_type(self):
+        """Two fake machines with the same type."""
+        return [FakePF(loc_name="G 05"), FakePF(loc_name="G 03")]
+
+
+class SharedTransformer(TransformerTwoWinding):
+    """Transformer wrapper whose type is shared with another transformer."""
+
+    __slots__ = ()
+
+    def get_elements_sharing_type(self):
+        """A fake transformer with the same type."""
+        return [FakePF(loc_name="Trf 2")]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "view, attribute, type_attribute",
+    [
+        (lambda obj: SharedMachine(obj).cim, "ratedU", "ugn"),
+        (lambda obj: SharedMachine(obj).cim, "ratedS", "sgn"),
+        (lambda obj: SharedMachine(obj).cim.SynchronousMachineDynamics, "inertia", "h"),
+        (lambda obj: SharedMachine(obj).cim.SynchronousMachineDynamics, "statorLeakageReactance", "xl"),
+    ],
+)
+def test_shared_machine_type_error_names_both_ways(view, attribute, type_attribute):
+    """A setter of a shared type raises `PFSharedTypeError` with a message in terms of the view: the attribute, the other machines, `make_type_private` to change only this machine, and the type attribute to change all of them (not the `copy_shared_type` argument of the wrapper, which the view does not have)."""
+    obj = fake_elm_sym()
+    with pytest.raises(PFSharedTypeError) as raised:
+        setattr(view(obj), attribute, 1.0)
+    message = str(raised.value)
+    assert f"Setting `{attribute}`" in message
+    assert f"'{obj.typ_id.loc_name}' of 'G 02'" in message
+    assert "2 other element(s) use as well (G 03, G 05)" in message
+    assert "make_type_private()" in message
+    assert f"`typ_id.{type_attribute}` of the element" in message
+    assert "copy_shared_type" not in message
+    assert raised.value.element is obj and len(raised.value.others) == 2
+
+
+@pytest.mark.unit
+def test_shared_transformer_type_error_names_the_written_attribute():
+    """For a transformer end, the message names the per-unit type attribute the setter writes."""
+    obj = fake_elm_tr2()
+    with pytest.raises(PFSharedTypeError, match=r"Setting `x` .*Trf 2.*`typ_id\.x1pu` of the element"):
+        SharedTransformer(obj).cim.PowerTransformerEnd[0].x = 30.0
+
+
+@pytest.mark.unit
+def test_shared_type_error_of_the_wrapper_names_its_argument():
+    """The wrapper's own setters keep pointing to their `copy_shared_type` argument."""
+    with pytest.raises(PFSharedTypeError, match="copy_shared_type=True"):
+        SharedMachine(fake_elm_sym()).set_rated_apparent_power(100.0)
+
+
+# ---- Tables ---------------------------------------------------------------
+
+
+@pytest.mark.unit
+def test_table_of_views():
+    """`cim.table` gives one row per view, indexed by name, with further columns from functions of the view; wrappers stand for their view, and views of different classes give the union of their attributes."""
+    machine = SynchronousMachine(fake_elm_sym())
+    pv = PVSystem(fake_elm_pvsys())
+    frame = cim.table([machine.cim, pv], profile="EQ", columns={"class": lambda view: view.cim_class})
+    assert list(frame.index) == ["G 02", "PV 01"]
+    assert list(frame["class"]) == ["SynchronousMachine", "PowerElectronicsConnection"]
+    assert frame.loc["G 02", "ratedS"] == machine.cim.ratedS
+    assert frame.loc["G 02", "ratedPowerFactor"] == machine.cim.ratedPowerFactor
+    assert frame.loc["PV 01", "ratedPowerFactor"] != frame.loc["PV 01", "ratedPowerFactor"]  # NaN: no such attribute
+
+    qualified = cim.table([machine], profile="SSH", qualified=True)
+    assert qualified.index.name == "IdentifiedObject.name"
+    assert qualified.loc["G 02", "RotatingMachine.p"] == machine.cim.p
+    assert cim.table([machine], index=None).index.tolist() == [0]

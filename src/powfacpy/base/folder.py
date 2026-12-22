@@ -11,6 +11,7 @@ from warnings import warn
 
 from powfacpy.base.base import BaseObjectStatic
 from powfacpy.base import string_manipulation as strman
+from powfacpy.base.functional import objects_by_name
 from powfacpy.pf_classes.protocols import (
     PFApp,
     PFGeneral,
@@ -140,7 +141,8 @@ class Folder(BaseObjectStatic):
         parent_folder: Union[PFGeneral, Folder, str] | None = None,
         error_if_non_existent: bool = True,
         include_subfolders: bool = False,
-    ) -> list[PFGeneral]:
+        as_dict: bool = False,
+    ) -> list[PFGeneral] | dict[str, PFGeneral]:
         """Get the PowerFactory object(s) under 'path'. By default, 'path' is relative to 'self._obj' (or the active project folder for instances of PFActiveProject).
 
         See also 'get_unique_obj'.
@@ -156,11 +158,15 @@ class Folder(BaseObjectStatic):
 
             include_subfolders (bool, optional): include subfolders in the search; defaults to False
 
+            as_dict (bool, optional): return the objects in a dict by name (see `powfacpy.base.functional.objects_by_name`); defaults to False
+
         Raises:
             TypeError: If 'path' is not a string
 
+            PFDuplicateNameError: If `as_dict` is True and two objects have the same name
+
         Returns:
-            list[PFGeneral]: List with PF objects
+            list[PFGeneral] | dict[str, PFGeneral]: List with PF objects, or a dict of them by name if `as_dict` is True
 
         Examples:
           pfbi.get_obj("Network Model\\Network Data\\Grid\\Terminal 1")
@@ -172,9 +178,14 @@ class Folder(BaseObjectStatic):
           pfbi.get_obj("Network Model\\Network Data\\Grid\\*.ElmTerm"",
             condition = lambda x : getattr(x,"uknom")==110)
 
+        By name:
+          pfbi.get_obj("*.ElmTerm", include_subfolders=True, as_dict=True)["Terminal 1"]
+
         Note that you can also use "r" at the beginning of the string
         argument to use single "\".
         """
+        if as_dict:
+            return objects_by_name(self.get_obj(path, condition, parent_folder, error_if_non_existent, include_subfolders))
         parent_folder = (
             self._obj
             if not parent_folder

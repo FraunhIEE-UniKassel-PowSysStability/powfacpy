@@ -23,7 +23,7 @@ from powfacpy.pf_classes.elm.term import Terminal
 from powfacpy.pf_classes.elm.tr2 import TransformerTwoWinding
 from powfacpy.pf_classes.protocols import PFApp
 
-from cgmes_rdf_reader import CgmesObject, read_cgmes_folder, referencing
+from powfacpy.cim.rdf import CgmesObject, read_cgmes_folder, referencing
 
 PROFILES = "eq ssh dy"
 

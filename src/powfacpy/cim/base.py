@@ -7,7 +7,13 @@ The view classes mirror the CIM class hierarchy and each attribute is declared o
 
 from __future__ import annotations
 
-from typing import Any, Callable, Iterator, Literal
+import re
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Iterator, Literal
+
+from powfacpy.exceptions import PFSharedTypeError
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 #: CGMES 3.0 profiles that carry attribute values of the views.
 Profile = Literal["EQ", "SSH", "SV", "TP", "DY", "SC"]
@@ -102,6 +108,32 @@ class CimAttribute(property):
     def deleter(self, fdel: Callable) -> CimAttribute:
         """Decorator: the attribute with a deleter, keeping the metadata."""
         return self._copy(self.fget, self.fset, fdel)
+
+    def __set__(self, instance: Any, value: Any) -> None:
+        """Set the value; an error for a shared type is raised again with a message in terms of this attribute (see `_shared_type_error`)."""
+        try:
+            super().__set__(instance, value)
+        except PFSharedTypeError as error:
+            if getattr(error, "from_view", False):
+                raise
+            raise self._shared_type_error(error) from None
+
+    def _shared_type_error(self, error: PFSharedTypeError) -> PFSharedTypeError:
+        """The error `error` of the wrapper, with a message that names this attribute and the two ways to set it: for this element only (after `make_type_private`), or for all elements of the type (through the type attribute in `source`)."""
+        element, element_type = error.element, error.element_type
+        type_attribute = re.search(r"typ_id\.(\w+)", self.source or "")
+        if type_attribute:
+            change_all = f"set the type attribute directly: `typ_id.{type_attribute.group(1)}` of the element (`{self.name}` = {self.source})"
+        else:
+            change_all = "set the attribute of the type (`typ_id`) directly"
+        message = (
+            f"Setting `{self.name}` would change the type '{element_type.loc_name}' of '{element.loc_name}', which {len(error.others)} other element(s) use as well ({error.other_names}). "
+            f"To change only '{element.loc_name}', first give it its own copy of the type with `make_type_private()` of its wrapper. "
+            f"To change all of them, {change_all}."
+        )
+        view_error = PFSharedTypeError(element, element_type, error.others, message)
+        view_error.from_view = True
+        return view_error
 
     @property
     def qualified_name(self) -> str:
@@ -227,3 +259,56 @@ class CimView:
         except AttributeError:
             name = "?"
         return f"<cim.{self.cim_class} of '{name}'>"
+
+
+def table(
+    views: Iterable[Any],
+    profile: Profile | None = None,
+    *,
+    qualified: bool = False,
+    columns: dict[str, Callable[[Any], Any]] | None = None,
+    index: str | None = "name",
+) -> "pd.DataFrame":
+    """The values of several views as a table: one row per view, one column per CIM attribute (`to_dict`).
+
+    Example:
+
+        machines = act_prj.get_calc_relevant_obj("*.ElmSym", as_dict=True)
+        cim.table(
+            (SynchronousMachine(m).cim for m in machines.values()),
+            profile="EQ",
+            columns={"unit class": lambda view: view.GeneratingUnit.cim_class},
+        )
+
+    Args:
+        views: The CIM views; a powfacpy wrapper (with a `cim` property) stands for its view. Views of different classes give the union of their attributes as columns, with missing values where a view has no such attribute.
+
+        profile: Only the attributes of this CGMES profile ("EQ", "SSH", "DY", ...). Defaults to all.
+
+        qualified: Name the columns by the qualified names used in CGMES files ("RotatingMachine.ratedS").
+
+        columns: Further columns, by name: functions of the view, e.g. of its further views (`GeneratingUnit`, `RegulatingControl`, ...).
+
+        index: The CIM attribute to use as the index (the `name` by default, or e.g. "mRID"), also if it is not in `profile`; None for a range index. Names need not be unique.
+
+    Returns:
+        pd.DataFrame: The table.
+    """
+    import pandas as pd
+
+    rows, labels, index_name = [], [], index
+    for view in views:
+        if not isinstance(view, CimView):
+            view = view.cim
+        row = view.to_dict(profile, qualified=qualified)
+        for name, value in (columns or {}).items():
+            row[name] = value(view)
+        rows.append(row)
+        if index is not None:
+            attribute = type(view).cim_attributes()[index]
+            labels.append(attribute.__get__(view, type(view)))
+            index_name = attribute.qualified_name if qualified else index
+    frame = pd.DataFrame(rows)
+    if index is None:
+        return frame
+    return frame.drop(columns=index_name, errors="ignore").set_axis(pd.Index(labels, name=index_name))

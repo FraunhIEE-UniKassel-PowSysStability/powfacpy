@@ -1,12 +1,13 @@
-"""Minimal reader of CGMES RDF/XML files, for comparing the CIM views with PowerFactory's own CGMES export.
+"""A minimal reader of CGMES RDF/XML files, e.g. to compare the CIM views with PowerFactory's own CGMES export.
 
-All profiles are merged by mRID: each object collects its classes and its property values from every file. Identifiers (rdf:ID / rdf:about / references) are normalised without "#" and the leading "_", enumeration literals to their name ("...#SynchronousMachineKind.generator" -> "generator").
+All profiles are merged by mRID: each object collects its classes and its property values from every file. Values are strings, as in the files. Identifiers (rdf:ID / rdf:about / references) are normalised without "#" and the leading "_", enumeration literals to their name ("...#SynchronousMachineKind.generator" -> "generator").
 """
 
 from __future__ import annotations
 
 import os
 import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass, field
 
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"
@@ -47,18 +48,30 @@ def _resource(value: str) -> str:
     return name.rsplit(".", 1)[-1]
 
 
+def _roots(path: str) -> list[ET.Element]:
+    """The XML roots of a file: one for an .xml file, one per .xml file in a .zip file."""
+    if not path.lower().endswith(".zip"):
+        return [ET.parse(path).getroot()]
+    with zipfile.ZipFile(path) as archive:
+        return [ET.fromstring(archive.read(name)) for name in sorted(archive.namelist()) if name.lower().endswith(".xml")]
+
+
 def read_cgmes(paths: list[str]) -> dict[str, CgmesObject]:
-    """Read CGMES XML files (one per profile) into objects by mRID.
+    """Read CGMES files (one per profile) into objects by mRID.
+
+    Example:
+
+        objects = read_cgmes_folder("output/cgmes")
+        objects[machine.mRID].values["RotatingMachine.ratedS"]  # e.g. "900"
 
     Args:
-        paths: The XML files.
+        paths: The files: .xml files, or .zip files whose .xml files are read.
 
     Returns:
         dict[str, CgmesObject]: The objects by mRID, merged over all files.
     """
     objects: dict[str, CgmesObject] = {}
-    for path in paths:
-        root = ET.parse(path).getroot()
+    for root in (root for path in paths for root in _roots(str(path))):
         for element in root:
             identifier = element.get(f"{RDF}ID") or element.get(f"{RDF}about")
             if identifier is None or _local(element.tag) == "FullModel":
@@ -73,8 +86,16 @@ def read_cgmes(paths: list[str]) -> dict[str, CgmesObject]:
 
 
 def read_cgmes_folder(folder: str) -> dict[str, CgmesObject]:
-    """Read all .xml files of a folder (an unzipped CGMES export), see `read_cgmes`."""
-    return read_cgmes([os.path.join(folder, f) for f in sorted(os.listdir(folder)) if f.lower().endswith(".xml")])
+    """Read all .xml and .zip files of a folder (a CGMES export, unzipped or not), see `read_cgmes`.
+
+    Args:
+        folder: The folder.
+
+    Returns:
+        dict[str, CgmesObject]: The objects by mRID, merged over all files.
+    """
+    names = sorted(f for f in os.listdir(folder) if f.lower().endswith((".xml", ".zip")))
+    return read_cgmes([os.path.join(folder, f) for f in names])
 
 
 def referencing(objects: dict[str, CgmesObject], prop: str, mrid: str) -> list[CgmesObject]:
