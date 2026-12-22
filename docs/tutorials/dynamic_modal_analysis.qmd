@@ -49,9 +49,12 @@ import powfacpy
 
 app = powerfactory.GetApplication()
 app.Show()
-app.ActivateProject(
-    r"powfacpy\39_bus_new_england_copy_to_run_tests"
-)  # You may change the project path.
+from powfacpy.base.active_project import ActiveProject
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_dynamic_modal_analysis"
+).Activate()
 ```
 
 We copy a study case with a valid, stable operating point - modal analysis only needs a valid operating point, not a disturbance - and then swap out its pre-configured events for a small load step. A short-circuit fault (used elsewhere in these tutorials) is a *large* disturbance - a discrete switching event, a voltage collapse near the fault, possibly protection tripping - that pushes the system well outside where a linearization is valid, whereas modal analysis' own premise is precisely that the disturbance stays small; a modest load step keeps the time-domain comparison later in this tutorial honestly comparable to the linearized modal-analysis results. We also get the synchronous machines whose inertia we'll be perturbing.

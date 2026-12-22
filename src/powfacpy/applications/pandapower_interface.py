@@ -46,6 +46,8 @@ class PandapowerInterface(ApplicationBase):
             project_path_in_user = self.act_prj.get_path_of_object_in_current_user(
                 active_project
             )
+        import pandapower.converter.powerfactory  # noqa: F401 (pandapower >= 3 does not import its PowerFactory converter by itself)
+
         net = pp.converter.powerfactory.from_pfd(
             self.app, prj_name=project_path_in_user, path_dst=json_path
         )

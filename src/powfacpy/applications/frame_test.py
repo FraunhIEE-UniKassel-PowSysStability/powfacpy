@@ -224,6 +224,8 @@ class FrameTest(ApplicationBase, ABC):
         if n_rows <= current:
             return
         last_row = list(self._input_dsl.GetAttribute(f"matrix:{current}"))
+        # Resize first by writing the size row: PowerFactory 2026 refuses to write a row beyond the end of the matrix (older versions grew it), and SetAttributeShape fails for this attribute.
+        self._input_dsl.SetAttribute("matrix:0", [max(size, float(n_rows)) for size in header])
         for row in range(current + 1, n_rows + 1):
             self._input_dsl.SetAttribute(f"matrix:{row}", last_row)
 

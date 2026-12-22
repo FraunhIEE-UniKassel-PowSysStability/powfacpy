@@ -73,7 +73,7 @@ powfacpy_folder = act_prj.get_unique_obj(
 project = act_prj.copy_single_obj(
     act_prj.get_unique_obj("39_bus_with_der", parent_folder=powfacpy_folder, include_subfolders=False),
     powfacpy_folder,
-    new_name="39_bus_with_der_cim_tutorial",
+    new_name="tutorial_cim_views",
 )
 project.Activate()
 

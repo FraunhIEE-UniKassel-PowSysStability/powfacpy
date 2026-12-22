@@ -69,3 +69,25 @@ def test_composite_model_of_machine_is_read_only(machine):
     """`ElmSym.c_pmod` (the composite model the machine belongs to) cannot be written; assign the machine to a slot of the composite model instead."""
     with pytest.raises(AttributeError):
         machine.c_pmod = None
+
+
+@pytest.fixture
+def dsl_array(pf_app: PFApp, copy_control_block_testing_test_project):
+    """The internal lookup array (`matrix`) of a DSL model in the control_block_testing project, its rows restored afterwards."""
+    copy_control_block_testing_test_project.Activate()
+    dsl = pf_app.GetCalcRelevantObjects("LinearInterpolation.ElmDsl")[0]
+    rows = [list(dsl.GetAttribute(f"matrix:{row}")) for row in range(dsl.GetAttributeShape("matrix")[0])]
+    yield dsl
+    dsl.SetAttribute("matrix:0", rows[0])
+    for row, values in enumerate(rows[1:], start=1):
+        dsl.SetAttribute(f"matrix:{row}", values)
+
+
+def test_dsl_array_grows_only_through_its_size_row(dsl_array):
+    """Writing a row beyond the end of a DSL model's internal array raises; writing a larger size into the first row resizes the array."""
+    stored_rows = dsl_array.GetAttributeShape("matrix")[0]
+    with pytest.raises(AttributeError):
+        dsl_array.SetAttribute(f"matrix:{stored_rows}", list(dsl_array.GetAttribute("matrix:1")))
+    sizes = list(dsl_array.GetAttribute("matrix:0"))
+    dsl_array.SetAttribute("matrix:0", [size + 2 for size in sizes])
+    assert dsl_array.GetAttributeShape("matrix")[0] == stored_rows + 2

@@ -50,9 +50,11 @@ app = powerfactory.GetApplication()
 from powfacpy.base.active_project import ActiveProject
 
 app.Show()
-app.ActivateProject(
-    r"powfacpy\39_bus_new_england_copy_to_run_tests"
-)  # You may change the project path.
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_subsystems"
+).Activate()
 act_prj = ActiveProject(app)
 
 study_case = act_prj.copy_single_obj("Study Cases\\2.3 Simulation Fault Bus 31 Stable", "Study Cases", new_name="SubSystems tutorial")

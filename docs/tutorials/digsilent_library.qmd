@@ -57,7 +57,12 @@ import powerfactory
 
 app = powerfactory.GetApplication()
 app.Show()
-app.ActivateProject(r"powfacpy\39_bus_with_der_copy_to_run_tests")
+from powfacpy.base.active_project import ActiveProject
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_with_der", POWFACPY_FOLDER, new_name="tutorial_digsilent_library"
+).Activate()
 
 from powfacpy.applications.digsilent_library import DigsilentLibrary
 

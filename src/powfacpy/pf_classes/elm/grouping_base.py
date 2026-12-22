@@ -276,10 +276,12 @@ class AreaZoneBase(GroupingBase):
             return True
         elif interchange_flag == 0:
             return False
-        elif self._obj == grouping:
+        elif _same_object(self._obj, grouping):
             raise ValueError(
                 f"Potential neighbor is equal to grouping ('{self._obj.loc_name}')"
             )
+        elif not grouping.GetAll() or not self._obj.GetAll():
+            return False  # PowerFactory gives the same error code for an empty grouping as for missing load flow results
         else:
             raise PFInvalidLoadFlow()
 
@@ -289,7 +291,7 @@ class AreaZoneBase(GroupingBase):
         if groupings is None:
             groupings = self.get_all_groupings_of_same_type()
         groupings = [self._get_elm_input(g) for g in groupings]
-        return [g for g in groupings if not g == self._obj and self.is_neighbor(g)]
+        return [g for g in groupings if not _same_object(g, self._obj) and self.is_neighbor(g)]
 
     # Load flow
     def load_flow_power_exchange_with_in_MVA(
@@ -358,3 +360,8 @@ The 'AreaOrZone' / 'ElmAreaOrZone' type aliases live in 'grouping_types.py' - se
 """
 if TYPE_CHECKING:
     from powfacpy.pf_classes.elm.grouping_types import AreaOrZone, ElmAreaOrZone
+
+
+def _same_object(first, second) -> bool:
+    """Whether two PowerFactory handles refer to the same object; compared by full name, because `==` between handles is unreliable."""
+    return first.GetFullName() == second.GetFullName()

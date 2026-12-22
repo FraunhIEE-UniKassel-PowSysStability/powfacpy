@@ -29,6 +29,9 @@ from powfacpy.exceptions import (
     PFPathInputError,
 )
 
+#: Longest object name PowerFactory stores; it cuts longer names without an error.
+MAX_NAME_LENGTH = 40
+
 if TYPE_CHECKING:
     from powfacpy.base.attributes import Attributes
     from powfacpy.base.object_operations import ObjectOperations
@@ -687,6 +690,26 @@ class Folder(BaseObjectStatic):
         new_name: str = None,
         error_if_non_existent: bool = True,
     ) -> IntPrj:
+        """Copy a project of the current user into a folder of the current user.
+
+        The source project is deactivated first, and so is the active project if it is the one the copy overwrites (PowerFactory cannot delete an active project), e.g. the copy of a previous run that is still active. A typical use is a fresh working copy of an example project: `act_prj.copy_project(r"powfacpy\\39_bus_new_england", "powfacpy", new_name="my_copy").Activate()`.
+
+        Args:
+            project_or_path_in_current_user: The project, or its path in the current user. Defaults to the active project.
+
+            target_folder_or_path_in_current_user: The target folder, or its path in the current user. Defaults to the current user.
+
+            overwrite: Overwrite an existing project of the same name in the target folder.
+
+            use_existing: Return an existing project of the same name instead of copying.
+
+            new_name: Name of the copy. Defaults to the name of the source project.
+
+            error_if_non_existent: Raise if the source project does not exist.
+
+        Returns:
+            IntPrj: The copy (not activated).
+        """
         user = self.app.GetCurrentUser()
         if project_or_path_in_current_user is None:
             project_or_path_in_current_user: IntPrj = self.app.GetActiveProject()
@@ -694,6 +717,10 @@ class Folder(BaseObjectStatic):
             project_or_path_in_current_user: IntPrj = self.get_unique_obj(
                 project_or_path_in_current_user, parent_folder=user
             )
+        copy_name = new_name or project_or_path_in_current_user.loc_name
+        if len(copy_name) > MAX_NAME_LENGTH:
+            # PowerFactory would cut the name silently; a later copy with the same name would then not overwrite it but become "...(1)"
+            raise ValueError(f"The project name {copy_name!r} is longer than PowerFactory's {MAX_NAME_LENGTH} characters.")
         project_or_path_in_current_user.Deactivate()
         if target_folder_or_path_in_current_user is None:
             target_folder_or_path_in_current_user = user
@@ -701,6 +728,14 @@ class Folder(BaseObjectStatic):
             target_folder_or_path_in_current_user = self.get_unique_obj(
                 target_folder_or_path_in_current_user, parent_folder=user
             )
+        active = self.app.GetActiveProject()
+        if (
+            overwrite
+            and active is not None
+            and active.loc_name == copy_name
+            and active.GetParent().GetFullName() == target_folder_or_path_in_current_user.GetFullName()
+        ):
+            active.Deactivate()
         return self.copy_single_obj(
             project_or_path_in_current_user,
             target_folder=target_folder_or_path_in_current_user,

@@ -75,6 +75,13 @@ Rejected writes raise an `AttributeError` with a generic message, e.g. "setting 
 - **Symptom:** Writing `c_pmod` of an element (the composite model it belongs to) raises an `AttributeError`.
 - **In powfacpy:** Assign the element to a slot of the composite model instead (`CompositeModel.fill_free_slot`). To detach an element, delete the composite model.
 
+### Rows of a DSL model's internal array cannot be added by writing them
+
+- **Observed with:** 2026 SP3; older versions grew the array. Pinned.
+- **Symptom:** Writing a row beyond the end of an internal lookup array of a DSL model (`ElmDsl.matrix`, the "Advanced 1" tab; `matrix:<row>`) raises the generic `AttributeError`. Writing a larger whole matrix also raises it, and `SetAttributeShape` fails (returns 1).
+- **Background:** The first row (`matrix:0`) holds the number of rows of each array. Writing it resizes the stored matrix, as switching pages in the dialog does.
+- **In powfacpy:** `DynamicSimulation.set_dsl_obj_array` writes the size row before the data rows. `FrameTest` now does the same when it extends the input profiles.
+
 ### Numeric columns of Modelica model types
 
 - **Observed with:** 2025 SP5.
@@ -106,6 +113,18 @@ Rejected writes raise an `AttributeError` with a generic message, e.g. "setting 
 - **Observed with:** 2025 SP5.
 - **Symptom:** `CreateObject("TypMdl", ...)` returns `None` outside the project's folder for dynamic models (or its subfolders). The folder's name differs between projects ("Dynamic Models", "User Defined Models"), and a folder created by hand is not reliably accepted. The parameters of a new Modelica model instance (`ElmMdl`) cannot be set with `SetAttribute` right after its type is assigned.
 - **In powfacpy:** `powfacpy.applications.modelica` finds the folder with `app.GetProjectFolder("blk")`; `ModelicaModel.create_model` warns about the parameters.
+
+### Names are cut to 40 characters
+
+- **Observed with:** 2026 SP3.
+- **Symptom:** A name longer than 40 characters (`loc_name`) is cut without an error. Code that looks for the object by its full name then misses it. A later copy with the same long name gets the cut name with "(1)" appended, instead of overwriting the first copy.
+- **In powfacpy:** `copy_project` raises a `ValueError` for longer names.
+
+### Interchange with an empty zone or area is an error
+
+- **Observed with:** 2026 SP3.
+- **Symptom:** `CalculateInterchangeTo` returns -1 between a zone (or area) and an empty one, the same code as for missing load flow results.
+- **In powfacpy:** `is_neighbor` and `get_neighbors` treat an empty grouping as no neighbor.
 
 ### Units of PV systems
 

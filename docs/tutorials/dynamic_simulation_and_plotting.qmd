@@ -37,9 +37,12 @@ from powfacpy.applications.plots import Plots
 
 app = powerfactory.GetApplication()
 app.Show()
-app.ActivateProject(
-    r"powfacpy\39_bus_new_england_copy_to_run_tests"
-)  # You may change the project path.
+from powfacpy.base.active_project import ActiveProject
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_dynamic_simulation_and_plotting"
+).Activate()
 
 pfplt = Plots(app)
 study_case = pfplt.act_prj.activate_study_case(

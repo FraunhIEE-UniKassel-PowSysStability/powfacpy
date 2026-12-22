@@ -52,3 +52,12 @@ def test_rearrange_matrix_rows_and_cols_diagonal_preserved_under_permutation():
 
 if __name__ == "__main__":
     pytest.main([__file__])
+
+
+def test_pf_project_to_pandapower(pf_app, activate_39_bus_new_england_test_project):
+    """The active project converts to a pandapower network (pandapower's PowerFactory converter is imported on use)."""
+    from powfacpy.applications.pandapower_interface import PandapowerInterface
+
+    net = PandapowerInterface(pf_app).pf_project_to_pandapower()
+    assert len(net.bus) >= 39
+

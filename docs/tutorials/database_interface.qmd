@@ -47,7 +47,11 @@ sys.path.append(
 import powerfactory
 app = powerfactory.GetApplication()
 app.Show()
-app.ActivateProject(rf"{SETTINGS["path to powfacpy folder in PowerFactory database"]}\39_bus_new_england_copy_to_run_tests")
+# Work on a fresh copy of the example project (overwriting the copy of a previous run), so that the tutorial leaves the original unchanged
+POWFACPY_FOLDER = SETTINGS["path to powfacpy folder in PowerFactory database"]
+ActiveProject(app).copy_project(
+    rf"{POWFACPY_FOLDER}\39_bus_new_england", POWFACPY_FOLDER, new_name="tutorial_database_interface"
+).Activate()
 
 act_prj = ActiveProject(app)
 act_prj.activate_study_case(r"Study Cases\1. Power Flow")
