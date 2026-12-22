@@ -5,7 +5,7 @@ number-sections: false
 ---
 
 
-## Unreleased
+## v0.7.0
 New functions and bug fixes, no breaking changes.
 
 - New CIM / CGMES 3.0 views (`powfacpy.cim`): a wrapper's `cim` property presents the element as an object of a CIM class, with CIM attribute names, CGMES units and the CGMES load sign convention, readable and writable. First for `SynchronousMachine` (`ElmSym`): `machine.cim` (`SynchronousMachine`: `ratedS`, `ratedU`, `p`, `q`, `maxQ`, `type`, ...) with `GeneratingUnit` (operating limits, CIM class by plant category), `RegulatingControl` (mode and target value) and `SynchronousMachineDynamics` (inertia, reactances, time constants). The mapping follows *PowerFactory*'s own CGMES export, which the tests compare it with. Each attribute carries its profile, unit and *PowerFactory* source (`cim_attributes()`), and `to_dict(profile=...)` collects the values of a profile
