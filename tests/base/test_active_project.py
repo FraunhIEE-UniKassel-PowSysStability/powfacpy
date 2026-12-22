@@ -38,6 +38,10 @@ def test_get_obj(act_prj: ActiveProject, activate_powfacpy_test_project):
         terminal_1 = act_prj.get_obj(r"N")[0]
     with pytest.raises(TypeError):
         terminal_1 = act_prj.get_obj(terminal_1)[0]
+    grid = r"Network Model\Network Data\test_active_project_interface\Grid"
+    by_name = act_prj.get_obj(grid + r"\*.ElmTerm", as_dict=True)
+    assert list(by_name.values()) == act_prj.get_obj(grid + r"\*.ElmTerm")
+    assert by_name["Terminal HV 1"].loc_name == "Terminal HV 1"
     with pytest.raises(TypeError):
         terminal_1 = act_prj.get_obj(terminal_1, include_subfolders=False)[0]
 
@@ -522,6 +526,11 @@ def test_get_calc_relevant_obj(act_prj: ActiveProject, activate_powfacpy_test_pr
 
     with pytest.raises(PFNonExistingObjectError):
         act_prj.get_calc_relevant_obj("*.ElmTerm", condition=lambda x: x.uknom > 5000)
+
+    by_name = act_prj.get_calc_relevant_obj("*.ElmTerm", condition=lambda x: x.uknom > 100, as_dict=True)
+    assert list(by_name.values()) == terminals_calc_rel
+    assert all(name == obj.loc_name for name, obj in by_name.items())
+    assert act_prj.get_calc_relevant_obj("*.ElmTerm", condition=lambda x: x.uknom > 5000, error_if_non_existent=False, as_dict=True) == {}
 
 
 def test_export_to_pfd(

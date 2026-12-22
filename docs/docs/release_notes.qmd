@@ -5,6 +5,17 @@ number-sections: false
 ---
 
 
+## Unreleased
+New functions, no breaking changes.
+
+- New wrapper `Load` (`powfacpy.pf_classes.elm.lod`, for `ElmLod`) with a CIM view of loads: `load.cim` is a `ConformLoad` (adjusted by load scaling) or a `NonConformLoad` (`i_scale` 0), as *PowerFactory* exports it, with `p` and `q` in MW/Mvar. Like the export, they are the actual power (`plini_a`, `qlini_a`): the input with the load's scaling factor, its zone's scaling and characteristics applied, for an unbalanced load the sum of the phases. The setters write the inputs `plini`, `qlini` (switching the input mode where needed)
+- `load.cim.LoadResponse` (`LoadResponseCharacteristic`, read-only) gives the voltage dependence of the load type as *PowerFactory* exports it: an exponent model (`pVoltageExponent`, `qVoltageExponent`) if P and Q each have a single term, else ZIP fractions, where a term counts as constant power for exponent 0, constant current for 1 and constant impedance for any other exponent. A load without a type is constant impedance. The frequency dependence (`kpf`, `kqf`) is not part of the export
+- `as_dict=True` for `get_obj` and `get_calc_relevant_obj` returns the objects in a dict by name. The new function `powfacpy.base.functional.objects_by_name` does this for any iterable of *PowerFactory* objects, by name, full name or a function of the object. It raises the new `PFDuplicateNameError` if two objects have the same key, instead of silently keeping only one
+- `cim.table` gives several CIM views as a pandas DataFrame, one row per view, with further columns from functions of the view
+- `cim.read_cgmes_folder` and `cim.read_cgmes` read CGMES files (.xml, or .zip as `CGMES.cgmes_export` writes by default) into objects by mRID, merged over the profiles; `cim.referencing` finds the objects that refer to one. Moved from the test suite
+- A setter that would change a shared type now raises `PFSharedTypeError`, a subclass of `PFInterfaceError`. For the setters of the CIM views, its message names the attribute and both ways to go on: `make_type_private()` to change only this element, or the type attribute to change all of them. Before, it pointed to the argument `copy_shared_type`, which the views do not have
+- The CIM views tutorial has class diagrams of synchronous machines and converters, and warnings on values with characteristics and on the transformer impedance in *PowerFactory* 2026
+
 ## v0.7.1
 Bug fix, no breaking changes.
 

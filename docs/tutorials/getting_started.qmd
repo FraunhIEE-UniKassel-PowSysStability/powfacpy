@@ -188,6 +188,34 @@ terminals = act_prj.get_calc_relevant_obj(
 )
 ```
 
+## Objects by name
+
+With `as_dict=True`, both `get_obj` and `get_calc_relevant_obj` return the objects in a dict by name, in the order they are found:
+
+```{python}
+terminals = act_prj.get_obj(
+    r"Network Model\Network Data\test_active_project_interface\Grid\*.ElmTerm",
+    as_dict=True,
+)
+list(terminals)
+```
+
+```{python}
+terminals["Terminal HV 1"].uknom
+```
+
+A name is only unique among the objects of one folder and class. Two grids may each have a "Terminal 1", and a dict would silently keep only one of them. So `as_dict` raises a `PFDuplicateNameError` that names the objects in question, instead of dropping one. The function behind `as_dict` is `objects_by_name` from `powfacpy.base.functional`. It takes any iterable of *PowerFactory* objects, e.g. the result of a native method such as `GetContents`, and you can choose another key: the full name with `key="full_name"` (unique within the database), or a function of the object:
+
+```{python}
+from powfacpy.base.functional import objects_by_name
+
+terminals = objects_by_name(
+    app.GetCalcRelevantObjects("*.ElmTerm"),
+    key=lambda obj: f"{obj.cpGrid.loc_name}: {obj.loc_name}",
+)
+list(terminals)[:3]
+```
+
 # Accessing Project Folders and Data
 The `ActiveProject` class defines a number of properties to directly access relevant project folders (under the hood, the `GetProjectFolder` and `GetDataFolder` methods are used). Here are some examples (you may just type `act_prj.folder` and your IDE will autocomplete all the properties): 
 

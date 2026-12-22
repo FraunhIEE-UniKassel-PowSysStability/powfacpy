@@ -4,6 +4,8 @@ The 39-bus project is exported (EQ, SSH, DY) and every attribute of every machin
 
 The same is done for the static generators (`ElmGenstat`) and PV systems (`ElmPvsys`) of the 39-bus project with DER (connection, power electronics unit, regulating control); its elements have time characteristics on their dispatch, which checks that the views read the actual dispatch.
 
+The loads of the 39-bus project with DER (conform and non-conform load, load response characteristic) are compared with the same project's export; most have a time characteristic on their power.
+
 Finally the 39-bus terminals (connectivity node, base voltage, busbar section or junction, voltage limits) and two-winding transformers (power transformer, ends, ratio tap changer, tap changer control).
 """
 
@@ -14,13 +16,14 @@ import pytest
 from powfacpy.applications.model_exchange import CGMES
 from powfacpy.cim import CimView
 from powfacpy.pf_classes.elm.genstat import StaticGenerator
+from powfacpy.pf_classes.elm.lod import Load
 from powfacpy.pf_classes.elm.pvsys import PVSystem
 from powfacpy.pf_classes.elm.sym import SynchronousMachine
 from powfacpy.pf_classes.elm.term import Terminal
 from powfacpy.pf_classes.elm.tr2 import TransformerTwoWinding
 from powfacpy.pf_classes.protocols import PFApp
 
-from cgmes_rdf_reader import CgmesObject, read_cgmes_folder, referencing
+from powfacpy.cim.rdf import CgmesObject, read_cgmes_folder, referencing
 
 PROFILES = "eq ssh dy"
 
@@ -315,6 +318,105 @@ def test_converter_setters_match_export(converters, pf_app: PFApp, tmp_path):
     pf_control = objects[objects[converters["Gen Wind 09_stat"].cim.mRID].values["RegulatingCondEq.RegulatingControl"]].values
     assert float(pf_control["RegulatingControl.targetValue"]) == pytest.approx(-0.97, rel=1e-5)
     assert compare_all(converters, objects, compare_converter) == {}
+
+
+# ---- loads ---------------------------------------------------------------
+
+
+def compare_load(load: Load, objects: dict[str, CgmesObject]) -> dict[str, tuple]:
+    """Compare a load's views (conform or non-conform load, load response characteristic) with the exported objects.
+
+    Args:
+        load: The load.
+
+        objects: The exported objects by mRID.
+
+    Returns:
+        dict[str, tuple]: The differences, see `mismatches`; the attributes of the load response characteristic are prefixed with "LoadResponse/".
+    """
+    view = load.cim
+    assert view.mRID in objects, f"{view.name}: mRID {view.mRID} not exported"
+    exported = objects[view.mRID]
+    differences = mismatches(view, exported, "")
+    response = objects.get(exported.values.get("EnergyConsumer.LoadResponse"))
+    assert response is not None, f"{view.name}: no load response characteristic exported"
+    differences.update(mismatches(view.LoadResponse, response, "LoadResponse/"))
+    return differences
+
+
+def load_type(template, name: str, **values):
+    """The load type `name` next to `template` (created as a copy of it at the first call), with the given values.
+
+    Args:
+        template: A load type (`TypLod`) of the project.
+
+        name: The name of the type.
+
+        **values: Attributes of the type to set.
+
+    Returns:
+        The load type.
+    """
+    folder = template.GetParent()
+    (typ,) = folder.GetContents(f"{name}.TypLod") or [folder.AddCopy(template, name)]
+    for attribute, value in values.items():
+        typ.SetAttribute(attribute, value)
+    return typ
+
+
+@pytest.fixture
+def loads(activate_39_bus_with_der_test_project, pf_app: PFApp) -> dict[str, Load]:
+    """The loads of the 39-bus project with DER, varied to cover the cases of the mapping. Most have a time characteristic on `plini` (their actual power `plini_a` differs from `plini`); the scaling factor and a zone's scaling come on top of it."""
+    lod = {e.loc_name: e for e in pf_app.GetCalcRelevantObjects("*.ElmLod")}
+    general = lod["Load_03"].typ_id
+    lod["Load_03"].typ_id = load_type(general, "ZIP type", aP=0.2, bP=0.3, kpu0=0.0, kpu1=1.0, kpu=2.0, aQ=0.1, bQ=0.6, kqu0=0.0, kqu1=1.0, kqu=2.0)
+    lod["Load_04"].typ_id = load_type(general, "Exponent type", aP=1.0, bP=0.0, kpu0=0.4, aQ=0.0, bQ=1.0, kqu1=1.3)
+    lod["Load_07"].typ_id = load_type(general, "Mixed type", aP=0.5, bP=0.0, kpu0=1.6, kpu=0.0, aQ=0.0, bQ=0.0, kqu=2.0, kpf=1.5, kqf=-0.7)
+    lod["Load_08"].typ_id = None                                # constant impedance
+    lod["Load_12"].scale0 = 0.5
+    lod["Load_15"].outserv = 1
+    lod["Load_16"].mode_inp = "PC"
+    lod["Load_16"].coslini, lod["Load_16"].pf_recap = 0.9, 1    # capacitive
+    lod["Load_18"].i_scale = 0                                  # non-conform load
+    lod["Load_20"].plini, lod["Load_20"].qlini = -50.0, -10.0
+    lod["Load_21"].i_sym = 1                                    # unbalanced: the sum of the phases
+    lod["Load_21"].plinir, lod["Load_21"].plinis, lod["Load_21"].plinit = 10.0, 20.0, 30.0
+    lod["Load_21"].qlinir, lod["Load_21"].qlinis, lod["Load_21"].qlinit = 1.0, 2.0, 3.0
+    grid = lod["Load_23"].GetParent()
+    zone = grid.GetContents("Load test zone.ElmZone") or [grid.CreateObject("ElmZone", "Load test zone")]
+    zone[0].curscale = 0.8
+    for name in ("Load_23", "Load_24"):
+        lod[name].bus1.cterm.cpZone = zone[0]
+    lod["Load_24"].scale0 = 0.5
+    return {name: Load(element) for name, element in lod.items()}
+
+
+def test_load_views_match_export(loads, pf_app: PFApp, tmp_path):
+    """Every attribute of every load's views equals PowerFactory's exported value: the actual power (characteristics, scaling factor, zone scaling, unbalanced phases), the load class and the load response characteristic of each load type."""
+    assert any(load.plini_a != load.plini for load in loads.values())  # the characteristics are effective
+    assert {load.cim.cim_class for load in loads.values()} == {"ConformLoad", "NonConformLoad"}
+    assert {load.cim.LoadResponse.exponentModel for load in loads.values()} == {True, False}
+    objects = export(pf_app, tmp_path)
+    assert compare_all(loads, objects, compare_load) == {}
+
+
+def test_load_setters_match_export(loads, pf_app: PFApp, tmp_path):
+    """Powers set through the views are exported as set (for loads without characteristics and scaling), also when the setter changes the input mode; all views still match the export afterwards."""
+    for name in ("Load_25", "Load_26"):
+        drop_characteristics(loads[name]._obj)
+    pq = loads["Load_25"].cim
+    pq.p, pq.q = 123.0, 45.0
+    loads["Load_26"].mode_inp = "SC"                            # S, cos(phi): P is no input
+    reactive_power = loads["Load_26"].qlini
+    s_cos = loads["Load_26"].cim
+    s_cos.p = 77.0
+    assert loads["Load_26"].mode_inp == "DEF"
+    objects = export(pf_app, tmp_path)
+    assert float(objects[pq.mRID].values["EnergyConsumer.p"]) == pytest.approx(123.0, rel=1e-5)
+    assert float(objects[pq.mRID].values["EnergyConsumer.q"]) == pytest.approx(45.0, rel=1e-5)
+    assert float(objects[s_cos.mRID].values["EnergyConsumer.p"]) == pytest.approx(77.0, rel=1e-5)
+    assert float(objects[s_cos.mRID].values["EnergyConsumer.q"]) == pytest.approx(reactive_power, rel=1e-5)
+    assert compare_all(loads, objects, compare_load) == {}
 
 
 # ---- terminals and transformers ----------------------------------------

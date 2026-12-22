@@ -1,10 +1,10 @@
 import os
+import re
 import shutil
 import stat
 from pathlib import Path
 import subprocess
 import tomllib
-from pathlib import Path
 import glob
 import yaml
 
@@ -297,6 +297,69 @@ def create_directory(path: str, overwrite: bool = True) -> None:
             os.makedirs(path)
     else:
         os.makedirs(path)
+
+
+def list_package_modules(package_folder: str, exclude: list[str] = []) -> list[str]:
+    """The dotted names of the package's public modules and subpackages, found from its files (nothing is imported).
+
+    Private modules (a name component starting with "_", e.g. `_base`) are left out, as pdoc does when it walks a package itself.
+
+    Args:
+        package_folder (str): The package's folder, e.g. "../src/powfacpy".
+        exclude (list[str]): Modules to leave out, together with their submodules, e.g. ["powfacpy.result_variables"].
+
+    Returns:
+        list[str]: The module names, the package itself first.
+    """
+    package_folder = Path(package_folder).resolve()
+    modules = []
+    for file in sorted(package_folder.rglob("*.py")):
+        parts = file.relative_to(package_folder.parent).with_suffix("").parts
+        if parts[-1] == "__init__":
+            parts = parts[:-1]
+        if any(part.startswith("_") for part in parts):
+            continue
+        name = ".".join(parts)
+        if any(name == ex or name.startswith(ex + ".") for ex in exclude):
+            continue
+        modules.append(name)
+    return modules
+
+
+def create_api_docs(package_folder: str, output_folder: str, exclude: list[str] = [], keep: list[str] = ["api.qmd"], template_folder: str | None = str(Path(__file__).parent / "pdoc_template")) -> None:
+    """Generate the HTML API documentation of a package with pdoc, one page per public module.
+
+    The modules are passed to pdoc one by one, because pdoc treats a package's `__all__` as its whole public interface and leaves out every submodule not listed in it. For the same reason, the template in `template_folder` lists the submodules of a package page from all documented modules: else the package page (where the API page starts) would link to no submodule. The previous output is deleted first (except the files in `keep`), so that pages of removed modules do not remain.
+
+    Args:
+        package_folder (str): The package's folder, e.g. "../src/powfacpy".
+        output_folder (str): The folder the HTML pages are written to, e.g. "../docs/api".
+        exclude (list[str]): Modules to leave out, together with their submodules.
+        keep (list[str]): Files in `output_folder` that are kept, e.g. the page that embeds the documentation.
+        template_folder (str | None): pdoc templates that replace the default ones (pdoc's -t option); None for pdoc's defaults.
+    """
+    import sys
+
+    output_folder = Path(output_folder)
+    if output_folder.exists():
+        for item in output_folder.iterdir():
+            if item.name in keep:
+                continue
+            if item.is_dir():
+                shutil.rmtree(item, onexc=force_remove)
+            else:
+                item.unlink()
+    modules = list_package_modules(package_folder, exclude)
+    env = dict(os.environ)
+    src_folder = str(Path(package_folder).resolve().parent)
+    env["PYTHONPATH"] = src_folder + os.pathsep + env.get("PYTHONPATH", "")
+    template_option = ["-t", template_folder] if template_folder else []
+    # pdoc also documents the submodules of every package it is given, so the excluded modules must be excluded explicitly: "!<regex>", matched at the start of a module name, so it is anchored to the module and its submodules (else "powfacpy.result_variables" would also exclude "powfacpy.result_variables_parser")
+    excluded = [f"!{re.escape(name)}(\\..*)?$" for name in exclude]
+    result = subprocess.run([sys.executable, "-m", "pdoc", *modules, *excluded, *template_option, "-o", str(output_folder)], env=env, capture_output=True, text=True)
+    print(f"pdoc documented {len(modules)} modules (exit code {result.returncode})")
+    if result.returncode != 0:
+        print(result.stdout + result.stderr)
 
 
 def force_remove(func, path, exc):

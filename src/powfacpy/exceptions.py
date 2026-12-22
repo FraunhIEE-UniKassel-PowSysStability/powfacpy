@@ -226,3 +226,55 @@ class PFEnumValueError(PFInterfaceError):
             f"'{attr}' of '{class_name}'. Options: {choices}."
         )
         super().__init__(self.message)
+
+
+class PFSharedTypeError(PFInterfaceError):
+    """A setter would change a type that other elements share as well.
+
+    Attributes:
+        element: The PowerFactory element whose type was to be changed.
+
+        element_type: Its type (`typ_id`).
+
+        others: The other elements using the type.
+
+        message: The error message.
+    """
+
+    def __init__(self, element, element_type, others: list, message: str | None = None) -> None:
+        self.element = element
+        self.element_type = element_type
+        self.others = others
+        if message is None:
+            message = (
+                f"The type '{element_type.loc_name}' of '{element.loc_name}' is shared with {len(others)} other element(s) ({self.other_names}). "
+                "Pass copy_shared_type=True to give this element a private copy of its type first."
+            )
+        self.message = message
+        super().__init__(message)
+
+    @property
+    def other_names(self) -> str:
+        """The names of the other elements, sorted and comma separated."""
+        return ", ".join(sorted(other.loc_name for other in self.others))
+
+
+class PFDuplicateNameError(PFInterfaceError, ValueError):
+    """Several objects have the same name where names must identify the objects (e.g. as the keys of a dict).
+
+    Attributes:
+        duplicates: The objects of each name that occurs more than once, by name.
+    """
+
+    def __init__(self, duplicates: dict[str, list], key_description: str) -> None:
+        self.duplicates = duplicates
+        examples = "; ".join(
+            f"'{name}': " + ", ".join(obj.GetFullName() for obj in objects)
+            for name, objects in list(duplicates.items())[:3]
+        )
+        more = f" and {len(duplicates) - 3} more" if len(duplicates) > 3 else ""
+        self.message = (
+            f"{len(duplicates)} {key_description}(s) belong to more than one object ({examples}{more}). "
+            'Use key="full_name" or a function that gives each object a distinct key.'
+        )
+        super().__init__(self.message)
