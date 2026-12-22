@@ -5,6 +5,11 @@ number-sections: false
 ---
 
 
+## v0.7.1
+Bug fix, no breaking changes.
+
+- Fixed: with Python 3.11, every CIM attribute (`CimAttribute`, e.g. `SynchronousMachine.ratedS` of `machine.cim`) gave the docstring of the `CimAttribute` class as its description instead of its own, because `property` subclasses take the class docstring before Python 3.12
+
 ## v0.7.0
 New functions and bug fixes, no breaking changes.
 
