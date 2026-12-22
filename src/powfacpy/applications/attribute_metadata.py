@@ -84,21 +84,36 @@ def _strip_marker(text: str) -> str:
     return text.split("|", 1)[0].strip()
 
 
+def _split_description(description: str) -> tuple[str, list[str]]:
+    """Split an attribute description into its label and its raw option segments.
+
+    Options follow a colon directly (``"Phase:a:b:c"``). A colon followed by a space is part of the label: the live API puts the dialog group in front of the label that way (``EvtShc.ZfaultInp`` -> ``"Fault Impedance: Input:Resistance, Reactance:Impedance, Angle:..."``, ``EvtShc.R_f`` -> ``"Fault Impedance: Resistance"``). A blank segment (``"Quantity: :Single Point:RMS"``) is an empty option, not part of the label, so the codes after it keep their position.
+    """
+    label, *segments = description.split(":")
+    while segments and segments[0].startswith(" ") and segments[0].strip():
+        label += ":" + segments.pop(0)
+    return label, segments
+
+
 def _parse_inline_options(description: str | None) -> dict[int, str]:
     """Parse ``"Label:opt0:opt1:..."`` (optionally ``"...:&2&opt:&5&opt"``).
 
     Returns ``{}`` unless the string has at least two colon-separated option
     segments that look like enum entries (short, no sentence punctuation), so a
-    prose description that happens to contain a colon is not misread.
+    prose description that happens to contain a colon is not misread. The label may itself contain ``": "`` (see `_split_description`); a blank option keeps its code as an empty name.
     """
     if not description or ":" not in description:
         return {}
-    label, *raw_options = description.split(":")
+    _, raw_options = _split_description(description)
     if len(raw_options) < 2:
         return {}
     # the last option may carry the label's trailing "|abbreviation"
     raw_options[-1] = raw_options[-1].split("|", 1)[0]
-    raw_options = [option.strip() for option in raw_options if option.strip()]
+    raw_options = [option.strip() for option in raw_options]
+    while raw_options and not raw_options[-1]:  # a trailing colon adds no option
+        raw_options.pop()
+    if len(raw_options) < 2:
+        return {}
 
     explicit = [_EXPLICIT_CODE.match(option) for option in raw_options]
     if all(explicit):
@@ -191,7 +206,7 @@ class AttributeMetadata(ApplicationBase):
         if not description:
             return None
         # drop any inline option list; the label may still carry "~" and "|abbrev"
-        full = description.partition(":")[0].lstrip("~")
+        full = _split_description(description)[0].lstrip("~")
         if "|" in full:
             long_form, short_form = full.split("|", 1)
             return short_form.strip() if short else long_form.strip()

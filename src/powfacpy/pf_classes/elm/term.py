@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Callable
 
+from powfacpy import cim
 from powfacpy.base.active_project import ActiveProjectCached
 from powfacpy.pf_classes.protocols import ElmTerm, PFGeneral, StaCubic, StaPll
 
@@ -12,10 +13,12 @@ RMS_BAL = ResVar.RMS_Bal
 
 
 class Terminal(ElmBase):
+    """Wrapper for `ElmTerm` (terminal / busbar)."""
 
     __slots__ = ()
 
     def __init__(self, obj: ElmTerm) -> None:
+        """Wrap the `ElmTerm` object `obj`."""
         super().__init__(obj)
         self._obj: ElmTerm
 
@@ -28,7 +31,13 @@ class Terminal(ElmBase):
         instance = super().__new__(cls)
         return instance
 
+    @property
+    def cim(self) -> cim.ConnectivityNode:
+        """CIM / CGMES 3.0 view of the terminal (`powfacpy.cim.ConnectivityNode`), e.g. `terminal.cim.BaseVoltage.nominalVoltage`, `terminal.cim.Connector` (busbar section or junction), `terminal.cim.VoltageLimits`."""
+        return cim.ConnectivityNode(self)
+
     def get_cubicle_of_connected_elm(self, elm: PFGeneral) -> StaCubic:
+        """The cubicle of the terminal that connects `elm`, or None if `elm` is not connected to the terminal."""
         for cub in self._obj.GetConnectedCubicles():
             if cub.GetBranch() == elm:
                 return cub

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from powfacpy import cim
 from powfacpy.pf_classes.protocols import ElmPvsys
 from powfacpy.pf_classes.elm.elm_base import (
     ElmBase,
@@ -18,6 +19,7 @@ class PVSystem(ElmBase, SinglePortBase, QVCharacteristicBase, ElmPlantControlled
     __slots__ = ()
 
     def __init__(self, obj: ElmPvsys) -> None:
+        """Wrap the `ElmPvsys` object `obj`."""
         super().__init__(obj)
         self._obj: ElmPvsys
 
@@ -25,3 +27,8 @@ class PVSystem(ElmBase, SinglePortBase, QVCharacteristicBase, ElmPlantControlled
         """Implemented only to add type hints for the created instance."""
         instance = super().__new__(cls)
         return instance
+
+    @property
+    def cim(self) -> cim.PowerElectronicsConnection:
+        """CIM / CGMES 3.0 view of the PV system (`powfacpy.cim.PowerElectronicsConnection`): CIM attribute names, CGMES units (converted from the element's kW/kvar/kVA) and the CGMES load sign convention, e.g. `element.cim.ratedS`, `element.cim.p`, `element.cim.PowerElectronicsUnit.maxP`."""
+        return cim.PowerElectronicsConnection(self)

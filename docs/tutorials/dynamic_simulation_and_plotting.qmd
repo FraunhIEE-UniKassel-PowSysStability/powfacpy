@@ -197,6 +197,89 @@ for col in df.columns:
 pfplt.plot_from_pandas_using_comtrade(df)
 ```
 
+# Short-Circuit Events
+
+`create_dyn_sim_event` creates any event from its *PowerFactory* attributes. For a short-circuit event (`EvtShc`), these attributes are hard to get right. The fault type and the faulted phases are integer codes in different attributes (`i_shc`; `i_pspgf`, `i_p2psc` or `i_p2pgf`). If the phases are not set, *PowerFactory* uses its defaults, phase a or phases a-b. Where the fault impedance `R_f` + j`X_f` sits also depends on the fault type.
+
+`create_short_circuit_event` takes the fault in the vocabulary of CIM's `Fault` class instead. You give the `kind` ("lineToGround", "lineToLine", "lineToLineToGround"), the faulted `phases` ("ABC", "BC", "A", ...) and the impedance in ohm: the ground part between each faulted phase and ground, and the line-to-line part between each pair of faulted phases. A fault on all three phases is a three-phase fault.
+
+The study case's own events are used further below, so we work on a copy of the study case. We replace its events with a two-phase fault between phases b and c at Bus 16 through 20 Ω, cleared after 100 ms:
+
+```{python}
+try:
+    app.Hide()
+    fault_case = pfds.act_prj.copy_single_obj(
+        study_case, study_case.GetParent(), new_name="2.1 Two-phase fault (tutorial)"
+    )
+    fault_case.Activate()
+    pfds.clear_all_dyn_sim_events()
+    bus_16 = r"Network Model\Network Data\Grid\Bus 16"
+    fault, clear = pfds.create_short_circuit_event(
+        "Fault Bus 16", bus_16, time=0.1, kind="lineToLine", phases="BC",
+        clear_time=0.2, r_line_to_line=20.0,
+    )
+finally:
+    app.Show()
+fault.fault, fault.i_shc, fault.i_p2psc, fault.R_f
+```
+
+The method returns the events wrapped in `ShortCircuitEvent`. Its `fault` property reads the fault back in CIM terms. Other attributes are those of the `EvtShc`: fault type 1 (two-phase), phase selection 1 (b-c) and the line-to-line resistance as `R_f`.
+
+An unbalanced fault needs an unbalanced simulation (`iopt_net` "rst"). A balanced RMS simulation turns every fault into a three-phase fault. The phase voltages at Bus 16:
+
+```{python}
+from powfacpy.applications.results import Results
+
+RMS_unbal = ResVar.RMS_Unbal
+phase_voltages = [RMS_unbal.ElmTerm.m_u_A.value, RMS_unbal.ElmTerm.m_u_B.value, RMS_unbal.ElmTerm.m_u_C.value]
+try:
+    app.Hide()
+    pfds.act_prj.clear_elmres()
+    pfds.act_prj.add_results_variable(bus_16, phase_voltages)
+    pfds.initialize_and_run_sim({"iopt_sim": "rms", "iopt_net": "rst"}, {"tstop": 0.5})
+    df_fault = Results(app).export_to_pandas()
+finally:
+    app.Show()
+df_fault.droplevel(0, axis=1).plot(grid=True, xlabel="Time (s)", ylabel="Voltage (p.u.)")
+```
+
+The faulted phases b and c drop most during the fault. They drop by different amounts, because the 20 Ω between them carries the fault current. The healthy phase a drops less.
+
+The mapping from the CIM description to the event's attributes is also available without *PowerFactory*: `fault_attributes` returns the attributes. Simulator-independent code can use it, for example the test plans of [gridcomply](https://github.com/FraunhIEE-UniKassel-PowSysStability/gridcomply).
+
+```{python}
+from powfacpy.pf_classes.evt.shc import fault_attributes
+
+fault_attributes("lineToLine", "ABC", r_line_to_line=30.0)
+```
+
+*PowerFactory*'s fault impedance sits in a different place for each fault type. Simulations show where (RMS and EMT, *PowerFactory* 2026 SP3), and `fault_attributes` converts the CIM impedance accordingly:
+
+- single phase to ground: between the phase and ground; this is the ground part;
+- two-phase: between the two phases; this is the line-to-line part;
+- three-phase: in each phase, to a common star point; this is the ground part, a third of the line-to-line part (the star equivalent of the delta in the example above), or both in parallel;
+- two-phase to ground: in each faulted phase, to a common point bolted to ground. No CIM impedance with a ground part describes that, so `fault_attributes` raises an error for it. Only a bolted ground part is mapped.
+
+An existing event can be wrapped as well. `set_fault` changes the fault, and `fault` reads it. Here we read the events of the original study case and then delete the copy:
+
+```{python}
+from powfacpy.pf_classes.evt.shc import ShortCircuitEvent
+
+try:
+    app.Hide()
+    study_case.Activate()
+    fault_case.Delete()
+    events_folder = pfds.act_prj.get_events_folder_from_initial_conditions_calc()
+    original_events = {
+        event.loc_name: ShortCircuitEvent(event).fault for event in events_folder.GetContents("*.EvtShc")
+    }
+finally:
+    app.Show()
+original_events
+```
+
+The original study case has a three-phase fault (read as "lineToLine" on "ABC"). Its clearing event has no fault (`None`).
+
 # Getting Objects from the Initial Conditions Calculation (ComInc)
 A common source of error is that users access wrong objects from the active study case without noticing. For example, they access a `Results Object (ElmRes)` which they assume to be used in their time-domain simulation, but actually multiple `ElmRes` objects exist in the study case and the `Initial Conditions Calculation (ComInc)` uses a different one to store simualion results.
 

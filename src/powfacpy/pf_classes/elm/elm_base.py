@@ -10,27 +10,141 @@ from typing import Callable
 from powfacpy.exceptions import PFInvalidCondition, PFInterfaceError
 from powfacpy.pf_classes.protocols import ElmComp, PFGeneral, ElmNet
 from powfacpy.base.base import BaseChildStatic
-from powfacpy.base.active_project import ActiveProject
+from powfacpy.base.active_project import ActiveProject, ActiveProjectCached
 
 
 
 class ElmBase(BaseChildStatic):
+    """Base class of the wrappers of PowerFactory elements (`Elm*`): all attributes and methods of the wrapped object are available on the wrapper (see `BaseChildStatic`)."""
+
     __slots__ = ()
 
     def __init__(self, obj: PFGeneral) -> None:
+        """Wrap a PowerFactory element."""
         super().__init__(obj)
 
     def set_out_of_service(self):
+        """Put the element out of service (`outserv` = 1)."""
         self._obj.outserv = 1
 
     def set_into_service(self):
+        """Put the element into service (`outserv` = 0)."""
         self._obj.outserv = 0
 
     def get_parent_grid(self) -> ElmNet:
+        """The grid (`ElmNet`) the element is stored in."""
         act_prj = ActiveProject()
         return act_prj.get_upstream_obj(
             self._obj, lambda x: x.GetClassName() == "ElmNet"
         )
+
+
+class TypedElementBase(ABC):
+    """Mixin for network elements whose electrical data lives on a type (`typ_id`) that several elements can share, e.g. `ElmSym` / `TypSym`, `ElmTr2` / `TypTr2`.
+
+    Changing a shared type in place would silently change every element that uses it. Setters that write the type therefore go through `_writable_type`, which raises for a shared type unless `copy_shared_type` is True, in which case the element first gets a private copy of its type.
+
+    Always mixed together with `ElmBase`, so `self._obj` is the wrapped PowerFactory object. Put it before `SinglePortBase` in the bases, so its `_check_type_writable` replaces the no-op of `SinglePortBase`.
+
+    Not meant for elements whose `typ_id` is a model definition that is shared on purpose (`ElmComp`, `ElmDsl`: a `BlkDef`).
+    """
+
+    __slots__ = ()
+
+    #: PowerFactory classes of the elements that can use the same type as this element, e.g. ("ElmSym", "ElmAsm"). Empty: only elements of the element's own class.
+    _classes_sharing_type: tuple[str, ...] = ()
+
+    def get_elements_sharing_type(self) -> list[PFGeneral]:
+        """Other calculation-relevant elements that use the same type as this element.
+
+        Only the active network is considered, and elements are compared by their full names: `GetReferences()` of the type also returns variation-stage shadows of the element itself, and PowerFactory's `==` between such handles is unreliable.
+
+        Returns:
+            list[PFGeneral]: The other elements (empty if the element has no type or the type is private).
+        """
+        element_type = self._obj.typ_id
+        if element_type is None:
+            return []
+        type_name = element_type.GetFullName()
+        own_name = self._obj.GetFullName()
+        act_prj = ActiveProjectCached()
+        classes = self._classes_sharing_type or (self._obj.GetClassName(),)
+        elements = [
+            element
+            for class_name in classes
+            for element in act_prj.get_calc_relevant_obj(
+                f"*.{class_name}", error_if_non_existent=False
+            )
+        ]
+        return [
+            element
+            for element in elements
+            if element.GetFullName() != own_name
+            and element.typ_id is not None
+            and element.typ_id.GetFullName() == type_name
+        ]
+
+    def _check_type_writable(self, copy_shared_type: bool) -> None:
+        """Raise if the element's type cannot be modified in place.
+
+        Args:
+            copy_shared_type: Whether the caller allows giving the element a private copy of a shared type; if True, a shared type is not an error.
+
+        Raises:
+            PFInterfaceError: If the element has no type, or if the type is shared with other elements and `copy_shared_type` is False.
+        """
+        obj = self._obj
+        if obj.typ_id is None:
+            raise PFInterfaceError(
+                f"'{obj.loc_name}' has no type ('typ_id'); its type cannot be modified."
+            )
+        others = self.get_elements_sharing_type()
+        if others and not copy_shared_type:
+            names = ", ".join(sorted(o.loc_name for o in others))
+            raise PFInterfaceError(
+                f"The type '{obj.typ_id.loc_name}' of '{obj.loc_name}' is shared with "
+                f"{len(others)} other element(s) ({names}). Pass copy_shared_type=True "
+                "to give this element a private copy of its type first."
+            )
+
+    def _writable_type(self, copy_shared_type: bool) -> PFGeneral:
+        """Return the element's type, ready to be modified in place.
+
+        Runs `_check_type_writable`; if the type is shared and `copy_shared_type` is True, the element is first given a private copy of its type (next to the original, named "<type> (<element>)") and `typ_id` is re-pointed to it.
+
+        Args:
+            copy_shared_type: Give the element a private copy of a shared type instead of raising.
+
+        Returns:
+            PFGeneral: The type to modify (the copy, or the original if it was private).
+        """
+        self._check_type_writable(copy_shared_type)
+        element_type = self._obj.typ_id
+        if self.get_elements_sharing_type():
+            act_prj = ActiveProjectCached()
+            # not use_existing: several elements can share both a type and a
+            # loc_name (a fleet built from one template), and use_existing would
+            # then hand them all the same "copy" - collapsing the private types
+            # back into one. A name clash instead auto-suffixes "(1)", "(2)".
+            element_type = act_prj.copy_single_obj(
+                element_type,
+                element_type.GetParent(),
+                new_name=f"{element_type.loc_name} ({self._obj.loc_name})",
+                overwrite=False,
+                use_existing=False,
+            )
+            self._obj.typ_id = element_type
+        return element_type
+
+    def make_type_private(self) -> PFGeneral:
+        """Give the element a private copy of its type if it currently shares one.
+
+        The copy is created next to the original and `typ_id` is re-pointed to it. Call this once - e.g. on a fleet built from a single template - before changing each element's type data individually.
+
+        Returns:
+            PFGeneral: The element's type (the copy, or the original if it was already private).
+        """
+        return self._writable_type(copy_shared_type=True)
 
 
 class SinglePortBase(ABC):
@@ -45,26 +159,32 @@ class SinglePortBase(ABC):
 
     @property
     def terminal(self):
+        """The terminal (`ElmTerm`) the element is connected to."""
         return self.bus1.cterm
 
     @property
     def number_of_parallel_units(self) -> int:
+        """Number of parallel units (`ngnum`)."""
         return self._obj.ngnum
 
     @property
     def p(self):
+        """Active power dispatch per parallel unit (`pgini`), generator orientation."""
         return self._obj.pgini
 
     @p.setter
     def p(self, p: float):
+        """Set the active power dispatch per parallel unit (`pgini`)."""
         self._obj.pgini = p
 
     @property
     def q(self) -> float:
+        """Reactive power dispatch per parallel unit (`qgini`), generator orientation."""
         return self._obj.qgini
 
     @q.setter
     def q(self, q: float):
+        """Set the reactive power dispatch per parallel unit (`qgini`)."""
         self._obj.qgini = q
 
     @property
@@ -133,6 +253,7 @@ class SinglePortBase(ABC):
     def set_active_power_operational_limits(
         self, minimum: float, maximum: float
     ) -> None:
+        """Set the active power operational limits per parallel unit (`Pmin_uc`, `Pmax_uc`) [MW]."""
         self._obj.Pmin_uc = minimum
         self._obj.Pmax_uc = maximum
 
@@ -143,6 +264,7 @@ class SinglePortBase(ABC):
     def set_reactive_power_operational_limits(
         self, minimum: float, maximum: float
     ) -> None:
+        """Set the reactive power operational limits per parallel unit (`cQ_min`, `cQ_max`) [Mvar]. If the limits were taken from the machine type (`iqtype` = 1), switches to the element's own limits (with a warning)."""
         obj = self._obj
         if obj.HasAttribute("iqtype") and obj.iqtype == 1:
             warnings.warn(
@@ -154,12 +276,14 @@ class SinglePortBase(ABC):
         obj.cQ_max = maximum
 
     def _adapt_active_power_limits(self, active_power: float) -> None:
+        """Widen (never narrow) the active power operational limits to include `active_power`."""
         minimum, maximum = self.get_active_power_operational_limits()
         widened = (min(minimum, active_power), max(maximum, active_power))
         if widened != (minimum, maximum):
             self.set_active_power_operational_limits(*widened)
 
     def _adapt_reactive_power_limits(self, reactive_power: float) -> None:
+        """Widen (never narrow) the reactive power operational limits to include `reactive_power`; does nothing (with a warning) if the element has a capability curve."""
         if self._obj.pQlimType is not None:
             warnings.warn(
                 f"'{self._obj.loc_name}' has a reactive power capability curve "
@@ -181,7 +305,7 @@ class SinglePortBase(ABC):
 
     # ---- rated power ------------------------------------------------------
     def _check_type_writable(self, copy_shared_type: bool) -> None:
-        """Raise if a setter that modifies this element's type cannot be applied. No-op by default; `SynchronousMachine` overrides it (its rating and inertia live on a possibly shared `TypSym`)."""
+        """Raise if a setter that modifies this element's type cannot be applied. No-op by default; `TypedElementBase` replaces it for elements whose data lives on a possibly shared type (e.g. `SynchronousMachine`: rating and inertia on `TypSym`)."""
         del copy_shared_type
 
     def set_rated_apparent_power(
@@ -227,6 +351,7 @@ class SinglePortBase(ABC):
         scale_step_up_transformer: bool = False,
         copy_shared_type: bool = False,
     ) -> None:
+        """Scale the rated apparent power of the whole station by `factor` (see `set_rated_apparent_power` for the arguments)."""
         self.set_rated_apparent_power(
             self.rated_apparent_power * factor,
             scale_setpoints=scale_setpoints,
@@ -353,10 +478,12 @@ class ElmPlantControlledBase(ABC):
 
     @property
     def composite_frame(self) -> ElmComp:
+        """The composite model (plant model) the element belongs to (`c_pmod`), or None."""
         return self._obj.c_pmod
 
     @composite_frame.setter
     def composite_frame(self, frame: ElmComp) -> None:
+        """Set `c_pmod`. PowerFactory 2026 refuses this (`c_pmod` is read-only there); assign the element to a slot of the composite model instead (e.g. `CompositeModel.fill_free_slot`)."""
         self._obj.c_pmod = frame
 
     def get_network_elements_of_plant_model(

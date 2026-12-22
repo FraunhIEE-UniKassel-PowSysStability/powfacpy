@@ -1,0 +1,151 @@
+---
+title: 'PowerFactory Known Issues and Pitfalls'
+toc: true
+number-sections: false
+---
+
+This page collects behaviour of the *PowerFactory* Python API that we found surprising while developing *powfacpy*: bugs, writes that are silently ignored, and pitfalls of the object model. Each entry says with which *PowerFactory* version it was observed and what *powfacpy* does about it.
+
+The list is not complete and not an official list of *DIgSILENT*: report bugs to the *DIgSILENT* support as well. Entries marked as *pinned* are checked by [`tests/test_powerfactory_known_issues.py`](../../tests/test_powerfactory_known_issues.py) (or the test named in the entry): if a *PowerFactory* update changes the behaviour, the test fails, and this page and the workaround in *powfacpy* need an update. Additions are welcome, see [how to contribute](how_to_contribute.qmd).
+
+Rejected writes raise an `AttributeError` with a generic message, e.g. "setting attribute 'vecgrp' of 'DataObject' object failed", whether the attribute is read-only or the value is invalid (e.g. an unknown fault type of a short-circuit event).
+
+## Bugs
+
+### Writing the copper losses of a two-winding transformer type corrupts its impedance
+
+- **Observed with:** 2026 SP3. *Pinned.*
+- **Symptom:** Writing `TypTr2.pcutr` (copper losses), even its current value, sets the stored impedance to zero: `x1pu` and `uktr` become 0 and `r1pu`, `pcutr` take values around 1e-38.
+- **Background:** *PowerFactory* 2026 stores the positive sequence impedance of the type as `r1pu` and `x1pu` (per unit of the rating) and derives `uktr`, `uktrr` and `pcutr` from them. The copper losses follow a change of the rating `strn` by themselves.
+- **In powfacpy:** `TransformerTwoWinding.set_rated_apparent_power` no longer writes `pcutr` (before, it wiped the impedance). The CIM view writes `r1pu` and `x1pu` (`hv_end.r`, `hv_end.x`) and checks that *PowerFactory* kept the value. Write `r1pu` and `x1pu` instead of `uktr` and `pcutr`.
+
+### CGMES export writes into the parent of the target folder
+
+- **Observed with:** 2026 SP3. Checked by `tests/cim/test_cim_export.py`.
+- **Symptom:** With an empty archive name (`archiveName`), the CGMES export command (`ComCimdbexp`) takes the last component of the target folder (`targetFolder`) as the archive name, so the files land in the parent folder.
+- **In powfacpy:** `CGMES.cgmes_export` sets the archive name before the target folder.
+
+### Plot data series inherit the line width of the previous series
+
+- **Observed with:** older versions, not rechecked.
+- **Symptom:** A curve added to a data series of a plot without a line width gets the line width of the previous curve.
+- **In powfacpy:** The plot interface sets the standard line width explicitly.
+
+### Results file of a plot is not updated with "auto search"
+
+- **Observed with:** older versions, not rechecked.
+- **Symptom:** Even with the automatic results file search (`autoSearchResultFile`) on, *PowerFactory* uses `userSelectedResultFile`, not `autoSelectedResultFile`, and the automatic search must be switched off and on once to take effect.
+- **In powfacpy:** The plot interface does both when it adjusts the results file of a plot.
+
+### Names ending with a dot
+
+- **Observed with:** older versions, not rechecked.
+- **Symptom:** An object whose name ends with "." is not found by its path.
+- **In powfacpy:** The error message of a failed path lookup suggests adding another dot ("..").
+
+## Writes that are ignored, and read-only attributes
+
+### Short-circuit voltage of a two-winding transformer type
+
+- **Observed with:** 2026 SP3. *Pinned.*
+- **Symptom:** Writing `TypTr2.uktr` (and `uktrr`, `uk0tr`) changes nothing; no error is raised.
+- **In powfacpy:** See the bug above: write `r1pu` and `x1pu`.
+
+### Unknown local controller strings
+
+- **Observed with:** 2025 SP5 and 2026 SP3. *Pinned.*
+- **Symptom:** Setting the local controller `av_mode` of `ElmSym`, `ElmGenstat` or `ElmPvsys` to an unknown string (e.g. "Q(V)") raises nothing and keeps the old value. Valid values: "constv", "vdroop", "idroop", "constq", "qpchar", "qvchar", "constc", "cpchar".
+- **In powfacpy:** The setters of *powfacpy* that write `av_mode` use only valid values; validate your own values before writing.
+
+### Any plant category is accepted
+
+- **Observed with:** 2026 SP3. *Pinned.*
+- **Symptom:** The plant category `aCategory` of a generator accepts any string. The CGMES export then exports a plain `GeneratingUnit`, or no unit at all for a static generator.
+- **In powfacpy:** The CIM views map unknown categories as *PowerFactory*'s export does (see `GENERATING_UNIT_CLASSES` and `POWER_ELECTRONICS_UNIT_CLASSES` in `powfacpy.cim`).
+
+### Vector group of a two-winding transformer type is read-only
+
+- **Observed with:** 2026 SP3. *Pinned.*
+- **Symptom:** Writing `TypTr2.vecgrp` raises an `AttributeError`.
+- **In powfacpy:** Set the winding connections `tr2cn_h`, `tr2cn_l` and the phase shift `nt2ag` (the CIM view's `connectionKind` does this).
+
+### Composite model of a machine is read-only
+
+- **Observed with:** 2026 SP3. *Pinned.*
+- **Symptom:** Writing `c_pmod` of an element (the composite model it belongs to) raises an `AttributeError`.
+- **In powfacpy:** Assign the element to a slot of the composite model instead (`CompositeModel.fill_free_slot`). To detach an element, delete the composite model.
+
+### Numeric columns of Modelica model types
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** The numeric enumeration columns of a Modelica model type (`TypMdl`, e.g. `inputType`, `inputVariability`) ignore writes of a whole list; the string columns accept them.
+- **In powfacpy:** `powfacpy.applications.modelica` writes these columns element by element (`SetAttribute("inputType:0", 0)`).
+
+## Object model pitfalls
+
+### Connections of elements in an inactive grid read `None`
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** `bus1`, `bus2`, ... read `None` for every element of a grid that is not active, although the connections are kept (they are stored on the cubicles, `StaCubic.obj_id`). Activating the grid restores them. Exporting such a grid (`.pfd`) or creating a project version does not change this.
+- **In powfacpy:** `Networks.copy_grid` activates a copied grid once, so that its topology is built. Activate a grid before reading or changing its connections.
+
+### Copying an active grid does nothing
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** `AddCopy` of an active grid (`ElmNet`) returns nothing and copies nothing.
+- **In powfacpy:** `Networks.copy_grid` deactivates the study case for a retry. Do not deactivate the single grid instead: switching the activation of a single grid corrupted the state of the RMS simulation for the rest of the session (later simulations crashed).
+
+### References include variation shadows, and `==` between handles is unreliable
+
+- **Observed with:** 2025 SP5, not rechecked with 2026.
+- **Symptom:** `GetReferences()` of a type also returns shadows of the referencing element from variation stages, and comparing such handles with `==` is unreliable.
+- **In powfacpy:** `TypedElementBase.get_elements_sharing_type` looks at the calculation-relevant elements of the active network and compares full names (`GetFullName()`).
+
+### Modelica model types only in the project's model library
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** `CreateObject("TypMdl", ...)` returns `None` outside the project's folder for dynamic models (or its subfolders). The folder's name differs between projects ("Dynamic Models", "User Defined Models"), and a folder created by hand is not reliably accepted. The parameters of a new Modelica model instance (`ElmMdl`) cannot be set with `SetAttribute` right after its type is assigned.
+- **In powfacpy:** `powfacpy.applications.modelica` finds the folder with `app.GetProjectFolder("blk")`; `ModelicaModel.create_model` warns about the parameters.
+
+### Units of PV systems
+
+- **Observed with:** all versions.
+- **Symptom:** `ElmPvsys` stores its powers in kW, kvar and kVA (`sgn`, `pgini`, `qgini`, `cQ_min`, `cQ_max`, ...), `ElmGenstat` and `ElmSym` in MW, Mvar and MVA.
+- **In powfacpy:** The CIM views convert to MW, Mvar and MVA. Mind the unit when writing attributes of PV systems directly.
+
+### Input values and actual values
+
+- **Observed with:** all versions.
+- **Symptom:** With a characteristic assigned to an input (e.g. the dispatch `pgini`), the value used in calculations and in the CGMES export is the actual value (`pgini_a`). Writing the input does not change it while the characteristic applies.
+- **In powfacpy:** The CIM views read the actual values (see the [CIM views tutorial](../tutorials/cim_views.qmd)).
+
+### Single precision
+
+- **Observed with:** all versions.
+- **Symptom:** Many attributes are stored in single precision, so a value read back differs from the written one in the 7th or 8th significant digit (e.g. 0.85 reads 0.8500000238418579).
+- **In powfacpy:** Compare with a relative tolerance (about 1e-5), e.g. `math.isclose(a, b, rel_tol=1e-5)` or `pytest.approx(b, rel=1e-5)`.
+
+### Undocumented project export command
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** The Python reference documents only the import of `.pfd` files (`ComPfdimport`); the export command `ComPfdexport` works too (attributes `g_file`, `g_objects`).
+- **In powfacpy:** `ActiveProject.export_to_pfd`.
+
+### Licence held by a running PowerFactory
+
+- **Observed with:** 2025 SP5.
+- **Symptom:** While a *PowerFactory* GUI holds the licence, `powerfactory.GetApplicationExt()` from another Python process fails (`ExitError 4002`).
+- **In powfacpy:** Close the GUI before running scripts or the test suite in a separate process.
+
+## How PowerFactory exports CGMES
+
+These are choices of *PowerFactory*'s CGMES 3.0 export rather than bugs. The CIM views of *powfacpy* reproduce them, see the [CIM views tutorial](../tutorials/cim_views.qmd).
+
+- An element gets its CIM identifier (`cimRdfId`, the mRID) at its first export. Objects without a *PowerFactory* object of their own (generating units, regulating controls, transformer ends, tap changers, base voltages) get identifiers derived during the export.
+- Elements that are not connected to the network are not exported.
+- The series impedance and the magnetising admittance of a two-winding transformer are both on end 1 (HV side), in ohm and siemens referred to its rated voltage; end 2 has zeros.
+- The phase angle clock of a transformer is not exported; `Equipment.aggregate` is omitted when it is false.
+- The normal tap position (`normalStep`) is the current tap position, and `ltcFlag` is whether automatic tap changing is on. A continuous tap changer has no deadband. A tap changer with a single tap position is not exported.
+- A terminal's high voltage limit is exported even if `vmax` is 0; the low limit only if `vmin` is set; an internal node has no limits.
+- The damping of a synchronous machine is exported as 0, the rated and stored energy of a battery as 0.
+- A generator that may run as a condenser is in condenser mode while its actual active power is 0.
