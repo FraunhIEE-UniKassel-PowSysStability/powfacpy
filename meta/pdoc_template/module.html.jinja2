@@ -1,0 +1,15 @@
+{#- pdoc lists only the submodules named in a package's __all__, so the page of powfacpy (whose __all__ holds only ActiveProject and ActiveProjectCached) would link to no submodule. List the direct submodules among all documented modules instead. -#}
+{% extends "default/module.html.jinja2" %}
+{% block nav_submodules %}
+    {% set prefix = module.modulename ~ "." %}
+    {% for fullname in all_modules | sort if fullname.startswith(prefix) and "." not in fullname[prefix | length:] %}
+        {% if loop.first %}
+            <h2>Submodules</h2>
+            <ul>
+        {% endif %}
+                <li><a href="{{ module.name }}/{{ fullname[prefix | length:] }}.html">{{ fullname[prefix | length:] }}</a></li>
+        {% if loop.last %}
+            </ul>
+        {% endif %}
+    {% endfor %}
+{% endblock %}
