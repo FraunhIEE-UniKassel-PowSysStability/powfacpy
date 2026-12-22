@@ -46,6 +46,8 @@ class CimAttribute(property):
     ) -> None:
         """Create the attribute; `fget`, `fset`, `fdel` and `doc` as for `property`, the keyword arguments as described in the class docstring."""
         super().__init__(fget, fset, fdel, doc)
+        # Python < 3.12 gives a property subclass with a class docstring that class docstring instead of the getter's
+        self.__doc__ = doc if doc is not None else getattr(fget, "__doc__", None)
         self.profile = profile
         self.unit = unit
         self.source = source
