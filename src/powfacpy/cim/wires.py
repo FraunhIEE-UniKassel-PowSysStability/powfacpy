@@ -1,4 +1,4 @@
-"""CIM package Wires: `RegulatingCondEq`, `RegulatingControl`, `RotatingMachine`, `SynchronousMachine`, `PowerElectronicsConnection`, `BusbarSection`, `Junction`, `PowerTransformer`, `PowerTransformerEnd`, `RatioTapChanger`, `TapChangerControl`.
+"""CIM package Wires: `RegulatingCondEq`, `RegulatingControl`, `RotatingMachine`, `SynchronousMachine`, `PowerElectronicsConnection`, `EnergyConsumer`, `BusbarSection`, `Junction`, `PowerTransformer`, `PowerTransformerEnd`, `RatioTapChanger`, `TapChangerControl`.
 
 Power flows follow the CGMES load sign convention: positive values flow from the network into the equipment, so a generator feeding the grid has a negative `p`. PowerFactory's dispatch (`pgini`, `qgini`) is per parallel unit and, for a generator, in generator orientation; the views convert both. Powers are in MW/Mvar/MVA; `ElmPvsys` stores kW/kvar/kVA, which the views convert.
 
@@ -18,6 +18,7 @@ from powfacpy.exceptions import PFInterfaceError
 
 if TYPE_CHECKING:
     from powfacpy.cim.dynamics import SynchronousMachineTimeConstantReactance
+    from powfacpy.cim.load_model import LoadResponseCharacteristic
     from powfacpy.cim.production import GeneratingUnit, PowerElectronicsUnit
 
 SynchronousMachineKind = Literal[
@@ -385,6 +386,67 @@ class PowerElectronicsConnection(RegulatingCondEq):
         category = self._obj.aCategory if self._obj.HasAttribute("aCategory") else None
         unit_class = POWER_ELECTRONICS_UNIT_CLASSES.get(category)
         return unit_class(self._wrapper) if unit_class is not None else None
+
+
+#: Input modes of `ElmLod` (`mode_inp`) in which the active power `plini` is an input; in the others it is derived from other inputs.
+_LOAD_MODES_WITH_P_INPUT = ("DEF", "PC")
+
+
+class EnergyConsumer(ConductingEquipment):
+    """A generic user of energy at a point of the network: a load (`ElmLod`).
+
+    PowerFactory exports a load as a `ConformLoad` (adjusted by load scaling) or a `NonConformLoad` (not adjusted, `i_scale` 0), the subclasses the `cim` property of `powfacpy.pf_classes.elm.lod.Load` returns. Its voltage dependence is given by `LoadResponse`.
+    """
+
+    __slots__ = ()
+
+    @cim_attribute("SSH", "MW", source="plini_a")
+    def p(self) -> float:
+        """Active power drawn from the network (load sign convention: positive when consuming). It is the actual value (`plini_a`), as PowerFactory exports it: the input modified by the load's scaling factor (`scale0`), the scaling of its zone and characteristics assigned to it; for an unbalanced load the sum of the phases. Setting it writes the input `plini` (see the setter)."""
+        return self._obj.plini_a + 0.0
+
+    @p.setter
+    def p(self, value: float) -> None:
+        """Set the active power input (`plini`). With input mode P, cos(phi) ("PC") the power factor is kept; in modes without an active power input the mode is switched to P, Q ("DEF"), keeping the reactive power. Raises `PFInterfaceError` for an unbalanced load (its phase powers are the inputs)."""
+        obj = self._unbalanced_check()
+        if obj.mode_inp not in _LOAD_MODES_WITH_P_INPUT:
+            reactive_power = obj.qlini
+            obj.mode_inp = "DEF"
+            obj.qlini = reactive_power
+        obj.plini = value
+
+    @cim_attribute("SSH", "Mvar", source="qlini_a")
+    def q(self) -> float:
+        """Reactive power drawn from the network (load sign convention: positive for an inductive load, negative for a capacitive one). The actual value (`qlini_a`), like `p`. Setting it writes the input `qlini` (see the setter)."""
+        return self._obj.qlini_a + 0.0
+
+    @q.setter
+    def q(self, value: float) -> None:
+        """Set the reactive power input (`qlini`), switching the input mode to P, Q ("DEF") and keeping the active power. Raises `PFInterfaceError` for an unbalanced load."""
+        obj = self._unbalanced_check()
+        if obj.mode_inp != "DEF":
+            active_power = obj.plini
+            obj.mode_inp = "DEF"
+            obj.plini = active_power
+        obj.qlini = value
+
+    def _unbalanced_check(self) -> Any:
+        """The load, after checking that it is balanced (the setters cannot distribute a power over the phases of an unbalanced load).
+
+        Returns:
+            Any: The PowerFactory load.
+        """
+        obj = self._obj
+        if obj.i_sym:
+            raise PFInterfaceError(f"'{obj.loc_name}' is an unbalanced load: set the powers of its phases (plinir, qlinir, ...).")
+        return obj
+
+    @property
+    def LoadResponse(self) -> LoadResponseCharacteristic:
+        """The voltage dependence of the load, from its load type (`TypLod`); constant impedance for a load without a type, as PowerFactory exports it."""
+        from powfacpy.cim.load_model import LoadResponseCharacteristic
+
+        return LoadResponseCharacteristic(self._wrapper)
 
 
 class BusbarSection(DerivedIdentity, Connector):

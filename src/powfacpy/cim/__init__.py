@@ -22,6 +22,10 @@ A view presents a PowerFactory element as an object of an IEC CIM class, with CI
     hv.x                                # ohm, whole transformer on end 1
     lv.RatioTapChanger.step
 
+    load = Load(elm_lod).cim            # ConformLoad or NonConformLoad (by i_scale)
+    load.p                              # MW, the actual value (scaling, zone, characteristics applied)
+    load.LoadResponse.exponentModel     # voltage dependence from the load type
+
 The view classes mirror the CIM class hierarchy (one module per CIM package) and carry the CIM class names, so `cim.SynchronousMachine` (the view) is distinct from `powfacpy.pf_classes.elm.sym.SynchronousMachine` (the wrapper). Their mapping follows PowerFactory's own CGMES 3.0 export.
 """
 
@@ -54,6 +58,13 @@ from powfacpy.cim.production import (
     PowerElectronicsUnit,
     PowerElectronicsWindUnit,
 )
+from powfacpy.cim.load_model import (
+    CONSTANT_IMPEDANCE_NAME,
+    ConformLoad,
+    LoadResponseCharacteristic,
+    NonConformLoad,
+    energy_consumer_class,
+)
 from powfacpy.cim.operational_limits import LimitDirection, OperationalLimit, VoltageLimit
 from powfacpy.cim.wires import (
     CONNECTOR_CLASSES,
@@ -67,6 +78,7 @@ from powfacpy.cim.wires import (
     TransformerEnd,
     WindingConnection,
     PowerElectronicsConnection,
+    EnergyConsumer,
     RegulatingCondEq,
     RegulatingControl,
     RegulatingControlModeKind,
@@ -110,6 +122,12 @@ __all__ = [
     "SynchronousMachineKind",
     "SynchronousMachineOperatingMode",
     "PowerElectronicsConnection",
+    "EnergyConsumer",
+    "ConformLoad",
+    "NonConformLoad",
+    "energy_consumer_class",
+    "LoadResponseCharacteristic",
+    "CONSTANT_IMPEDANCE_NAME",
     "GeneratingUnit",
     "GENERATING_UNIT_CLASSES",
     "PowerElectronicsUnit",

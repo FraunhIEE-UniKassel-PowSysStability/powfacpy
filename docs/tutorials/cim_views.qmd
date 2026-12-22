@@ -37,10 +37,11 @@ These elements have views so far:
 | `ElmPvsys` | `PVSystem` | `PowerElectronicsConnection` | `PhotoVoltaicUnit`, `RegulatingControl` |
 | `ElmTerm` | `Terminal` | `ConnectivityNode` | `BaseVoltage`, `BusbarSection` or `Junction`, `VoltageLimit` |
 | `ElmTr2` | `TransformerTwoWinding` | `PowerTransformer` | `PowerTransformerEnd`, `RatioTapChanger`, `TapChangerControl` |
+| `ElmLod` | `Load` | `ConformLoad` or `NonConformLoad` | `LoadResponseCharacteristic` |
 
 : CIM views of *powfacpy* wrappers {#tbl-cimViews}
 
-We use the 39-bus New England system with distributed energy resources (`39_bus_with_der`), which has synchronous machines, wind and PV converters, a battery, terminals and transformers. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).
+We use the 39-bus New England system with distributed energy resources (`39_bus_with_der`), which has synchronous machines, wind and PV converters, a battery, terminals, transformers and loads. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).
 
 ```{python}
 # If you use IPython/Jupyter:
@@ -301,6 +302,42 @@ finally:
 tap_changer.TapChangerControl.to_dict()
 ```
 
+# Loads
+
+A load (`ElmLod`) is an `EnergyConsumer`: a `ConformLoad` if it is adjusted by load scaling, else a `NonConformLoad`. Its `p` and `q` are what *PowerFactory* exports, the actual power `plini_a` and `qlini_a`. This is the input power with the load's scaling factor (`scale0`), the scaling of its zone and characteristics applied. The loads of this project have a characteristic on their active power, so `p` differs from the input `plini`:
+
+```{python}
+from powfacpy.pf_classes.elm.lod import Load
+
+loads = {name: Load(obj) for name, obj in elements("*.ElmLod").items()}
+pd.DataFrame(
+    {
+        name: {"class": load.cim.cim_class, "plini": load.plini, "p": load.cim.p, "q": load.cim.q, "model": load.cim.LoadResponse.name}
+        for name, load in list(loads.items())[:5]
+    }
+).T
+```
+
+The voltage dependence of a load is its `LoadResponse`, from the load type. *PowerFactory*'s load type combines three terms with coefficients and exponents. The export gives an exponent model if P and Q each have a single term, as in the general load type of this project (P constant current, Q constant impedance):
+
+```{python}
+load_23 = loads["Load_23"].cim
+load_23.LoadResponse.to_dict()
+```
+
+Otherwise it is a ZIP model, with the fractions of constant power, current and impedance. A term counts as constant power if its exponent is 0, as constant current if it is 1, and as constant impedance for any other exponent. The characteristic is read-only, as it belongs to the load type, which other loads may share. The frequency dependence of the load type is not part of the export.
+
+Setting `p` or `q` writes the input `plini` or `qlini`. `Load_23` is given by P and cos(phi), so its reactive power followed the characteristic of its active power. Setting `q` switches the input mode to P, Q: the reactive power is then an input, and `q` reads the set 50 Mvar. The active power still has its characteristic, so `p` keeps differing from `plini`:
+
+```{python}
+try:
+    app.Hide()
+    load_23.q = 50.0
+finally:
+    app.Show()
+pd.Series({"mode_inp": loads["Load_23"].mode_inp, "qlini": loads["Load_23"].qlini, "q": load_23.q, "plini": loads["Load_23"].plini, "p": load_23.p})
+```
+
 # Writing values
 
 Most attributes have setters (see `writable` in the metadata). They take values in CIM terms and convert them to the *PowerFactory* attributes. Setting the active power of the idle machine `G 04` writes its dispatch `pgini`: 500 MW of generation is `p = -500` in the load sign convention.
@@ -441,7 +478,8 @@ pd.DataFrame({"view": unit_values, "export": {name: exported_unit.get(name) for 
 - The views target CGMES 3.0.
 - The mapping reproduces *PowerFactory*'s export, including its particular choices. For example, a transformer's normal tap position (`normalStep`) is its current tap position, and the high voltage limit of a terminal is exported even if `vmax` is 0.
 - Data that *PowerFactory* does not export is not mapped. Examples are the phase angle clock of a transformer, the damping of a machine, and the stored energy of a battery (exported as 0).
+- The load groups and areas that *PowerFactory* derives for the export, and the frequency dependence of loads, are not mapped.
 - Phase-shifting tap changers are not mapped. Neither are the partial dynamic models that *PowerFactory* exports for converters.
-- Objects whose mRID *PowerFactory* derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, ...) have `mRID` `None`.
+- Objects whose mRID *PowerFactory* derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, load response characteristics, ...) have `mRID` `None`.
 
 The docstrings of the view classes in `powfacpy.cim` give the *PowerFactory* source of every attribute.

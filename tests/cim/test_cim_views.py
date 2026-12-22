@@ -1,4 +1,4 @@
-"""Unit tests of the CIM views (no PowerFactory): the `CimAttribute` machinery, the conversions of the `SynchronousMachine` view (units, load sign convention, parallel machines, motors and condensers) on a fake `ElmSym`, of the `PowerElectronicsConnection` view on fake `ElmGenstat` / `ElmPvsys` elements, and of the `ConnectivityNode` and `PowerTransformer` views on a fake `ElmTerm` and `ElmTr2`.
+"""Unit tests of the CIM views (no PowerFactory): the `CimAttribute` machinery, the conversions of the `SynchronousMachine` view (units, load sign convention, parallel machines, motors and condensers) on a fake `ElmSym`, of the `PowerElectronicsConnection` view on fake `ElmGenstat` / `ElmPvsys` elements, of the `ConnectivityNode` and `PowerTransformer` views on a fake `ElmTerm` and `ElmTr2`, and of the load views (`ConformLoad` / `NonConformLoad`, `LoadResponseCharacteristic`) on a fake `ElmLod` and `TypLod`.
 
 That the conversions match PowerFactory's own CGMES export is checked in `test_cim_export.py`.
 """
@@ -13,6 +13,7 @@ from powfacpy import cim
 from powfacpy.cim import CimAttribute, CimView, cim_attribute
 from powfacpy.exceptions import PFInterfaceError
 from powfacpy.pf_classes.elm.genstat import StaticGenerator
+from powfacpy.pf_classes.elm.lod import Load
 from powfacpy.pf_classes.elm.pvsys import PVSystem
 from powfacpy.pf_classes.elm.sym import SynchronousMachine
 from powfacpy.pf_classes.elm.term import Terminal
@@ -784,3 +785,131 @@ def test_rejected_type_write_raises():
     obj.typ_id = Stubborn(**vars(obj.typ_id))
     with pytest.raises(PFInterfaceError):
         UnsharedTransformer(obj).cim.PowerTransformerEnd[0].x = 30.0
+
+
+# ---- EnergyConsumer (ElmLod) ---------------------------------------------
+
+
+def fake_typ_lod(**overrides) -> FakePF:
+    """A fake `TypLod` like PowerFactory's default "General Load Type": P constant current (bP 1, exponent 1), Q constant impedance (cQ 1, exponent 2).
+
+    Args:
+        **overrides: Attributes that replace the defaults.
+
+    Returns:
+        FakePF: The fake load type.
+    """
+    attributes = dict(
+        class_name="TypLod", loc_name="General Load Type",
+        aP=0.0, bP=1.0, kpu0=0.0, kpu1=1.0, kpu=2.0, aQ=0.0, bQ=0.0, kqu0=0.0, kqu1=1.0, kqu=2.0, kpf=0.0, kqf=0.0,
+    )
+    attributes.update(overrides)
+    return FakePF(**attributes)
+
+
+def fake_elm_lod(**overrides) -> FakePF:
+    """A fake balanced `ElmLod` in input mode P, Q ("DEF") whose actual power differs from its input (as with a scaling factor, zone scaling or characteristic), with a fake `TypLod`.
+
+    Args:
+        **overrides: Attributes that replace the defaults.
+
+    Returns:
+        FakePF: The fake load.
+    """
+    attributes = dict(
+        class_name="ElmLod", loc_name="Load 23", cimRdfId=["_125dc3cd-9a9e-4f70-b221-17a37059cb86"], outserv=0,
+        plini=247.5, qlini=84.6, plini_a=193.96, qlini_a=66.3, coslini=0.946, mode_inp="DEF", i_sym=0, i_scale=1,
+        typ_id=fake_typ_lod(),
+    )
+    attributes.update(overrides)
+    return FakePF(**attributes)
+
+
+@pytest.mark.unit
+def test_energy_consumer_values():
+    """A load is an energy consumer with its actual power (as exported), in the load sign convention of PowerFactory's loads."""
+    load = Load(fake_elm_lod()).cim
+    assert isinstance(load, cim.ConformLoad)
+    assert (load.mRID, load.name, load.inService) == ("125dc3cd-9a9e-4f70-b221-17a37059cb86", "Load 23", True)
+    assert (load.p, load.q) == (193.96, 66.3)
+    assert load.to_dict(profile="SSH") == {"inService": True, "p": 193.96, "q": 66.3}
+    assert math.copysign(1.0, Load(fake_elm_lod(plini_a=-0.0)).cim.p) == 1.0  # 0.0, not -0.0
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("i_scale, cim_class", [(1, "ConformLoad"), (0, "NonConformLoad")])
+def test_load_class_by_load_scaling(i_scale, cim_class):
+    """Loads adjusted by load scaling are conform loads, the others non-conform loads, as PowerFactory exports them."""
+    assert Load(fake_elm_lod(i_scale=i_scale)).cim.cim_class == cim_class
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "type_values, exponents, fractions",
+    [
+        # PowerFactory's default type: one term each -> exponent model
+        ({}, (1.0, 2.0), None),
+        # one term each with fractional exponents, also through the a and b terms
+        (dict(aP=1.0, bP=0.0, kpu0=0.4, aQ=0.0, bQ=1.0, kqu1=1.3), (0.4, 1.3), None),
+        # ZIP with exponents 0, 1, 2
+        (dict(aP=0.2, bP=0.3, aQ=0.1, bQ=0.6), None, ((0.2, 0.3, 0.5), (0.1, 0.6, 0.3))),
+        # exponent 1.6 counts as impedance, 0 as power
+        (dict(aP=0.5, bP=0.0, kpu0=1.6, kpu=0.0), None, ((0.5, 0.0, 0.5), (0.0, 0.0, 1.0))),
+        # any exponent other than 0 and 1 is impedance (0.4, 1.4)
+        (dict(aP=0.5, bP=0.5, kpu0=0.4, kpu1=1.4), None, ((0.0, 0.0, 1.0), (0.0, 0.0, 1.0))),
+        # terms of the same class add up
+        (dict(aP=0.3, bP=0.3, kpu0=1.0, kpu1=1.0, kqu=0.0), None, ((0.0, 0.6, 0.4), (1.0, 0.0, 0.0))),
+        # P with one term but Q with two: a ZIP model for both
+        (dict(bP=0.0, kpu=1.6, aQ=0.5), None, ((0.0, 0.0, 1.0), (0.5, 0.0, 0.5))),
+    ],
+)
+def test_load_response_as_exported(type_values, exponents, fractions):
+    """The load type's voltage dependence as PowerFactory exports it (the cases were exported with PowerFactory 2026 SP3): an exponent model if P and Q each have one term, else ZIP fractions (power, current, impedance) by the terms' exponents."""
+    response = Load(fake_elm_lod(typ_id=fake_typ_lod(**type_values))).cim.LoadResponse
+    assert (response.name, response.mRID) == ("General Load Type", None)
+    assert response.exponentModel is (exponents is not None)
+    if exponents is not None:
+        assert (response.pVoltageExponent, response.qVoltageExponent) == pytest.approx(exponents)
+        assert response.pConstantPower is None and response.qConstantImpedance is None
+    else:
+        assert response.pVoltageExponent is None and response.qVoltageExponent is None
+        p_fractions = (response.pConstantPower, response.pConstantCurrent, response.pConstantImpedance)
+        q_fractions = (response.qConstantPower, response.qConstantCurrent, response.qConstantImpedance)
+        assert (p_fractions, q_fractions) == (pytest.approx(fractions[0]), pytest.approx(fractions[1]))
+
+
+@pytest.mark.unit
+def test_load_without_type_is_constant_impedance():
+    """A load without a load type gets PowerFactory's derived constant impedance characteristic."""
+    response = Load(fake_elm_lod(typ_id=None)).cim.LoadResponse
+    assert (response.name, response.exponentModel) == ("LRC_ConstantImpedance", False)
+    assert (response.pConstantImpedance, response.pConstantPower, response.qConstantImpedance, response.qConstantCurrent) == (1.0, 0.0, 1.0, 0.0)
+
+
+@pytest.mark.unit
+def test_load_setters_write_the_inputs():
+    """`p` and `q` write the inputs `plini`, `qlini`: `p` keeps the power factor in mode P, cos(phi), `q` switches to P, Q keeping P, and a mode without an active power input is switched to P, Q keeping Q."""
+    obj = fake_elm_lod()
+    load = Load(obj).cim
+    load.p, load.q = 100.0, 20.0
+    assert (obj.plini, obj.qlini, obj.mode_inp) == (100.0, 20.0, "DEF")
+
+    obj = fake_elm_lod(mode_inp="PC")
+    Load(obj).cim.p = 50.0
+    assert (obj.plini, obj.mode_inp) == (50.0, "PC")
+    Load(obj).cim.q = 10.0
+    assert (obj.plini, obj.qlini, obj.mode_inp) == (50.0, 10.0, "DEF")
+
+    obj = fake_elm_lod(mode_inp="SC")
+    Load(obj).cim.p = 30.0
+    assert (obj.plini, obj.qlini, obj.mode_inp) == (30.0, 84.6, "DEF")
+
+
+@pytest.mark.unit
+def test_unbalanced_load_setters_raise():
+    """The power of an unbalanced load is given per phase, which the setters cannot distribute."""
+    load = Load(fake_elm_lod(i_sym=1)).cim
+    with pytest.raises(PFInterfaceError):
+        load.p = 10.0
+    with pytest.raises(PFInterfaceError):
+        load.q = 1.0
