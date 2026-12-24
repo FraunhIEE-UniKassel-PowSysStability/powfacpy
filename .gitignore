@@ -10,6 +10,7 @@ docs/api/
 py_venv
 .vscode
 /settings_local.json
+/meta/settings_local_meta.json
 venv/
 /.quarto/
 /_site/

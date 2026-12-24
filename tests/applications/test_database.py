@@ -191,6 +191,32 @@ def test_make_loc_name_unique_of_calc_relevant_objects(database: Database):
     assert set(counts.values()) == {1}  # loc_names are unique in the test project
 
 
+def test_make_loc_name_unique_keeps_dynamic_simulation_working(
+    database: Database,
+    copy_39_bus_new_england_test_project,
+    copy_39_bus_with_der_test_project,
+):
+    """Regression test for issue #96: an earlier version iterated the string default 'Elm*' per character, so it renamed every calculation relevant object ('*.*'), including the signals of the DSL model definitions, and the initial conditions failed. Only Elm* objects may be renamed, and renaming DSL models inside composite models must not disconnect them."""
+    app = database.act_prj.app
+    copy_39_bus_new_england_test_project.Activate()
+    try:
+        database.act_prj.activate_study_case("Study Cases\\2.1 Simulation Fault Bus 16 Stable")
+        dsl_models = app.GetCalcRelevantObjects("*.ElmDsl")
+        assert len(dsl_models) > 1
+        for obj in dsl_models:
+            obj.loc_name = "dsl"  # PowerFactory numbers equal names within a folder
+        before = {obj: obj.loc_name for obj in app.GetCalcRelevantObjects("*.*")}
+        counts = database.make_loc_name_unique()
+        renamed = {obj for obj, name in before.items() if obj.loc_name != name}
+        assert renamed  # the duplicate DSL model names were numbered
+        assert {obj.GetClassName() for obj in renamed} == {"ElmDsl"}
+        assert max(counts.values()) > 1
+        assert app.GetFromStudyCase("ComInc").Execute() == 0
+        assert app.GetFromStudyCase("ComSim").Execute() == 0
+    finally:
+        copy_39_bus_with_der_test_project.Activate()  # the project of the other tests in this module
+
+
 def test_get_class_names_matches_wildcards(database: Database):
     assert "ElmSym" in database.get_class_names("ElmSy*")
     assert database.get_class_names("ElmSym") == ["ElmSym"]

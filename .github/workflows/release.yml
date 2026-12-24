@@ -1,0 +1,54 @@
+name: Release
+
+# Publishes powfacpy to PyPI when a version tag (e.g. v0.8.0) on main is pushed: after the release PR is merged, tag its merge commit with `git fetch origin`, `git tag -a v0.8.0 origin/main -m "powfacpy 0.8.0"` and `git push origin v0.8.0`.
+# Uses PyPI trusted publishing: PyPI accepts the upload because it comes from this workflow file (release.yml) in this repository and the GitHub environment 'pypi', so no token is stored anywhere.
+# Rename this file or the environment only together with the publisher settings on PyPI (project settings -> Publishing).
+# The environment 'pypi' can require a reviewer, so that every upload waits for approval in GitHub.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # the full history, to check that the tag is on main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check that the tag is on main and matches the package version
+        run: |
+          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
+            echo "::error::Tag ${GITHUB_REF_NAME} is not on main. Tag the merge commit on main, e.g. git tag -a ${GITHUB_REF_NAME} origin/main"
+            exit 1
+          fi
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match the version ${version} in pyproject.toml"
+            exit 1
+          fi
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/powfacpy/
+    permissions:
+      id-token: write  # needed for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
