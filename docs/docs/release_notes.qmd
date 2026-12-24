@@ -5,7 +5,7 @@ number-sections: false
 ---
 
 
-## Unreleased
+## v0.8.0
 New functions, no breaking changes.
 
 - New wrapper `Load` (`powfacpy.pf_classes.elm.lod`, for `ElmLod`) with a CIM view of loads: `load.cim` is a `ConformLoad` (adjusted by load scaling) or a `NonConformLoad` (`i_scale` 0), as *PowerFactory* exports it, with `p` and `q` in MW/Mvar. Like the export, they are the actual power (`plini_a`, `qlini_a`): the input with the load's scaling factor, its zone's scaling and characteristics applied, for an unbalanced load the sum of the phases. The setters write the inputs `plini`, `qlini` (switching the input mode where needed)
