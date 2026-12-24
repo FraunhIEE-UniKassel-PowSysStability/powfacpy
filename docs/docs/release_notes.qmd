@@ -15,6 +15,7 @@ New functions, no breaking changes.
 - `cim.read_cgmes_folder` and `cim.read_cgmes` read CGMES files (.xml, or .zip as `CGMES.cgmes_export` writes by default) into objects by mRID, merged over the profiles; `cim.referencing` finds the objects that refer to one. Moved from the test suite
 - A setter that would change a shared type now raises `PFSharedTypeError`, a subclass of `PFInterfaceError`. For the setters of the CIM views, its message names the attribute and both ways to go on: `make_type_private()` to change only this element, or the type attribute to change all of them. Before, it pointed to the argument `copy_shared_type`, which the views do not have
 - The CIM views tutorial has class diagrams of synchronous machines and converters, and warnings on values with characteristics and on the transformer impedance in *PowerFactory* 2026
+- For contributors: `settings_local.json` (and `meta/settings_local_meta.json`) are no longer committed, so local paths don't show up as changes. Copy `settings_local.example.json` to `settings_local.json` and set your *PowerFactory* path. Back up your own `settings_local.json` before pulling this change, because git deletes the formerly tracked file
 
 ## v0.7.1
 Bug fix, no breaking changes.
