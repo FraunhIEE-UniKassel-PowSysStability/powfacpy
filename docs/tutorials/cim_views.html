@@ -111,6 +111,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 
@@ -319,12 +322,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#converters-static-generators-and-pv-systems" id="toc-converters-static-generators-and-pv-systems" class="nav-link" data-scroll-target="#converters-static-generators-and-pv-systems"><span class="header-section-number">4</span> Converters: static generators and PV systems</a></li>
   <li><a href="#terminals" id="toc-terminals" class="nav-link" data-scroll-target="#terminals"><span class="header-section-number">5</span> Terminals</a></li>
   <li><a href="#two-winding-transformers" id="toc-two-winding-transformers" class="nav-link" data-scroll-target="#two-winding-transformers"><span class="header-section-number">6</span> Two-winding transformers</a></li>
-  <li><a href="#writing-values" id="toc-writing-values" class="nav-link" data-scroll-target="#writing-values"><span class="header-section-number">7</span> Writing values</a>
+  <li><a href="#sec-writing" id="toc-sec-writing" class="nav-link" data-scroll-target="#sec-writing"><span class="header-section-number">7</span> Writing values</a>
   <ul class="collapse">
   <li><a href="#shared-types" id="toc-shared-types" class="nav-link" data-scroll-target="#shared-types"><span class="header-section-number">7.1</span> Shared types</a></li>
   </ul></li>
-  <li><a href="#sec-export" id="toc-sec-export" class="nav-link" data-scroll-target="#sec-export"><span class="header-section-number">8</span> Comparison with the CGMES export</a></li>
-  <li><a href="#scope-and-limitations" id="toc-scope-and-limitations" class="nav-link" data-scroll-target="#scope-and-limitations"><span class="header-section-number">9</span> Scope and limitations</a></li>
+  <li><a href="#loads" id="toc-loads" class="nav-link" data-scroll-target="#loads"><span class="header-section-number">8</span> Loads</a></li>
+  <li><a href="#sec-export" id="toc-sec-export" class="nav-link" data-scroll-target="#sec-export"><span class="header-section-number">9</span> Comparison with the CGMES export</a></li>
+  <li><a href="#scope-and-limitations" id="toc-scope-and-limitations" class="nav-link" data-scroll-target="#scope-and-limitations"><span class="header-section-number">10</span> Scope and limitations</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/edit/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/blob/main/docs/tutorials/cim_views.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/FraunhIEE-UniKassel-PowSysStability/powfacpy/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -413,13 +417,19 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <td><code>PowerTransformer</code></td>
 <td><code>PowerTransformerEnd</code>, <code>RatioTapChanger</code>, <code>TapChangerControl</code></td>
 </tr>
+<tr class="even">
+<td><code>ElmLod</code></td>
+<td><code>Load</code></td>
+<td><code>ConformLoad</code> or <code>NonConformLoad</code></td>
+<td><code>LoadResponseCharacteristic</code></td>
+</tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>We use the 39-bus New England system with distributed energy resources (<code>39_bus_with_der</code>), which has synchronous machines, wind and PV converters, a battery, terminals and transformers. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).</p>
-<div id="0632c276" class="cell" data-execution_count="2">
+<p>We use the 39-bus New England system with distributed energy resources (<code>39_bus_with_der</code>), which has synchronous machines, wind and PV converters, a battery, terminals, transformers and loads. The tutorial changes element data, so it first makes a fresh copy of the project (overwriting the copy of a previous run).</p>
+<div id="125cc9d2" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If you use IPython/Jupyter:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
@@ -452,38 +462,36 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    powfacpy_folder,</span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    new_name<span class="op">=</span><span class="st">"tutorial_cim_views"</span>,</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>project.Activate()</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> elements(pattern: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>:</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The calculation-relevant elements matching `pattern` (e.g. "*.ElmSym"), by name."""</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {obj.loc_name: obj <span class="cf">for</span> obj <span class="kw">in</span> act_prj.get_calc_relevant_obj(pattern)}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>project.Activate()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>0</code></pre>
+</div>
 </div>
 <section id="synchronous-machines" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Synchronous machines</h1>
-<p>Wrap an <code>ElmSym</code> in a <code>SynchronousMachine</code> and get its view with <code>cim</code>:</p>
-<div id="7a4878f1" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy <span class="im">import</span> cim</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.sym <span class="im">import</span> SynchronousMachine</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>machines <span class="op">=</span> elements(<span class="st">"*.ElmSym"</span>)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>coal_plant <span class="op">=</span> SynchronousMachine(machines[<span class="st">"ST_Coal_01"</span>])</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>machine <span class="op">=</span> coal_plant.cim</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>machine</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Wrap an <code>ElmSym</code> in a <code>SynchronousMachine</code> and get its view with <code>cim</code>. With <code>as_dict=True</code>, <code>get_calc_relevant_obj</code> returns the elements by name (see the <a href="../../docs/tutorials/getting_started.html">Getting Started tutorial</a>):</p>
+<div id="a6b329e6" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy <span class="im">import</span> cim</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.sym <span class="im">import</span> SynchronousMachine</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>machines <span class="op">=</span> act_prj.get_calc_relevant_obj(<span class="st">"*.ElmSym"</span>, as_dict<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>coal_plant <span class="op">=</span> SynchronousMachine(machines[<span class="st">"ST_Coal_01"</span>])</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>machine <span class="op">=</span> coal_plant.cim</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>machine</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>&lt;cim.SynchronousMachine of 'ST_Coal_01'&gt;</code></pre>
 </div>
 </div>
 <p>The view is a <code>cim.SynchronousMachine</code>. It is a different class from the wrapper <code>SynchronousMachine</code>, but has the same name because it is named after the CIM class. Its attributes have CIM names:</p>
-<div id="60b3181e" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>machine.ratedS, machine.ratedU, machine.p, machine.q, machine.<span class="bu">type</span>, machine.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2ef5800b" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>machine.ratedS, machine.ratedU, machine.p, machine.q, machine.<span class="bu">type</span>, machine.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>(300.0, 16.5, -255.0, 0.0, 'generator', 'generator')</code></pre>
 </div>
 </div>
 <p>The plant feeds active power into the network, so <code>p</code> is negative (load sign convention). <code>ratedS</code> is the rated apparent power of the machine type, times the number of parallel machines. <code>to_dict</code> collects all attributes:</p>
-<div id="af16dfca" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2ad4b1b5" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>{'mRID': None,
  'name': 'ST_Coal_01',
@@ -501,13 +509,79 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
  'minQ': -150.0}</code></pre>
 </div>
 </div>
-<p><code>mRID</code> is <code>None</code> here: <em>PowerFactory</em> assigns the CIM identifier (<code>cimRdfId</code>) of an element at its first CGMES export (see <a href="#sec-export" class="quarto-xref">Section&nbsp;8</a>). <em>PowerFactory</em> stores many values in single precision, hence digits like <code>0.8500000238418579</code>.</p>
+<p><code>mRID</code> is <code>None</code> here: <em>PowerFactory</em> assigns the CIM identifier (<code>cimRdfId</code>) of an element at its first CGMES export (see <a href="#sec-export" class="quarto-xref">Section&nbsp;9</a>). <em>PowerFactory</em> stores many values in single precision, hence digits like <code>0.8500000238418579</code>.</p>
 <section id="generating-unit-regulating-control-and-dynamics" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="generating-unit-regulating-control-and-dynamics"><span class="header-section-number">1.1</span> Generating unit, regulating control and dynamics</h2>
+<p>The diagram shows the CIM classes of a synchronous machine with the attributes the views provide. Open arrows lead to the parent class, and each attribute is declared by one class in the hierarchy. That class gives the attribute its qualified name in CGMES files, e.g.&nbsp;<code>RotatingMachine.ratedS</code>, while <code>IdentifiedObject.name</code> is shared by all classes. Plain arrows are references between objects, named after the attribute that holds them. In CGMES, the dynamic model refers to its machine, not the other way round.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">classDiagram
+    direction BT
+    class IdentifiedObject {
+        mRID
+        name
+    }
+    class Equipment {
+        inService
+    }
+    class RegulatingCondEq {
+        controlEnabled
+    }
+    class RotatingMachine {
+        ratedS, ratedU, ratedPowerFactor
+        p, q
+    }
+    class SynchronousMachine {
+        type, operatingMode
+        minQ, maxQ, referencePriority
+    }
+    class GeneratingUnit {
+        minOperatingP, maxOperatingP
+    }
+    class RegulatingControl {
+        mode, targetValue, enabled, discrete
+    }
+    class RotatingMachineDynamics {
+        inertia
+        statorLeakageReactance, statorResistance
+    }
+    class SynchronousMachineTimeConstantReactance {
+        rotorType
+        xDirectSync, xDirectTrans, tpdo, ...
+    }
+    PowerSystemResource --|&gt; IdentifiedObject
+    Equipment --|&gt; PowerSystemResource
+    ConductingEquipment --|&gt; Equipment
+    RegulatingCondEq --|&gt; ConductingEquipment
+    RotatingMachine --|&gt; RegulatingCondEq
+    SynchronousMachine --|&gt; RotatingMachine
+    GeneratingUnit --|&gt; Equipment
+    ThermalGeneratingUnit --|&gt; GeneratingUnit
+    HydroGeneratingUnit --|&gt; GeneratingUnit
+    RegulatingControl --|&gt; PowerSystemResource
+    DynamicsFunctionBlock --|&gt; IdentifiedObject
+    RotatingMachineDynamics --|&gt; DynamicsFunctionBlock
+    SynchronousMachineDynamics --|&gt; RotatingMachineDynamics
+    SynchronousMachineDetailed --|&gt; SynchronousMachineDynamics
+    SynchronousMachineTimeConstantReactance --|&gt; SynchronousMachineDetailed
+    RotatingMachine --&gt; "0..1" GeneratingUnit : GeneratingUnit
+    RegulatingCondEq --&gt; "0..1" RegulatingControl : RegulatingControl
+    SynchronousMachineDynamics --&gt; "1" SynchronousMachine : SynchronousMachine
+</pre>
+</div>
+<p></p><figcaption> CIM classes of a synchronous machine: inheritance (open arrows) and references (plain arrows)</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<p>Besides thermal and hydro units, the plant category gives nuclear, wind and solar generating units.</p>
 <p>In CIM, a synchronous machine belongs to a <code>GeneratingUnit</code>, which has the operating limits. <em>PowerFactory</em> keeps these data on the machine element, so the generating unit is a view on the same <code>ElmSym</code>. Its CIM class depends on the plant category (<code>aCategory</code>): the coal plant is exported as a <code>ThermalGeneratingUnit</code>.</p>
-<div id="c57fe0a8" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>unit <span class="op">=</span> machine.GeneratingUnit</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>unit.cim_class, unit.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d5f9a8f2" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>unit <span class="op">=</span> machine.GeneratingUnit</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>unit.cim_class, unit.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>('ThermalGeneratingUnit',
  {'mRID': None,
@@ -518,8 +592,8 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p>The <code>RegulatingControl</code> describes the local controller: here voltage control with a target in kV (the voltage setpoint <code>usetp</code> times the nominal voltage of the terminal). It is <code>None</code> for a machine with constant reactive power.</p>
-<div id="d421cda3" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>machine.RegulatingControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="efe5a156" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>machine.RegulatingControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>{'mRID': None,
  'name': 'ST_Coal_01',
@@ -531,8 +605,8 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p>The dynamic model (DY profile) comes from the machine type. Its name is that of the machine’s composite model, as in <em>PowerFactory</em>’s export:</p>
-<div id="ee402b26" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>machine.SynchronousMachineDynamics.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d8c6b05b" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>machine.SynchronousMachineDynamics.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>{'mRID': None,
  'name': 'control_ST_Coal_01',
@@ -557,9 +631,9 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <section id="machines-at-zero-dispatch" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="machines-at-zero-dispatch"><span class="header-section-number">1.2</span> Machines at zero dispatch</h2>
 <p>In this project, many of the original 39-bus machines are idle (their power is now provided by the converters). The view reports what <em>PowerFactory</em> exports for them: a machine that may run at zero active power is a <code>"generatorOrCondenser"</code>, and while it is idle it runs in <code>"condenser"</code> mode.</p>
-<div id="ac8c753d" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>idle <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>]).cim</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>idle.<span class="bu">type</span>, idle.operatingMode, idle.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3987b988" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>idle <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>]).cim</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>idle.<span class="bu">type</span>, idle.operatingMode, idle.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>('generatorOrCondenser', 'condenser', 0.0)</code></pre>
 </div>
@@ -569,19 +643,19 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <section id="attribute-metadata" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Attribute metadata</h1>
 <p>Each attribute of a view is a <code>CimAttribute</code>. It is a property that also knows its CGMES profile, its unit and the <em>PowerFactory</em> attributes it is computed from (<code>source</code>). <code>qualified_name</code> is the name used in CGMES files: the CIM class that declares the attribute, a dot, and the attribute name. <code>cim_attributes()</code> lists the attributes of a view class:</p>
-<div id="4df64a33" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    [</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        {</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"qualified name"</span>: attribute.qualified_name,</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"profile"</span>: attribute.profile,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"unit"</span>: attribute.unit,</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"writable"</span>: attribute.writable,</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"source"</span>: attribute.source,</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        }</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> attribute <span class="kw">in</span> cim.SynchronousMachine.cim_attributes().values()</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="2978c56c" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    [</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        {</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>            <span class="st">"qualified name"</span>: attribute.qualified_name,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"profile"</span>: attribute.profile,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"unit"</span>: attribute.unit,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"writable"</span>: attribute.writable,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"source"</span>: attribute.source,</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> attribute <span class="kw">in</span> cim.SynchronousMachine.cim_attributes().values()</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
@@ -717,8 +791,8 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p><code>to_dict</code> can filter by profile and use the qualified names, e.g.&nbsp;to collect the steady state hypothesis (SSH) values of a machine:</p>
-<div id="812c9d8d" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict(profile<span class="op">=</span><span class="st">"SSH"</span>, qualified<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="5e96b858" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>machine.to_dict(profile<span class="op">=</span><span class="st">"SSH"</span>, qualified<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>{'Equipment.inService': True,
  'RegulatingCondEq.controlEnabled': True,
@@ -731,27 +805,36 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </section>
 <section id="tables-of-many-elements" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Tables of many elements</h1>
-<p>Views make it easy to tabulate a fleet in CIM terms. <em>PowerFactory</em> does not export elements that are not connected to the network (here the replaced wind machines), so we skip them as well:</p>
-<div id="62fd56b4" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> elm_sym <span class="kw">in</span> machines.values():</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> elm_sym.bus1 <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        view <span class="op">=</span> SynchronousMachine(elm_sym).cim</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>        rows.append(</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>            {</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">**</span>view.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>),</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                <span class="st">"unit class"</span>: view.GeneratingUnit.cim_class,</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"maxOperatingP"</span>: view.GeneratingUnit.maxOperatingP,</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"p"</span>: view.p,</span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">"control"</span>: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>            }</span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).drop(columns<span class="op">=</span><span class="st">"mRID"</span>).set_index(<span class="st">"name"</span>).sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Views make it easy to tabulate a fleet in CIM terms. <code>cim.table</code> gives one row per view, indexed by name, with the attributes of a profile. Further columns are functions of the view, e.g.&nbsp;to read its generating unit and regulating control:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>PowerFactory</em> does not export elements that are not connected to the network (here the replaced wind machines), so the table skips them as well.</p>
+</div>
+</div>
+<div id="044fc101" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    fleet <span class="op">=</span> cim.table(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        [SynchronousMachine(obj) <span class="cf">for</span> obj <span class="kw">in</span> machines.values() <span class="cf">if</span> obj.bus1 <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>],</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        profile<span class="op">=</span><span class="st">"EQ"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span>{</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>            <span class="st">"unit class"</span>: <span class="kw">lambda</span> view: view.GeneratingUnit.cim_class,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"maxOperatingP"</span>: <span class="kw">lambda</span> view: view.GeneratingUnit.maxOperatingP,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">"p"</span>: <span class="kw">lambda</span> view: view.p,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"control"</span>: <span class="kw">lambda</span> view: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>        },</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>fleet.drop(columns<span class="op">=</span><span class="st">"mRID"</span>).sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
@@ -1069,13 +1152,63 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <section id="converters-static-generators-and-pv-systems" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Converters: static generators and PV systems</h1>
 <p>Static generators (<code>ElmGenstat</code>) and PV systems (<code>ElmPvsys</code>) are both exported as a <code>PowerElectronicsConnection</code>. The unit behind the converter (<code>PowerElectronicsUnit</code>) depends on the plant category: a <code>PowerElectronicsWindUnit</code> for wind, a <code>PhotoVoltaicUnit</code> for PV, a <code>BatteryUnit</code> for storage. For other categories <em>PowerFactory</em> exports no unit, and the view returns <code>None</code>.</p>
-<div id="0e6fffa7" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.genstat <span class="im">import</span> StaticGenerator</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.pvsys <span class="im">import</span> PVSystem</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>static_generators <span class="op">=</span> elements(<span class="st">"*.ElmGenstat"</span>)</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>wind <span class="op">=</span> StaticGenerator(static_generators[<span class="st">"Gen Wind 08_stat"</span>]).cim</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>wind.to_dict(), wind.PowerElectronicsUnit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Both converter elements and synchronous machines are a <code>RegulatingCondEq</code>, so they share <code>controlEnabled</code> and the reference to a <code>RegulatingControl</code>. A <code>PowerElectronicsConnection</code> declares its own <code>ratedS</code>, <code>p</code> and <code>q</code>, so their qualified names differ from those of a machine (<code>PowerElectronicsConnection.p</code> instead of <code>RotatingMachine.p</code>). The unit refers to its connection:</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">classDiagram
+    direction BT
+    class IdentifiedObject {
+        mRID
+        name
+    }
+    class Equipment {
+        inService
+    }
+    class RegulatingCondEq {
+        controlEnabled
+    }
+    class PowerElectronicsConnection {
+        ratedS, ratedU
+        p, q, minQ, maxQ
+    }
+    class PowerElectronicsUnit {
+        minP, maxP
+    }
+    class BatteryUnit {
+        batteryState
+    }
+    class RegulatingControl {
+        mode, targetValue, enabled, discrete
+    }
+    PowerSystemResource --|&gt; IdentifiedObject
+    Equipment --|&gt; PowerSystemResource
+    ConductingEquipment --|&gt; Equipment
+    RegulatingCondEq --|&gt; ConductingEquipment
+    PowerElectronicsConnection --|&gt; RegulatingCondEq
+    PowerElectronicsUnit --|&gt; Equipment
+    PhotoVoltaicUnit --|&gt; PowerElectronicsUnit
+    PowerElectronicsWindUnit --|&gt; PowerElectronicsUnit
+    BatteryUnit --|&gt; PowerElectronicsUnit
+    RegulatingControl --|&gt; PowerSystemResource
+    RegulatingCondEq --&gt; "0..1" RegulatingControl : RegulatingControl
+    PowerElectronicsUnit --&gt; "1" PowerElectronicsConnection : PowerElectronicsConnection
+</pre>
+</div>
+<p></p><figcaption> CIM classes of a converter: inheritance (open arrows) and references (plain arrows)</figcaption> </figure><p></p>
+</div>
+</div>
+</div>
+<div id="faab0c46" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.genstat <span class="im">import</span> StaticGenerator</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.pvsys <span class="im">import</span> PVSystem</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>static_generators <span class="op">=</span> act_prj.get_calc_relevant_obj(<span class="st">"*.ElmGenstat"</span>, as_dict<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>wind <span class="op">=</span> StaticGenerator(static_generators[<span class="st">"Gen Wind 08_stat"</span>]).cim</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>wind.to_dict(), wind.PowerElectronicsUnit</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>({'mRID': None,
   'name': 'Gen Wind 08_stat',
@@ -1092,36 +1225,32 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 <p>A static generator of the storage category (<code>aCategory</code> “stor”) gets a <code>BatteryUnit</code>, whose <code>batteryState</code> follows the sign of the dispatch (“discharging”, “charging”, or “empty” at zero power).</p>
 <p><code>ElmPvsys</code> stores its powers in kW, kvar and kVA. The view converts them to MW, Mvar and MVA:</p>
-<div id="63c5610f" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pv_system <span class="op">=</span> PVSystem(elements(<span class="st">"*.ElmPvsys"</span>)[<span class="st">"PV_05"</span>])</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pv_system.sgn, pv_system.cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="bd8ed527" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>pv_system <span class="op">=</span> PVSystem(act_prj.get_calc_relevant_obj(<span class="st">"*.ElmPvsys"</span>, as_dict<span class="op">=</span><span class="va">True</span>)[<span class="st">"PV_05"</span>])</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>pv_system.sgn, pv_system.cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>(180000.0, 180.0)</code></pre>
 </div>
 </div>
 <p>A table of all converters:</p>
-<div id="dab96a56" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    converters <span class="op">=</span> [StaticGenerator(obj) <span class="cf">for</span> obj <span class="kw">in</span> static_generators.values()] <span class="op">+</span> [</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        PVSystem(obj) <span class="cf">for</span> obj <span class="kw">in</span> elements(<span class="st">"*.ElmPvsys"</span>).values()</span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> pd.DataFrame(</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>        [</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>            {</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>                <span class="st">"name"</span>: view.name,</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>                <span class="st">"unit"</span>: view.PowerElectronicsUnit.cim_class <span class="cf">if</span> view.PowerElectronicsUnit <span class="cf">else</span> <span class="va">None</span>,</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>                <span class="st">"ratedS"</span>: view.ratedS,</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>                <span class="st">"p"</span>: view.p,</span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>                <span class="st">"q"</span>: view.q,</span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>                <span class="st">"control"</span>: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>            }</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> view <span class="kw">in</span> (converter.cim <span class="cf">for</span> converter <span class="kw">in</span> converters)</span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a>        ]</span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>    ).set_index(<span class="st">"name"</span>).sort_index()</span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>table</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="96347897" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    converters <span class="op">=</span> [StaticGenerator(obj) <span class="cf">for</span> obj <span class="kw">in</span> static_generators.values()] <span class="op">+</span> [</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>        PVSystem(obj) <span class="cf">for</span> obj <span class="kw">in</span> act_prj.get_calc_relevant_obj(<span class="st">"*.ElmPvsys"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> cim.table(</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>        converters,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>        profile<span class="op">=</span><span class="st">"SSH"</span>,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        columns<span class="op">=</span>{</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">"unit"</span>: <span class="kw">lambda</span> view: view.PowerElectronicsUnit.cim_class <span class="cf">if</span> view.PowerElectronicsUnit <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>            <span class="st">"ratedS"</span>: <span class="kw">lambda</span> view: view.ratedS,</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">"control"</span>: <span class="kw">lambda</span> view: view.RegulatingControl.mode <span class="cf">if</span> view.RegulatingControl <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>        },</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>table.sort_index()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="15">
 <div>
 
@@ -1130,14 +1259,18 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">unit</th>
-<th data-quarto-table-cell-role="th">ratedS</th>
+<th data-quarto-table-cell-role="th">inService</th>
+<th data-quarto-table-cell-role="th">controlEnabled</th>
 <th data-quarto-table-cell-role="th">p</th>
 <th data-quarto-table-cell-role="th">q</th>
+<th data-quarto-table-cell-role="th">unit</th>
+<th data-quarto-table-cell-role="th">ratedS</th>
 <th data-quarto-table-cell-role="th">control</th>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th"></th>
@@ -1148,194 +1281,242 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Gen Wind 06_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>120.0</td>
+<td>True</td>
+<td>True</td>
 <td>-14.614066</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>120.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Gen Wind 07_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>180.0</td>
+<td>True</td>
+<td>True</td>
 <td>-5.410680</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>180.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Gen Wind 08_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>200.0</td>
+<td>True</td>
+<td>True</td>
 <td>-17.959751</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Gen Wind 09_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>120.0</td>
+<td>True</td>
+<td>True</td>
 <td>-10.702043</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>120.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Gen Wind 10_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>80.0</td>
+<td>True</td>
+<td>True</td>
 <td>-6.914585</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>80.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_01</th>
-<td>PhotoVoltaicUnit</td>
-<td>150.0</td>
+<td>True</td>
+<td>True</td>
 <td>-77.774953</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>150.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_02</th>
-<td>PhotoVoltaicUnit</td>
-<td>90.0</td>
+<td>True</td>
+<td>True</td>
 <td>-41.676633</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>90.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_03</th>
-<td>PhotoVoltaicUnit</td>
-<td>60.0</td>
+<td>True</td>
+<td>True</td>
 <td>-31.109982</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>60.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_04</th>
-<td>PhotoVoltaicUnit</td>
-<td>100.0</td>
+<td>True</td>
+<td>True</td>
 <td>-46.025215</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>100.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_05</th>
-<td>PhotoVoltaicUnit</td>
-<td>180.0</td>
+<td>True</td>
+<td>True</td>
 <td>-83.353266</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>180.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_06</th>
-<td>PhotoVoltaicUnit</td>
-<td>120.0</td>
+<td>True</td>
+<td>True</td>
 <td>-31.838619</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>120.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_07</th>
-<td>PhotoVoltaicUnit</td>
-<td>150.0</td>
+<td>True</td>
+<td>True</td>
 <td>-78.775945</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>150.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_08</th>
-<td>PhotoVoltaicUnit</td>
-<td>60.0</td>
+<td>True</td>
+<td>True</td>
 <td>-28.052148</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>60.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_09</th>
-<td>PhotoVoltaicUnit</td>
-<td>100.0</td>
+<td>True</td>
+<td>True</td>
 <td>-47.031094</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>100.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_10</th>
-<td>PhotoVoltaicUnit</td>
-<td>180.0</td>
+<td>True</td>
+<td>True</td>
 <td>-94.531133</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>180.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_11</th>
-<td>PhotoVoltaicUnit</td>
-<td>120.0</td>
+<td>True</td>
+<td>True</td>
 <td>-32.342480</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>120.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_12</th>
-<td>PhotoVoltaicUnit</td>
-<td>90.0</td>
+<td>True</td>
+<td>True</td>
 <td>-42.327984</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>90.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">PV_13</th>
-<td>PhotoVoltaicUnit</td>
-<td>220.0</td>
+<td>True</td>
+<td>True</td>
 <td>-115.797742</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>220.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">PV_14</th>
-<td>PhotoVoltaicUnit</td>
-<td>380.0</td>
+<td>True</td>
+<td>True</td>
 <td>-178.154875</td>
 <td>0.0</td>
+<td>PhotoVoltaicUnit</td>
+<td>380.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Wind_01_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>150.0</td>
+<td>True</td>
+<td>True</td>
 <td>-7.861206</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>150.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Wind_02_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>200.0</td>
+<td>True</td>
+<td>True</td>
 <td>-14.988807</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Wind_03_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>90.0</td>
+<td>True</td>
+<td>True</td>
 <td>-60.986534</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>90.0</td>
 <td>voltage</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Wind_04_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>200.0</td>
+<td>True</td>
+<td>True</td>
 <td>-133.371414</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>200.0</td>
 <td>voltage</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Wind_05_stat</th>
-<td>PowerElectronicsWindUnit</td>
-<td>160.0</td>
+<td>True</td>
+<td>True</td>
 <td>-12.697946</td>
 <td>0.0</td>
+<td>PowerElectronicsWindUnit</td>
+<td>160.0</td>
 <td>voltage</td>
 </tr>
 </tbody>
@@ -1348,12 +1529,12 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <section id="terminals" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Terminals</h1>
 <p>A terminal (<code>ElmTerm</code>) is exported as a <code>ConnectivityNode</code>, together with its base voltage, the busbar section or junction it represents (<code>Connector</code>, by its usage <code>iUsage</code>), and its voltage limits. Here is the terminal of the coal plant (<code>terminal</code> of the machine wrapper):</p>
-<div id="6a5e0cb4" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.term <span class="im">import</span> Terminal</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> Terminal(coal_plant.terminal)</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>node <span class="op">=</span> terminal.cim</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>node.name, node.BaseVoltage.to_dict(), node.Connector</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="b31a14f8" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.term <span class="im">import</span> Terminal</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>terminal <span class="op">=</span> Terminal(coal_plant.terminal)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>node <span class="op">=</span> terminal.cim</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>node.name, node.BaseVoltage.to_dict(), node.Connector</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
 <pre><code>('Bus 30.2',
  {'mRID': None, 'name': '16.50 kV', 'nominalVoltage': 16.5},
@@ -1361,8 +1542,8 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p>The voltage limits are in kV. Like <em>PowerFactory</em>’s export, the view always has the high limit (<code>vmax</code>) and has the low limit only if a minimum voltage <code>vmin</code> is set. Internal nodes have no limits.</p>
-<div id="14bc0f16" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>[limit.to_dict() <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="aa42d8f7" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>[limit.to_dict() <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
 <pre><code>[{'mRID': None,
   'name': 'high limit for Bus 30.2',
@@ -1371,13 +1552,13 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p>Wrappers pass <em>PowerFactory</em> attributes through, so we can set <code>vmin</code> on the wrapper. Then the low limit appears:</p>
-<div id="f543c145" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    terminal.vmin <span class="op">=</span> <span class="fl">0.95</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>[(limit.direction, limit.value) <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="9b17d901" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    terminal.vmin <span class="op">=</span> <span class="fl">0.95</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>[(limit.direction, limit.value) <span class="cf">for</span> limit <span class="kw">in</span> node.VoltageLimits]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="18">
 <pre><code>[('high', 17.32499921321869), ('low', 15.674999803304672)]</code></pre>
 </div>
@@ -1386,12 +1567,12 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 <section id="two-winding-transformers" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Two-winding transformers</h1>
 <p>A two-winding transformer (<code>ElmTr2</code>) is a <code>PowerTransformer</code> with two <code>PowerTransformerEnd</code>: end 1 on the HV side, end 2 on the LV side.</p>
-<div id="887d480f" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.tr2 <span class="im">import</span> TransformerTwoWinding</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>transformer <span class="op">=</span> TransformerTwoWinding(elements(<span class="st">"*.ElmTr2"</span>)[<span class="st">"Trf 11 - 12"</span>])</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>hv_end, lv_end <span class="op">=</span> transformer.cim.PowerTransformerEnd</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([hv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>), lv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>)]).set_index(<span class="st">"endNumber"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="02554ee5" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.tr2 <span class="im">import</span> TransformerTwoWinding</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>transformer <span class="op">=</span> TransformerTwoWinding(act_prj.get_calc_relevant_obj(<span class="st">"*.ElmTr2"</span>, as_dict<span class="op">=</span><span class="va">True</span>)[<span class="st">"Trf 11 - 12"</span>])</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>hv_end, lv_end <span class="op">=</span> transformer.cim.PowerTransformerEnd</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>pd.DataFrame([hv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>), lv_end.to_dict(profile<span class="op">=</span><span class="st">"EQ"</span>)]).set_index(<span class="st">"endNumber"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
@@ -1456,9 +1637,9 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 <p>As in <em>PowerFactory</em>’s export, the series impedance (<code>r</code>, <code>x</code>) and the magnetising admittance (<code>g</code>, <code>b</code>) of the whole transformer are on end 1. They are in ohm and siemens, referred to the HV rated voltage. End 2 has zeros. The transformer type of this project has no magnetising data, so <code>g</code> and <code>b</code> are 0.</p>
 <p>The tap changer sits on the end given by the type’s tap side, here the LV side. A transformer without tap changer, or with a single tap position, has none.</p>
-<div id="f095641d" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>tap_changer <span class="op">=</span> lv_end.RatioTapChanger</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>tap_changer.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c8c53608" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>tap_changer <span class="op">=</span> lv_end.RatioTapChanger</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>tap_changer.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
 <pre><code>{'mRID': None,
  'name': 'Trf 11 - 12',
@@ -1474,13 +1655,13 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 <p><code>TapChangerControl</code> exists only while automatic tap changing is on. Switching it on through the view sets <code>ntrcn</code> of the transformer. The control then regulates the voltage at the HV side (<code>t2ldc</code>): the target is the setpoint <code>usetp</code> times the nominal voltage, and the deadband is the width of the voltage band (<code>usp_low</code> to <code>usp_up</code>), both in kV.</p>
-<div id="5e9298a2" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    tap_changer.controlEnabled <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>tap_changer.TapChangerControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="652bb642" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    tap_changer.controlEnabled <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>tap_changer.TapChangerControl.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="21">
 <pre><code>{'mRID': None,
  'name': 'Trf 11 - 12',
@@ -1493,79 +1674,92 @@ Table&nbsp;1: CIM views of <em>powfacpy</em> wrappers
 </div>
 </div>
 </section>
-<section id="writing-values" class="level1" data-number="7">
+<section id="sec-writing" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Writing values</h1>
 <p>Most attributes have setters (see <code>writable</code> in the metadata). They take values in CIM terms and convert them to the <em>PowerFactory</em> attributes. Setting the active power of the idle machine <code>G 04</code> writes its dispatch <code>pgini</code>: 500 MW of generation is <code>p = -500</code> in the load sign convention.</p>
-<div id="c4f3a511" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>g04 <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>])</span>
-<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    g04.cim.p <span class="op">=</span> <span class="op">-</span><span class="fl">500.0</span></span>
-<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>g04.pgini, g04.cim.p, g04.cim.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e2f57b3e" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>g04 <span class="op">=</span> SynchronousMachine(machines[<span class="st">"G 04"</span>])</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    g04.cim.p <span class="op">=</span> <span class="op">-</span><span class="fl">500.0</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>g04.pgini, g04.cim.p, g04.cim.operatingMode</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="22">
 <pre><code>(500.0, -500.0, 'generator')</code></pre>
 </div>
 </div>
 <p>The views read the <em>actual</em> dispatch: the input value with characteristics applied (<code>pgini_a</code>). This is what <em>PowerFactory</em> exports. The coal plant has a characteristic on its dispatch, so writing <code>p</code> changes the input <code>pgini</code>, but the view still shows the value of the characteristic:</p>
-<div id="f95b5e77" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    machine.p <span class="op">=</span> <span class="op">-</span><span class="fl">100.0</span></span>
-<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>coal_plant.pgini, coal_plant.pgini_a, machine.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="0a9bec74" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    machine.p <span class="op">=</span> <span class="op">-</span><span class="fl">100.0</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>coal_plant.pgini, coal_plant.pgini_a, machine.p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="23">
 <pre><code>(100.0, 255.0, -255.0)</code></pre>
 </div>
 </div>
-<section id="shared-types" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="shared-types"><span class="header-section-number">7.1</span> Shared types</h2>
-<p>Rated data (<code>ratedS</code>, <code>ratedU</code>, the dynamic parameters, the impedance of a transformer) live on the element’s type. Several elements may share that type, and changing it would change all of them. The setters therefore raise an error for a shared type:</p>
-<div id="6b224dfc" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.exceptions <span class="im">import</span> PFInterfaceError</span>
-<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
-<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> PFInterfaceError <span class="im">as</span> error:</span>
-<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(error)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>The type 'Gen Type 05' of 'ST_Coal_01' is shared with 4 other element(s) (CT_NG_01, CT_Oil_02, ST_NG_01, ST_NG_02). Pass copy_shared_type=True to give this element a private copy of its type first.</code></pre>
-</div>
-</div>
-<p><code>make_type_private</code> gives the element its own copy of the type. The other machines keep the original:</p>
-<div id="a33776fb" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    coal_plant.make_type_private()</span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>machine.ratedS, coal_plant.typ_id.loc_name, SynchronousMachine(machines[<span class="st">"ST_NG_01"</span>]).cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="25">
-<pre><code>(350.0, 'Gen Type 05 (ST_Coal_01)', 300.0)</code></pre>
-</div>
-</div>
-<p>The type of the transformer <code>Trf 11 - 12</code> is not shared, so its impedance can be set directly. The setter writes the per-unit reactance <code>x1pu</code> of the type:</p>
-<div id="f29dfbca" class="cell" data-execution_count="26">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    hv_end.x <span class="op">=</span> <span class="fl">50.0</span></span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>hv_end.x, transformer.typ_id.x1pu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="26">
-<pre><code>(50.00000735744834, 0.12602396309375763)</code></pre>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Note
+<span class="screen-reader-only">Warning</span>Values with characteristics
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The views read the <em>actual</em> values, with characteristics, scaling factors and zone scaling applied (<code>pgini_a</code>, <code>plini_a</code>, …), because these are what <em>PowerFactory</em> exports. The setters write the <em>input</em> values (<code>pgini</code>, <code>plini</code>, …). For an element with a characteristic, reading an attribute right after setting it therefore does not return the value you set, and what it returns depends on what the characteristic is evaluated for (e.g.&nbsp;the study time). To get a given actual value, adapt or remove the characteristic, which the views do not change.</p>
+</div>
+</div>
+<section id="shared-types" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="shared-types"><span class="header-section-number">7.1</span> Shared types</h2>
+<p>Rated data (<code>ratedS</code>, <code>ratedU</code>, the dynamic parameters, the impedance of a transformer) live on the element’s type. Several elements may share that type, and changing it would change all of them. The setters therefore raise a <code>PFSharedTypeError</code> for a shared type. Its message names both ways to go on:</p>
+<div id="06c9e0df" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.exceptions <span class="im">import</span> PFSharedTypeError</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> PFSharedTypeError <span class="im">as</span> error:</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(error)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Setting `ratedS` would change the type 'Gen Type 05' of 'ST_Coal_01', which 4 other element(s) use as well (CT_NG_01, CT_Oil_02, ST_NG_01, ST_NG_02). To change only 'ST_Coal_01', first give it its own copy of the type with `make_type_private()` of its wrapper. To change all of them, set the type attribute directly: `typ_id.sgn` of the element (`ratedS` = typ_id.sgn * ngnum).</code></pre>
+</div>
+</div>
+<p><code>make_type_private</code> gives the element its own copy of the type. The other machines keep the original:</p>
+<div id="a267b74e" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    coal_plant.make_type_private()</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    machine.ratedS <span class="op">=</span> <span class="fl">350.0</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>machine.ratedS, coal_plant.typ_id.loc_name, SynchronousMachine(machines[<span class="st">"ST_NG_01"</span>]).cim.ratedS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>(350.0, 'Gen Type 05 (ST_Coal_01)', 300.0)</code></pre>
+</div>
+</div>
+<p>The type of the transformer <code>Trf 11 - 12</code> is not shared, so its impedance can be set directly. The setter writes the per-unit reactance <code>x1pu</code> of the type:</p>
+<div id="9186de80" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    hv_end.x <span class="op">=</span> <span class="fl">50.0</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>hv_end.x, transformer.typ_id.x1pu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<pre><code>(50.00000735744834, 0.12602396309375763)</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Transformer impedance in <em>PowerFactory</em> 2026
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -1574,66 +1768,176 @@ Note
 </div>
 </section>
 </section>
-<section id="sec-export" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Comparison with the CGMES export</h1>
+<section id="loads" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Loads</h1>
+<p>A load (<code>ElmLod</code>) is an <code>EnergyConsumer</code>: a <code>ConformLoad</code> if it is adjusted by load scaling, else a <code>NonConformLoad</code>. Its <code>p</code> and <code>q</code> are what <em>PowerFactory</em> exports, the actual power <code>plini_a</code> and <code>qlini_a</code>. This is the input power with the load’s scaling factor (<code>scale0</code>), the scaling of its zone and characteristics applied. The loads of this project have a characteristic on their active power, so <code>p</code> differs from the input <code>plini</code> (see the warning in <a href="#sec-writing" class="quarto-xref">Section&nbsp;7</a>):</p>
+<div id="8a27270d" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.pf_classes.elm.lod <span class="im">import</span> Load</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>loads <span class="op">=</span> {name: Load(obj) <span class="cf">for</span> name, obj <span class="kw">in</span> act_prj.get_calc_relevant_obj(<span class="st">"*.ElmLod"</span>, as_dict<span class="op">=</span><span class="va">True</span>).items()}</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>first_loads <span class="op">=</span> <span class="bu">list</span>(loads.values())[:<span class="dv">5</span>]</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>cim.table(</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    first_loads,</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>    profile<span class="op">=</span><span class="st">"SSH"</span>,</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>{<span class="st">"class"</span>: <span class="kw">lambda</span> view: view.cim_class, <span class="st">"model"</span>: <span class="kw">lambda</span> view: view.LoadResponse.name},</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>).assign(plini<span class="op">=</span>[load.plini <span class="cf">for</span> load <span class="kw">in</span> first_loads])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">inService</th>
+<th data-quarto-table-cell-role="th">p</th>
+<th data-quarto-table-cell-role="th">q</th>
+<th data-quarto-table-cell-role="th">class</th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">plini</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Load_23</th>
+<td>True</td>
+<td>242.451003</td>
+<td>82.874141</td>
+<td>ConformLoad</td>
+<td>General Load Type</td>
+<td>247.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Load_29</th>
+<td>True</td>
+<td>277.716603</td>
+<td>26.351240</td>
+<td>ConformLoad</td>
+<td>General Load Type</td>
+<td>283.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Load_28</th>
+<td>True</td>
+<td>141.213005</td>
+<td>18.919801</td>
+<td>ConformLoad</td>
+<td>General Load Type</td>
+<td>206.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Load_27</th>
+<td>True</td>
+<td>274.677506</td>
+<td>73.801252</td>
+<td>ConformLoad</td>
+<td>General Load Type</td>
+<td>281.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Load_26</th>
+<td>True</td>
+<td>95.284504</td>
+<td>11.653500</td>
+<td>ConformLoad</td>
+<td>General Load Type</td>
+<td>139.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The voltage dependence of a load is its <code>LoadResponse</code>, from the load type. <em>PowerFactory</em>’s load type combines three terms with coefficients and exponents. The export gives an exponent model if P and Q each have a single term, as in the general load type of this project (P constant current, Q constant impedance):</p>
+<div id="832bf727" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>load_23 <span class="op">=</span> loads[<span class="st">"Load_23"</span>].cim</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>load_23.LoadResponse.to_dict()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<pre><code>{'mRID': None,
+ 'name': 'General Load Type',
+ 'exponentModel': True,
+ 'pVoltageExponent': 1.0,
+ 'qVoltageExponent': 2.0,
+ 'pConstantPower': None,
+ 'pConstantCurrent': None,
+ 'pConstantImpedance': None,
+ 'qConstantPower': None,
+ 'qConstantCurrent': None,
+ 'qConstantImpedance': None}</code></pre>
+</div>
+</div>
+<p>Otherwise it is a ZIP model, with the fractions of constant power, current and impedance. A term counts as constant power if its exponent is 0, as constant current if it is 1, and as constant impedance for any other exponent. The characteristic is read-only, as it belongs to the load type, which other loads may share. The frequency dependence of the load type is not part of the export.</p>
+<p>Setting <code>p</code> or <code>q</code> writes the input <code>plini</code> or <code>qlini</code>. <code>Load_23</code> is given by P and cos(phi), so its reactive power followed the characteristic of its active power. Setting <code>q</code> switches the input mode to P, Q: the reactive power is then an input, and <code>q</code> reads the set 50 Mvar. The active power still has its characteristic, so <code>p</code> keeps differing from <code>plini</code>:</p>
+<div id="98143571" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>    load_23.q <span class="op">=</span> <span class="fl">50.0</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    app.Show()</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>pd.Series({<span class="st">"mode_inp"</span>: loads[<span class="st">"Load_23"</span>].mode_inp, <span class="st">"qlini"</span>: loads[<span class="st">"Load_23"</span>].qlini, <span class="st">"q"</span>: load_23.q, <span class="st">"plini"</span>: loads[<span class="st">"Load_23"</span>].plini, <span class="st">"p"</span>: load_23.p})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<pre><code>mode_inp           DEF
+qlini             50.0
+q                 50.0
+plini            247.5
+p           242.451003
+dtype: object</code></pre>
+</div>
+</div>
+</section>
+<section id="sec-export" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Comparison with the CGMES export</h1>
 <p>Let us check the views against <em>PowerFactory</em>’s own export. We export the equipment (EQ) and steady state hypothesis (SSH) profiles as XML files, using the <a href="../../docs/tutorials/cgmes_model_exchange.html">model exchange interface</a>:</p>
-<div id="e7862f78" class="cell" data-execution_count="27">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.model_exchange <span class="im">import</span> CGMES</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>OUTPUT_PATH <span class="op">=</span> os.path.abspath(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="er">\</span><span class="vs">cim_views"</span>)</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>os.makedirs(OUTPUT_PATH, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
-<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>    CGMES(app).cgmes_export(OUTPUT_PATH, selected_profiles<span class="op">=</span><span class="st">"eq ssh"</span>, as_zip<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
-<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="4e590912" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.applications.model_exchange <span class="im">import</span> CGMES</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a>OUTPUT_PATH <span class="op">=</span> os.path.abspath(<span class="vs">r"</span><span class="dv">.</span><span class="er">\</span><span class="vs">output</span><span class="er">\</span><span class="vs">cim_views"</span>)</span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>os.makedirs(OUTPUT_PATH, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>    app.Hide()</span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>    CGMES(app).cgmes_export(OUTPUT_PATH, selected_profiles<span class="op">=</span><span class="st">"eq ssh"</span>, as_zip<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span>:</span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>    app.Show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Info: The CGMES export can trigger error messages in the PowerFactory output window, but these do not usually affect the correctness of the exported data.</code></pre>
 </div>
 </div>
 <p>The export has assigned the mRID of the machine:</p>
-<div id="59d0e718" class="cell" data-execution_count="28">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>machine.mRID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="28">
-<pre><code>'a8890544-11fa-45fa-a983-070098b66241'</code></pre>
+<div id="3fd380bc" class="cell" data-execution_count="31">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>machine.mRID</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<pre><code>'09e11273-cf2b-446c-89da-81a62ebd917c'</code></pre>
 </div>
 </div>
-<p>A small reader collects the values that the export contains for an mRID from all profiles, keyed by qualified name:</p>
-<div id="c87df29f" class="cell" data-execution_count="29">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xml.etree.ElementTree <span class="im">as</span> ET</span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>RDF <span class="op">=</span> <span class="st">"{http://www.w3.org/1999/02/22-rdf-syntax-ns#}"</span></span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> exported_values(folder: <span class="bu">str</span>, mrid: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">dict</span>[<span class="bu">str</span>, <span class="bu">str</span>]:</span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The values exported for the object `mrid` in the CGMES XML files of `folder`, by qualified name. References give the referenced mRID, enumerations their literal."""</span></span>
-<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>    values <span class="op">=</span> {}</span>
-<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> path <span class="kw">in</span> Path(folder).glob(<span class="st">"*.xml"</span>):</span>
-<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> element <span class="kw">in</span> ET.parse(path).getroot():</span>
-<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>            identifier <span class="op">=</span> element.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">ID"</span>) <span class="kw">or</span> element.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">about"</span>) <span class="kw">or</span> <span class="st">""</span></span>
-<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> identifier.lstrip(<span class="st">"#_"</span>) <span class="op">!=</span> mrid:</span>
-<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a>                <span class="cf">continue</span></span>
-<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> prop <span class="kw">in</span> element:</span>
-<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>                name <span class="op">=</span> prop.tag.rsplit(<span class="st">"}"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb50-17"><a href="#cb50-17" aria-hidden="true" tabindex="-1"></a>                resource <span class="op">=</span> prop.get(<span class="ss">f"</span><span class="sc">{</span>RDF<span class="sc">}</span><span class="ss">resource"</span>)</span>
-<span id="cb50-18"><a href="#cb50-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> resource <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb50-19"><a href="#cb50-19" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> prop.text</span>
-<span id="cb50-20"><a href="#cb50-20" aria-hidden="true" tabindex="-1"></a>                <span class="cf">elif</span> resource.startswith(<span class="st">"#"</span>):</span>
-<span id="cb50-21"><a href="#cb50-21" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> resource.lstrip(<span class="st">"#_"</span>)</span>
-<span id="cb50-22"><a href="#cb50-22" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span>:</span>
-<span id="cb50-23"><a href="#cb50-23" aria-hidden="true" tabindex="-1"></a>                    values[name] <span class="op">=</span> resource.rsplit(<span class="st">"."</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb50-24"><a href="#cb50-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>read_cgmes_folder</code> of <code>powfacpy.cim</code> reads all profiles of the export (.xml files, or a .zip file) and merges them by mRID. Each object has its CIM classes and its values by qualified name, as strings. References give the mRID of the referenced object, enumerations their literal:</p>
+<div id="b71edddb" class="cell" data-execution_count="32">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> powfacpy.cim <span class="im">import</span> read_cgmes_folder</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>exported <span class="op">=</span> read_cgmes_folder(OUTPUT_PATH)</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>exported_machine <span class="op">=</span> exported[machine.mRID]</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>exported_machine.classes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="32">
+<pre><code>{'SynchronousMachine'}</code></pre>
+</div>
 </div>
 <p>The view of the coal plant and the exported machine side by side, including the changed rating and the active power from the characteristic:</p>
-<div id="b2ff9503" class="cell" data-execution_count="30">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>exported_machine <span class="op">=</span> exported_values(OUTPUT_PATH, machine.mRID)</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>view_values <span class="op">=</span> machine.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: view_values, <span class="st">"export"</span>: {name: exported_machine.get(name) <span class="cf">for</span> name <span class="kw">in</span> view_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="30">
+<div id="52298a50" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>view_values <span class="op">=</span> machine.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: view_values, <span class="st">"export"</span>: {name: exported_machine.values.get(name) <span class="cf">for</span> name <span class="kw">in</span> view_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
 <div>
 
 
@@ -1648,8 +1952,8 @@ Note
 <tbody>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">IdentifiedObject.mRID</th>
-<td>a8890544-11fa-45fa-a983-070098b66241</td>
-<td>a8890544-11fa-45fa-a983-070098b66241</td>
+<td>09e11273-cf2b-446c-89da-81a62ebd917c</td>
+<td>09e11273-cf2b-446c-89da-81a62ebd917c</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">IdentifiedObject.name</th>
@@ -1723,11 +2027,11 @@ Note
 </div>
 </div>
 <p>The generating unit is a separate object in the export. Its mRID is derived by <em>PowerFactory</em> during the export, so the view’s <code>mRID</code> is <code>None</code>. We find the exported unit through the machine’s reference:</p>
-<div id="91d0d19d" class="cell" data-execution_count="31">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>exported_unit <span class="op">=</span> exported_values(OUTPUT_PATH, exported_machine[<span class="st">"RotatingMachine.GeneratingUnit"</span>])</span>
-<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>unit_values <span class="op">=</span> machine.GeneratingUnit.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: unit_values, <span class="st">"export"</span>: {name: exported_unit.get(name) <span class="cf">for</span> name <span class="kw">in</span> unit_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="31">
+<div id="fb6a7f9b" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>exported_unit <span class="op">=</span> exported[exported_machine.values[<span class="st">"RotatingMachine.GeneratingUnit"</span>]]</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>unit_values <span class="op">=</span> machine.GeneratingUnit.to_dict(qualified<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({<span class="st">"view"</span>: unit_values, <span class="st">"export"</span>: {name: exported_unit.values.get(name) <span class="cf">for</span> name <span class="kw">in</span> unit_values}})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="34">
 <div>
 
 
@@ -1743,7 +2047,7 @@ Note
 <tr class="odd">
 <th data-quarto-table-cell-role="th">IdentifiedObject.mRID</th>
 <td>None</td>
-<td>edfddd9f-0c76-0d18-e07c-dbeb643f33b4</td>
+<td>752ba503-c343-0706-f1ef-9749fc560846</td>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">IdentifiedObject.name</th>
@@ -1772,14 +2076,15 @@ Note
 </div>
 </div>
 </section>
-<section id="scope-and-limitations" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Scope and limitations</h1>
+<section id="scope-and-limitations" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Scope and limitations</h1>
 <ul>
 <li>The views target CGMES 3.0.</li>
 <li>The mapping reproduces <em>PowerFactory</em>’s export, including its particular choices. For example, a transformer’s normal tap position (<code>normalStep</code>) is its current tap position, and the high voltage limit of a terminal is exported even if <code>vmax</code> is 0.</li>
 <li>Data that <em>PowerFactory</em> does not export is not mapped. Examples are the phase angle clock of a transformer, the damping of a machine, and the stored energy of a battery (exported as 0).</li>
+<li>The load groups and areas that <em>PowerFactory</em> derives for the export, and the frequency dependence of loads, are not mapped.</li>
 <li>Phase-shifting tap changers are not mapped. Neither are the partial dynamic models that <em>PowerFactory</em> exports for converters.</li>
-<li>Objects whose mRID <em>PowerFactory</em> derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, …) have <code>mRID</code> <code>None</code>.</li>
+<li>Objects whose mRID <em>PowerFactory</em> derives during the export (generating units, regulating controls, transformer ends, tap changers, base voltages, load response characteristics, …) have <code>mRID</code> <code>None</code>.</li>
 </ul>
 <p>The docstrings of the view classes in <code>powfacpy.cim</code> give the <em>PowerFactory</em> source of every attribute.</p>
 

@@ -177,7 +177,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#v0.7.1" id="toc-v0.7.1" class="nav-link active" data-scroll-target="#v0.7.1">v0.7.1</a></li>
+  <li><a href="#v0.8.0" id="toc-v0.8.0" class="nav-link active" data-scroll-target="#v0.8.0">v0.8.0</a></li>
+  <li><a href="#v0.7.1" id="toc-v0.7.1" class="nav-link" data-scroll-target="#v0.7.1">v0.7.1</a></li>
   <li><a href="#v0.7.0" id="toc-v0.7.0" class="nav-link" data-scroll-target="#v0.7.0">v0.7.0</a></li>
   <li><a href="#v0.6.1" id="toc-v0.6.1" class="nav-link" data-scroll-target="#v0.6.1">v0.6.1</a></li>
   <li><a href="#v0.6.0" id="toc-v0.6.0" class="nav-link" data-scroll-target="#v0.6.0">v0.6.0</a></li>
@@ -214,6 +215,20 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="v0.8.0" class="level2">
+<h2 class="anchored" data-anchor-id="v0.8.0">v0.8.0</h2>
+<p>New functions, no breaking changes.</p>
+<ul>
+<li>New wrapper <code>Load</code> (<code>powfacpy.pf_classes.elm.lod</code>, for <code>ElmLod</code>) with a CIM view of loads: <code>load.cim</code> is a <code>ConformLoad</code> (adjusted by load scaling) or a <code>NonConformLoad</code> (<code>i_scale</code> 0), as <em>PowerFactory</em> exports it, with <code>p</code> and <code>q</code> in MW/Mvar. Like the export, they are the actual power (<code>plini_a</code>, <code>qlini_a</code>): the input with the load’s scaling factor, its zone’s scaling and characteristics applied, for an unbalanced load the sum of the phases. The setters write the inputs <code>plini</code>, <code>qlini</code> (switching the input mode where needed)</li>
+<li><code>load.cim.LoadResponse</code> (<code>LoadResponseCharacteristic</code>, read-only) gives the voltage dependence of the load type as <em>PowerFactory</em> exports it: an exponent model (<code>pVoltageExponent</code>, <code>qVoltageExponent</code>) if P and Q each have a single term, else ZIP fractions, where a term counts as constant power for exponent 0, constant current for 1 and constant impedance for any other exponent. A load without a type is constant impedance. The frequency dependence (<code>kpf</code>, <code>kqf</code>) is not part of the export</li>
+<li><code>as_dict=True</code> for <code>get_obj</code> and <code>get_calc_relevant_obj</code> returns the objects in a dict by name. The new function <code>powfacpy.base.functional.objects_by_name</code> does this for any iterable of <em>PowerFactory</em> objects, by name, full name or a function of the object. It raises the new <code>PFDuplicateNameError</code> if two objects have the same key, instead of silently keeping only one</li>
+<li><code>cim.table</code> gives several CIM views as a pandas DataFrame, one row per view, with further columns from functions of the view</li>
+<li><code>cim.read_cgmes_folder</code> and <code>cim.read_cgmes</code> read CGMES files (.xml, or .zip as <code>CGMES.cgmes_export</code> writes by default) into objects by mRID, merged over the profiles; <code>cim.referencing</code> finds the objects that refer to one. Moved from the test suite</li>
+<li>A setter that would change a shared type now raises <code>PFSharedTypeError</code>, a subclass of <code>PFInterfaceError</code>. For the setters of the CIM views, its message names the attribute and both ways to go on: <code>make_type_private()</code> to change only this element, or the type attribute to change all of them. Before, it pointed to the argument <code>copy_shared_type</code>, which the views do not have</li>
+<li>The CIM views tutorial has class diagrams of synchronous machines and converters, and warnings on values with characteristics and on the transformer impedance in <em>PowerFactory</em> 2026</li>
+<li>For contributors: <code>settings_local.json</code> (and <code>meta/settings_local_meta.json</code>) are no longer committed, so local paths don’t show up as changes. Copy <code>settings_local.example.json</code> to <code>settings_local.json</code> and set your <em>PowerFactory</em> path. Back up your own <code>settings_local.json</code> before pulling this change, because git deletes the formerly tracked file</li>
+</ul>
+</section>
 <section id="v0.7.1" class="level2">
 <h2 class="anchored" data-anchor-id="v0.7.1">v0.7.1</h2>
 <p>Bug fix, no breaking changes.</p>

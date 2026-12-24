@@ -261,6 +261,45 @@
                 </ul>
 
             </li>
+            <li>
+                    <a class="class" href="#PFSharedTypeError">PFSharedTypeError</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#PFSharedTypeError.__init__">PFSharedTypeError</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFSharedTypeError.element">element</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFSharedTypeError.element_type">element_type</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFSharedTypeError.others">others</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFSharedTypeError.message">message</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFSharedTypeError.other_names">other_names</a>
+                        </li>
+                </ul>
+
+            </li>
+            <li>
+                    <a class="class" href="#PFDuplicateNameError">PFDuplicateNameError</a>
+                            <ul class="memberlist">
+                        <li>
+                                <a class="function" href="#PFDuplicateNameError.__init__">PFDuplicateNameError</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFDuplicateNameError.duplicates">duplicates</a>
+                        </li>
+                        <li>
+                                <a class="variable" href="#PFDuplicateNameError.message">message</a>
+                        </li>
+                </ul>
+
+            </li>
     </ul>
 
 
@@ -512,6 +551,58 @@
 </span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a>            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s2">&#39; of &#39;</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s2">&#39;. Options: </span><span class="si">{</span><span class="n">choices</span><span class="si">}</span><span class="s2">.&quot;</span>
 </span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a>        <span class="p">)</span>
 </span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+</span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a>
+</span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a>
+</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PFSharedTypeError</span><span class="p">(</span><span class="n">PFInterfaceError</span><span class="p">):</span>
+</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;A setter would change a type that other elements share as well.</span>
+</span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a>
+</span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="sd">    Attributes:</span>
+</span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a><span class="sd">        element: The PowerFactory element whose type was to be changed.</span>
+</span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a>
+</span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="sd">        element_type: Its type (`typ_id`).</span>
+</span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a>
+</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a><span class="sd">        others: The other elements using the type.</span>
+</span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a>
+</span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a><span class="sd">        message: The error message.</span>
+</span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a>
+</span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">element_type</span><span class="p">,</span> <span class="n">others</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element</span> <span class="o">=</span> <span class="n">element</span>
+</span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element_type</span> <span class="o">=</span> <span class="n">element_type</span>
+</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">others</span> <span class="o">=</span> <span class="n">others</span>
+</span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a>        <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a>            <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a>                <span class="sa">f</span><span class="s2">&quot;The type &#39;</span><span class="si">{</span><span class="n">element_type</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; of &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; is shared with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span><span class="si">}</span><span class="s2"> other element(s) (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">other_names</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="L-251"><a href="#L-251"><span class="linenos">251</span></a>                <span class="s2">&quot;Pass copy_shared_type=True to give this element a private copy of its type first.&quot;</span>
+</span><span id="L-252"><a href="#L-252"><span class="linenos">252</span></a>            <span class="p">)</span>
+</span><span id="L-253"><a href="#L-253"><span class="linenos">253</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span>
+</span><span id="L-254"><a href="#L-254"><span class="linenos">254</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span><span id="L-255"><a href="#L-255"><span class="linenos">255</span></a>
+</span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a>    <span class="nd">@property</span>
+</span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">other_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;The names of the other elements, sorted and comma separated.&quot;&quot;&quot;</span>
+</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a>        <span class="k">return</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">loc_name</span> <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">others</span><span class="p">))</span>
+</span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a>
+</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a>
+</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PFDuplicateNameError</span><span class="p">(</span><span class="n">PFInterfaceError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+</span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Several objects have the same name where names must identify the objects (e.g. as the keys of a dict).</span>
+</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a>
+</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">    Attributes:</span>
+</span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">        duplicates: The objects of each name that occurs more than once, by name.</span>
+</span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a>
+</span><span id="L-269"><a href="#L-269"><span class="linenos">269</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duplicates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">],</span> <span class="n">key_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-270"><a href="#L-270"><span class="linenos">270</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">duplicates</span> <span class="o">=</span> <span class="n">duplicates</span>
+</span><span id="L-271"><a href="#L-271"><span class="linenos">271</span></a>        <span class="n">examples</span> <span class="o">=</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span id="L-272"><a href="#L-272"><span class="linenos">272</span></a>            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">objects</span><span class="p">)</span>
+</span><span id="L-273"><a href="#L-273"><span class="linenos">273</span></a>            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">objects</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">duplicates</span><span class="o">.</span><span class="n">items</span><span class="p">())[:</span><span class="mi">3</span><span class="p">]</span>
+</span><span id="L-274"><a href="#L-274"><span class="linenos">274</span></a>        <span class="p">)</span>
+</span><span id="L-275"><a href="#L-275"><span class="linenos">275</span></a>        <span class="n">more</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="si">}</span><span class="s2"> more&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+</span><span id="L-276"><a href="#L-276"><span class="linenos">276</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-277"><a href="#L-277"><span class="linenos">277</span></a>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">key_description</span><span class="si">}</span><span class="s2">(s) belong to more than one object (</span><span class="si">{</span><span class="n">examples</span><span class="si">}{</span><span class="n">more</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="L-278"><a href="#L-278"><span class="linenos">278</span></a>            <span class="s1">&#39;Use key=&quot;full_name&quot; or a function that gives each object a distinct key.&#39;</span>
+</span><span id="L-279"><a href="#L-279"><span class="linenos">279</span></a>        <span class="p">)</span>
+</span><span id="L-280"><a href="#L-280"><span class="linenos">280</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -1682,6 +1773,247 @@ a reference and a scrambled eigenvalue set.</p>
         
     </div>
     <a class="headerlink" href="#PFEnumValueError.message"></a>
+    
+    
+
+                            </div>
+                </section>
+                <section id="PFSharedTypeError">
+                            <input id="PFSharedTypeError-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">PFSharedTypeError</span><wbr>(<span class="base"><a href="#PFInterfaceError">PFInterfaceError</a></span>):
+
+                <label class="view-source-button" for="PFSharedTypeError-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PFSharedTypeError-232"><a href="#PFSharedTypeError-232"><span class="linenos">232</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PFSharedTypeError</span><span class="p">(</span><span class="n">PFInterfaceError</span><span class="p">):</span>
+</span><span id="PFSharedTypeError-233"><a href="#PFSharedTypeError-233"><span class="linenos">233</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;A setter would change a type that other elements share as well.</span>
+</span><span id="PFSharedTypeError-234"><a href="#PFSharedTypeError-234"><span class="linenos">234</span></a>
+</span><span id="PFSharedTypeError-235"><a href="#PFSharedTypeError-235"><span class="linenos">235</span></a><span class="sd">    Attributes:</span>
+</span><span id="PFSharedTypeError-236"><a href="#PFSharedTypeError-236"><span class="linenos">236</span></a><span class="sd">        element: The PowerFactory element whose type was to be changed.</span>
+</span><span id="PFSharedTypeError-237"><a href="#PFSharedTypeError-237"><span class="linenos">237</span></a>
+</span><span id="PFSharedTypeError-238"><a href="#PFSharedTypeError-238"><span class="linenos">238</span></a><span class="sd">        element_type: Its type (`typ_id`).</span>
+</span><span id="PFSharedTypeError-239"><a href="#PFSharedTypeError-239"><span class="linenos">239</span></a>
+</span><span id="PFSharedTypeError-240"><a href="#PFSharedTypeError-240"><span class="linenos">240</span></a><span class="sd">        others: The other elements using the type.</span>
+</span><span id="PFSharedTypeError-241"><a href="#PFSharedTypeError-241"><span class="linenos">241</span></a>
+</span><span id="PFSharedTypeError-242"><a href="#PFSharedTypeError-242"><span class="linenos">242</span></a><span class="sd">        message: The error message.</span>
+</span><span id="PFSharedTypeError-243"><a href="#PFSharedTypeError-243"><span class="linenos">243</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="PFSharedTypeError-244"><a href="#PFSharedTypeError-244"><span class="linenos">244</span></a>
+</span><span id="PFSharedTypeError-245"><a href="#PFSharedTypeError-245"><span class="linenos">245</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">element_type</span><span class="p">,</span> <span class="n">others</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFSharedTypeError-246"><a href="#PFSharedTypeError-246"><span class="linenos">246</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element</span> <span class="o">=</span> <span class="n">element</span>
+</span><span id="PFSharedTypeError-247"><a href="#PFSharedTypeError-247"><span class="linenos">247</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element_type</span> <span class="o">=</span> <span class="n">element_type</span>
+</span><span id="PFSharedTypeError-248"><a href="#PFSharedTypeError-248"><span class="linenos">248</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">others</span> <span class="o">=</span> <span class="n">others</span>
+</span><span id="PFSharedTypeError-249"><a href="#PFSharedTypeError-249"><span class="linenos">249</span></a>        <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFSharedTypeError-250"><a href="#PFSharedTypeError-250"><span class="linenos">250</span></a>            <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="PFSharedTypeError-251"><a href="#PFSharedTypeError-251"><span class="linenos">251</span></a>                <span class="sa">f</span><span class="s2">&quot;The type &#39;</span><span class="si">{</span><span class="n">element_type</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; of &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; is shared with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span><span class="si">}</span><span class="s2"> other element(s) (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">other_names</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="PFSharedTypeError-252"><a href="#PFSharedTypeError-252"><span class="linenos">252</span></a>                <span class="s2">&quot;Pass copy_shared_type=True to give this element a private copy of its type first.&quot;</span>
+</span><span id="PFSharedTypeError-253"><a href="#PFSharedTypeError-253"><span class="linenos">253</span></a>            <span class="p">)</span>
+</span><span id="PFSharedTypeError-254"><a href="#PFSharedTypeError-254"><span class="linenos">254</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span>
+</span><span id="PFSharedTypeError-255"><a href="#PFSharedTypeError-255"><span class="linenos">255</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span><span id="PFSharedTypeError-256"><a href="#PFSharedTypeError-256"><span class="linenos">256</span></a>
+</span><span id="PFSharedTypeError-257"><a href="#PFSharedTypeError-257"><span class="linenos">257</span></a>    <span class="nd">@property</span>
+</span><span id="PFSharedTypeError-258"><a href="#PFSharedTypeError-258"><span class="linenos">258</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">other_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="PFSharedTypeError-259"><a href="#PFSharedTypeError-259"><span class="linenos">259</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;The names of the other elements, sorted and comma separated.&quot;&quot;&quot;</span>
+</span><span id="PFSharedTypeError-260"><a href="#PFSharedTypeError-260"><span class="linenos">260</span></a>        <span class="k">return</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">loc_name</span> <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">others</span><span class="p">))</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>A setter would change a type that other elements share as well.</p>
+
+<p>Attributes:
+    element: The PowerFactory element whose type was to be changed.</p>
+
+<pre><code>element_type: Its type (`typ_id`).
+
+others: The other elements using the type.
+
+message: The error message.
+</code></pre>
+</div>
+
+
+                            <div id="PFSharedTypeError.__init__" class="classattr">
+                                        <input id="PFSharedTypeError.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="name">PFSharedTypeError</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">element</span>, </span><span class="param"><span class="n">element_type</span>, </span><span class="param"><span class="n">others</span><span class="p">:</span> <span class="nb">list</span>, </span><span class="param"><span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></span>)</span>
+
+                <label class="view-source-button" for="PFSharedTypeError.__init__-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.__init__"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PFSharedTypeError.__init__-245"><a href="#PFSharedTypeError.__init__-245"><span class="linenos">245</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">element</span><span class="p">,</span> <span class="n">element_type</span><span class="p">,</span> <span class="n">others</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFSharedTypeError.__init__-246"><a href="#PFSharedTypeError.__init__-246"><span class="linenos">246</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element</span> <span class="o">=</span> <span class="n">element</span>
+</span><span id="PFSharedTypeError.__init__-247"><a href="#PFSharedTypeError.__init__-247"><span class="linenos">247</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">element_type</span> <span class="o">=</span> <span class="n">element_type</span>
+</span><span id="PFSharedTypeError.__init__-248"><a href="#PFSharedTypeError.__init__-248"><span class="linenos">248</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">others</span> <span class="o">=</span> <span class="n">others</span>
+</span><span id="PFSharedTypeError.__init__-249"><a href="#PFSharedTypeError.__init__-249"><span class="linenos">249</span></a>        <span class="k">if</span> <span class="n">message</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFSharedTypeError.__init__-250"><a href="#PFSharedTypeError.__init__-250"><span class="linenos">250</span></a>            <span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="PFSharedTypeError.__init__-251"><a href="#PFSharedTypeError.__init__-251"><span class="linenos">251</span></a>                <span class="sa">f</span><span class="s2">&quot;The type &#39;</span><span class="si">{</span><span class="n">element_type</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; of &#39;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">loc_name</span><span class="si">}</span><span class="s2">&#39; is shared with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">others</span><span class="p">)</span><span class="si">}</span><span class="s2"> other element(s) (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">other_names</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="PFSharedTypeError.__init__-252"><a href="#PFSharedTypeError.__init__-252"><span class="linenos">252</span></a>                <span class="s2">&quot;Pass copy_shared_type=True to give this element a private copy of its type first.&quot;</span>
+</span><span id="PFSharedTypeError.__init__-253"><a href="#PFSharedTypeError.__init__-253"><span class="linenos">253</span></a>            <span class="p">)</span>
+</span><span id="PFSharedTypeError.__init__-254"><a href="#PFSharedTypeError.__init__-254"><span class="linenos">254</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="n">message</span>
+</span><span id="PFSharedTypeError.__init__-255"><a href="#PFSharedTypeError.__init__-255"><span class="linenos">255</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="PFSharedTypeError.element" class="classattr">
+                                <div class="attr variable">
+            <span class="name">element</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.element"></a>
+    
+    
+
+                            </div>
+                            <div id="PFSharedTypeError.element_type" class="classattr">
+                                <div class="attr variable">
+            <span class="name">element_type</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.element_type"></a>
+    
+    
+
+                            </div>
+                            <div id="PFSharedTypeError.others" class="classattr">
+                                <div class="attr variable">
+            <span class="name">others</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.others"></a>
+    
+    
+
+                            </div>
+                            <div id="PFSharedTypeError.message" class="classattr">
+                                <div class="attr variable">
+            <span class="name">message</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.message"></a>
+    
+    
+
+                            </div>
+                            <div id="PFSharedTypeError.other_names" class="classattr">
+                                        <input id="PFSharedTypeError.other_names-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr variable">
+            <span class="name">other_names</span><span class="annotation">: str</span>
+
+                <label class="view-source-button" for="PFSharedTypeError.other_names-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PFSharedTypeError.other_names"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PFSharedTypeError.other_names-257"><a href="#PFSharedTypeError.other_names-257"><span class="linenos">257</span></a>    <span class="nd">@property</span>
+</span><span id="PFSharedTypeError.other_names-258"><a href="#PFSharedTypeError.other_names-258"><span class="linenos">258</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">other_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="PFSharedTypeError.other_names-259"><a href="#PFSharedTypeError.other_names-259"><span class="linenos">259</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;The names of the other elements, sorted and comma separated.&quot;&quot;&quot;</span>
+</span><span id="PFSharedTypeError.other_names-260"><a href="#PFSharedTypeError.other_names-260"><span class="linenos">260</span></a>        <span class="k">return</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">loc_name</span> <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">others</span><span class="p">))</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>The names of the other elements, sorted and comma separated.</p>
+</div>
+
+
+                            </div>
+                </section>
+                <section id="PFDuplicateNameError">
+                            <input id="PFDuplicateNameError-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr class">
+            
+    <span class="def">class</span>
+    <span class="name">PFDuplicateNameError</span><wbr>(<span class="base"><a href="#PFInterfaceError">PFInterfaceError</a></span>, <span class="base">builtins.ValueError</span>):
+
+                <label class="view-source-button" for="PFDuplicateNameError-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PFDuplicateNameError"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PFDuplicateNameError-263"><a href="#PFDuplicateNameError-263"><span class="linenos">263</span></a><span class="k">class</span><span class="w"> </span><span class="nc">PFDuplicateNameError</span><span class="p">(</span><span class="n">PFInterfaceError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+</span><span id="PFDuplicateNameError-264"><a href="#PFDuplicateNameError-264"><span class="linenos">264</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Several objects have the same name where names must identify the objects (e.g. as the keys of a dict).</span>
+</span><span id="PFDuplicateNameError-265"><a href="#PFDuplicateNameError-265"><span class="linenos">265</span></a>
+</span><span id="PFDuplicateNameError-266"><a href="#PFDuplicateNameError-266"><span class="linenos">266</span></a><span class="sd">    Attributes:</span>
+</span><span id="PFDuplicateNameError-267"><a href="#PFDuplicateNameError-267"><span class="linenos">267</span></a><span class="sd">        duplicates: The objects of each name that occurs more than once, by name.</span>
+</span><span id="PFDuplicateNameError-268"><a href="#PFDuplicateNameError-268"><span class="linenos">268</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="PFDuplicateNameError-269"><a href="#PFDuplicateNameError-269"><span class="linenos">269</span></a>
+</span><span id="PFDuplicateNameError-270"><a href="#PFDuplicateNameError-270"><span class="linenos">270</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duplicates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">],</span> <span class="n">key_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFDuplicateNameError-271"><a href="#PFDuplicateNameError-271"><span class="linenos">271</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">duplicates</span> <span class="o">=</span> <span class="n">duplicates</span>
+</span><span id="PFDuplicateNameError-272"><a href="#PFDuplicateNameError-272"><span class="linenos">272</span></a>        <span class="n">examples</span> <span class="o">=</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span id="PFDuplicateNameError-273"><a href="#PFDuplicateNameError-273"><span class="linenos">273</span></a>            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">objects</span><span class="p">)</span>
+</span><span id="PFDuplicateNameError-274"><a href="#PFDuplicateNameError-274"><span class="linenos">274</span></a>            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">objects</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">duplicates</span><span class="o">.</span><span class="n">items</span><span class="p">())[:</span><span class="mi">3</span><span class="p">]</span>
+</span><span id="PFDuplicateNameError-275"><a href="#PFDuplicateNameError-275"><span class="linenos">275</span></a>        <span class="p">)</span>
+</span><span id="PFDuplicateNameError-276"><a href="#PFDuplicateNameError-276"><span class="linenos">276</span></a>        <span class="n">more</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="si">}</span><span class="s2"> more&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+</span><span id="PFDuplicateNameError-277"><a href="#PFDuplicateNameError-277"><span class="linenos">277</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="PFDuplicateNameError-278"><a href="#PFDuplicateNameError-278"><span class="linenos">278</span></a>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">key_description</span><span class="si">}</span><span class="s2">(s) belong to more than one object (</span><span class="si">{</span><span class="n">examples</span><span class="si">}{</span><span class="n">more</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="PFDuplicateNameError-279"><a href="#PFDuplicateNameError-279"><span class="linenos">279</span></a>            <span class="s1">&#39;Use key=&quot;full_name&quot; or a function that gives each object a distinct key.&#39;</span>
+</span><span id="PFDuplicateNameError-280"><a href="#PFDuplicateNameError-280"><span class="linenos">280</span></a>        <span class="p">)</span>
+</span><span id="PFDuplicateNameError-281"><a href="#PFDuplicateNameError-281"><span class="linenos">281</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Several objects have the same name where names must identify the objects (e.g. as the keys of a dict).</p>
+
+<p>Attributes:
+    duplicates: The objects of each name that occurs more than once, by name.</p>
+</div>
+
+
+                            <div id="PFDuplicateNameError.__init__" class="classattr">
+                                        <input id="PFDuplicateNameError.__init__-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="name">PFDuplicateNameError</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">duplicates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">]</span>, </span><span class="param"><span class="n">key_description</span><span class="p">:</span> <span class="nb">str</span></span>)</span>
+
+                <label class="view-source-button" for="PFDuplicateNameError.__init__-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#PFDuplicateNameError.__init__"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="PFDuplicateNameError.__init__-270"><a href="#PFDuplicateNameError.__init__-270"><span class="linenos">270</span></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duplicates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">],</span> <span class="n">key_description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="PFDuplicateNameError.__init__-271"><a href="#PFDuplicateNameError.__init__-271"><span class="linenos">271</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">duplicates</span> <span class="o">=</span> <span class="n">duplicates</span>
+</span><span id="PFDuplicateNameError.__init__-272"><a href="#PFDuplicateNameError.__init__-272"><span class="linenos">272</span></a>        <span class="n">examples</span> <span class="o">=</span> <span class="s2">&quot;; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+</span><span id="PFDuplicateNameError.__init__-273"><a href="#PFDuplicateNameError.__init__-273"><span class="linenos">273</span></a>            <span class="sa">f</span><span class="s2">&quot;&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: &quot;</span> <span class="o">+</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">GetFullName</span><span class="p">()</span> <span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="n">objects</span><span class="p">)</span>
+</span><span id="PFDuplicateNameError.__init__-274"><a href="#PFDuplicateNameError.__init__-274"><span class="linenos">274</span></a>            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">objects</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">duplicates</span><span class="o">.</span><span class="n">items</span><span class="p">())[:</span><span class="mi">3</span><span class="p">]</span>
+</span><span id="PFDuplicateNameError.__init__-275"><a href="#PFDuplicateNameError.__init__-275"><span class="linenos">275</span></a>        <span class="p">)</span>
+</span><span id="PFDuplicateNameError.__init__-276"><a href="#PFDuplicateNameError.__init__-276"><span class="linenos">276</span></a>        <span class="n">more</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot; and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="si">}</span><span class="s2"> more&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+</span><span id="PFDuplicateNameError.__init__-277"><a href="#PFDuplicateNameError.__init__-277"><span class="linenos">277</span></a>        <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="PFDuplicateNameError.__init__-278"><a href="#PFDuplicateNameError.__init__-278"><span class="linenos">278</span></a>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">key_description</span><span class="si">}</span><span class="s2">(s) belong to more than one object (</span><span class="si">{</span><span class="n">examples</span><span class="si">}{</span><span class="n">more</span><span class="si">}</span><span class="s2">). &quot;</span>
+</span><span id="PFDuplicateNameError.__init__-279"><a href="#PFDuplicateNameError.__init__-279"><span class="linenos">279</span></a>            <span class="s1">&#39;Use key=&quot;full_name&quot; or a function that gives each object a distinct key.&#39;</span>
+</span><span id="PFDuplicateNameError.__init__-280"><a href="#PFDuplicateNameError.__init__-280"><span class="linenos">280</span></a>        <span class="p">)</span>
+</span><span id="PFDuplicateNameError.__init__-281"><a href="#PFDuplicateNameError.__init__-281"><span class="linenos">281</span></a>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+</span></pre></div>
+
+
+    
+
+                            </div>
+                            <div id="PFDuplicateNameError.duplicates" class="classattr">
+                                <div class="attr variable">
+            <span class="name">duplicates</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFDuplicateNameError.duplicates"></a>
+    
+    
+
+                            </div>
+                            <div id="PFDuplicateNameError.message" class="classattr">
+                                <div class="attr variable">
+            <span class="name">message</span>
+
+        
+    </div>
+    <a class="headerlink" href="#PFDuplicateNameError.message"></a>
     
     
 
