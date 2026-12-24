@@ -1,0 +1,48 @@
+name: Release
+
+# Publishes powfacpy to PyPI when a version tag (e.g. v0.8.0) is pushed.
+# Uses PyPI trusted publishing: PyPI accepts the upload because it comes from this workflow file (release.yml) in this repository and the GitHub environment 'pypi', so no token is stored anywhere.
+# Rename this file or the environment only together with the publisher settings on PyPI (project settings -> Publishing).
+# The environment 'pypi' can require a reviewer, so that every upload waits for approval in GitHub.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match the version ${version} in pyproject.toml"
+            exit 1
+          fi
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/powfacpy/
+    permissions:
+      id-token: write  # needed for trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
